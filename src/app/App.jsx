@@ -2,7 +2,7 @@ import '../assets/Styles/App.css'
 
 const App = () => {
   return (
-    <div>App</div>
+    <div>taha</div>
   )
 }
 
