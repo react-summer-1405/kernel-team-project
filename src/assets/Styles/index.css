@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+:root {
+  --color-primary: #3772FF;
+  --color-primary-soft: #3772FF3B;
+  --color-background: #FEFDFF;
+  --color-surface: #F4F4F4;
+  --color-field: #F2F2F2;
+  --color-danger: #FF5454;
+  --color-heading: #272727;
+  --color-body: #787878;
+  --color-PartCard: #5A7EFF;
+  --color-PartCard2: #DE59FF;
+  --color-boxCard: #FF9090;
+  --color-Footer: #E4E4E4;
+  --color-squareFooter: #D9D9D9;
+  --color-Pagination: #EFEFEF;
+  --color-starHeader: #3772FF9C;
+  --color-liveBox: #FFD1CB;
+  --color-teacherCircle: #D9D9D9;
+  --color-scoreStar: #E5EA19;
+  --color-Box: #90EBFF;
+  --color-done: #2CDA5D;  
+  --color-boxDetails: #4DBFFF;
+  --color-accountStatus: #FFC619;
+  --color-confirmation: #17C96433;
+  --color-notConfirmed: #F3126033;
+  --color-boxHeaderAccount: #2A67F9;
+  --color-primaryCircle: #91FFAD;
+}
