@@ -2,7 +2,7 @@ import '../assets/Styles/App.css'
 
 const App = () => {
   return (
-    <div>kernel-team-project1</div>
+    <div>kernel-team-project</div>
   )
 }
 
