@@ -1,7 +1,8 @@
+import { Login } from "../../../components/auth/login/Login"
 
 const LoginPage = () => {
     return (
-        <div>LoginPage</div>
+        <Login />
     )
 }
 

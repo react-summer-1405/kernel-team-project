@@ -6,7 +6,7 @@ const AuthLayout = () => {
         <div className="w-full h-full fixed bg-white flex justify-center items-center">
 
             {/* left */}
-            <div className="w-[58%] h-full">
+            <div className="w-[58%] h-full flex justify-center items-center" dir="rtl">
                 <Outlet />
             </div>
 

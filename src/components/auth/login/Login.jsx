@@ -1,0 +1,88 @@
+import { Link } from "react-router-dom"
+import { AuthSubmit } from "../authSubmit/AuthSubmit"
+import { useEffect, useState } from "react"
+import * as Yup from "yup"
+import passIcon from "../../../assets/icons/auth/lock-password-stroke-rounded 1.svg"
+import mailIcon from "../../../assets/icons/auth/mail-02-stroke-rounded 1.svg"
+
+const Login = () => {
+
+    const [canILook , setCanILook] = useState(false)
+    const [letMeSeePassword , setLetMeSeePassword] = useState("password")
+
+    const firstField = {
+        name:"phoneOrGmail",
+        type:"text",
+        holder:"شماره همراه یا ایمیل خود را وارد کنید",
+        label:"شماره یا ایمیل",
+        icon: mailIcon
+    }
+
+    const secondField = {
+        name:"password",
+        type: letMeSeePassword,
+        holder:"رمزعبور خود را وارد کنید",
+        label:"رمزعبور",
+        icon: passIcon
+    }
+
+    const handleVisiblePassword = () => {
+        if (!canILook) {
+            setLetMeSeePassword("password")
+        }else {
+            setLetMeSeePassword("text")
+        }
+    }
+
+    useEffect(() => {
+      handleVisiblePassword()
+    }, [canILook])
+    
+
+    const initialValue = {
+        phoneOrGmail: "",
+        password: "",
+        rememberMe: true,
+    }
+
+    const validationSchema = Yup.object({
+    phoneOrGmail: Yup.string().email("این فیلد باید به صورت ایمیل پر شود").required("ایمیل اجباری است"),
+    password: Yup.string().required("رمز عبور اجباری است"),
+    })
+
+    const authProps = {
+        firstField:firstField,
+        secondField:secondField,
+        canILook2:canILook,
+        setCanILook2:setCanILook,
+        initialValue:initialValue,
+        validationSchema:validationSchema,
+        rememberMe:true,
+        buttonText:"ورود به حساب کاربری",
+    }
+
+    return (
+        <div className="w-[88%] md:w-[80%] max-w-xl h-auto md:h-[85%]">
+            <h1 className='text-3xl md:text-4xl font-bold mb-2 text-[#272727]'>
+                خوش برگشتی! 👋 
+            </h1>
+
+            <p className='text-[#787878] text-base md:text-lg my-4 md:my-6 p-1 md:p-2'>
+                لطفا برای ورود به پنل خود ایمیل یا شماره همراه و رمزعبور خود را وارد کنید
+            </p>
+
+            <AuthSubmit authProps={authProps}/>
+
+            <div className='p-4 m-auto text-sm md:text-lg font-bold flex flex-wrap gap-2 justify-center text-[#272727]'>
+                <h2 className='text-center'>
+                    حساب کاربری ندارید؟
+                </h2>
+                <Link to='/Auth/register' className="underline">
+                    ایجاد حساب کاربری
+                </Link>
+            </div>
+        </div>
+    )
+}
+
+export {Login}
