@@ -4,7 +4,6 @@ import { useEffect, useState } from "react"
 import * as Yup from "yup"
 import passIcon from "../../../assets/icons/auth/lock-password-stroke-rounded 1.svg"
 import mailIcon from "../../../assets/icons/auth/mail-02-stroke-rounded 1.svg"
-import forgetPassIcon from "../../../assets/icons/auth/security-password-stroke-rounded 1.svg"
 
 const Login = () => {
 
@@ -25,13 +24,6 @@ const Login = () => {
         holder:"رمزعبور خود را وارد کنید",
         label:"رمزعبور",
         icon: passIcon
-    }
-
-    const thirdField = {
-        rememberMe:true,
-        linkNote:"فراموشی رمزعبور",
-        linkTo:"/auth/forgetPassword",
-        icon: forgetPassIcon
     }
 
     const handleVisiblePassword = () => {
@@ -55,13 +47,13 @@ const Login = () => {
 
     const validationSchema = Yup.object({
     phoneOrGmail: Yup.string().email("این فیلد باید به صورت ایمیل پر شود").required("ایمیل اجباری است"),
-    password: Yup.string().required("رمز عبور اجباری است"),
+    password: Yup.string().required("رمز عبور اجباری است").min(6,"رمز عبور قوی تری انتخاب کنید").max(20,"رمز عبورتان طولانی است"),
     })
 
     const authProps = {
         firstField:firstField,
         secondField:secondField,
-        thirdField:thirdField,
+        thirdField:true,
         canILook2:canILook,
         setCanILook2:setCanILook,
         initialValue:initialValue,
@@ -85,7 +77,7 @@ const Login = () => {
                 <h2 className='text-center'>
                     حساب کاربری ندارید؟
                 </h2>
-                <Link to='/Auth/register' className="underline">
+                <Link to='/auth/register' className="underline">
                     ایجاد حساب کاربری
                 </Link>
             </div>

@@ -1,25 +1,30 @@
-import { ErrorMessage } from "formik"
-import { Fragment, useState } from "react"
+import { ErrorMessage, useFormikContext } from "formik"
+import { Fragment } from "react"
 import OTPInput from "react-otp-input"
 
 const VerificationField = ({verificationField}) => {
 
-    const [otp, setOtp] = useState('')
+    const {
+        name,
+        label
+    } = verificationField
+
+    const {values , setFieldValue} = useFormikContext()
 
     return (
         <Fragment>
-            <label className="text-xl mr-auto"> {verificationField.label} </label>
+            <label className="text-xl mr-auto"> {label} </label>
             <div dir="ltr" className="mt-[4%]">
                 <OTPInput
-                    value={otp}
-                    onChange={setOtp}
+                    value={values[name]}
+                    onChange={(value) => setFieldValue(name , value)}
                     numInputs={6}
                     renderSeparator={<span></span>}
                     renderInput={(props , index) => <input 
                         {...props}
                         id={`otp-${index}`}
-                        name={`otp-${verificationField.name}`}
-                        className='rounded-xl bg-[#eee] mx-auto'
+                        name={`otp-${name}`}
+                        className='rounded-xl bg-[#eee] mx-auto text-center'
                     />}
                     inputStyle={{
                         width: "65px",

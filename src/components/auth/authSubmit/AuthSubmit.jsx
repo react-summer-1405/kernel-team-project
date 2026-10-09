@@ -1,9 +1,6 @@
-import { ErrorMessage , Form, Formik } from "formik"
-import { Fragment } from "react"
-import { AuthFields } from "./authFields/AuthFields"
-import eyeLight from "../../../assets/icons/auth/view-stroke-rounded 1.svg"
-import { ThirdField } from "./thirdField/ThirdField"
-import { VerificationField } from "./VerificationField/VerificationField"
+import { CheckField } from "./checkField/checkField"
+import { NormalField } from "./normalField/NormalField"
+import { Form, Formik } from "formik"
 
 const AuthSubmit = ({authProps}) => {
 
@@ -11,7 +8,6 @@ const AuthSubmit = ({authProps}) => {
         firstField = undefined , 
         secondField = undefined ,
         thirdField = undefined ,  
-        verificationField = undefined ,
         canILook1 = undefined , 
         setCanILook1 , 
         canILook2 = undefined , 
@@ -31,40 +27,13 @@ const AuthSubmit = ({authProps}) => {
         >
             <Form>
                 {/* first field */}
-                {firstField && <Fragment>
-                    <div className="w-full h-[14%] relative my-[2%]">
-
-                        <AuthFields field={firstField}/>
-
-                        {canILook1 != undefined && <img 
-                            onClick={() => setCanILook1(!canILook1)} 
-                            src={eyeLight}
-                            className='w-[5%] absolute left-[3%] top-[57%] cursor-pointer'
-                        />}
-                    </div>
-                    <ErrorMessage name={firstField.name} className='text-red-600' component={"span"}/>
-                </Fragment>}
+                {firstField && <NormalField canILook={canILook1} setCanILook={setCanILook1} fieldDetails={firstField}/>}
 
                 {/* second field */}
-                {secondField && <Fragment>
-                    <div className="w-full h-fit relative my-[4%]">
-
-                        <AuthFields field={secondField}/>
-
-                        {canILook2 != undefined && <img 
-                            onClick={() => setCanILook2(!canILook2)} 
-                            src={eyeLight}
-                            className='w-[5%] absolute left-[3%] top-[57%] cursor-pointer'
-                        />}
-                    </div>
-                    <ErrorMessage name={secondField.name} className='text-red-600' component={"span"}/>
-                </Fragment>}
-
-                {/* verification field */}
-                {verificationField && <VerificationField verificationField={verificationField}/>}
+                {secondField && <NormalField canILook={canILook2} setCanILook={setCanILook2} fieldDetails={secondField}/>}
 
                 {/* third field */}
-                {thirdField && <ThirdField thirdField={thirdField}/>}
+                {thirdField && <CheckField />}
 
                 <button 
                     type="submit"

@@ -1,11 +1,10 @@
-import { AuthSubmit } from "../authSubmit/AuthSubmit"
 import * as Yup from "yup"
+import { TwoStepVerification } from "../twoStepVerification/TwoStepVerification"
 
 const LoginVerification = () => {
 
     const verificationField = {
         name:"twoStepVerification",
-        type: "text",
         label:"کد تایید"
     }
 
@@ -14,7 +13,7 @@ const LoginVerification = () => {
     }
 
     const validationSchema = Yup.object({
-        twoStepVerification: Yup.string().required("کد دو مرحله ای اجباری است"),
+        twoStepVerification: Yup.string().required("کد دو مرحله ای اجباری است").min(6,"کد دو مرحله ای را کامل وارد کنید").max(6),
     })
 
     const authProps = {
@@ -34,7 +33,7 @@ const LoginVerification = () => {
                 لطفا برای ورود به پنل خود ایمیل یا شماره همراه و رمزعبور خود را وارد کنید
             </p>
 
-            <AuthSubmit authProps={authProps}/>
+            <TwoStepVerification authProps={authProps}/>
         </div>
     )
 }
