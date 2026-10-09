@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import * as Yup from "yup"
 import passIcon from "../../../assets/icons/auth/lock-password-stroke-rounded 1.svg"
 import mailIcon from "../../../assets/icons/auth/mail-02-stroke-rounded 1.svg"
+import forgetPassIcon from "../../../assets/icons/auth/security-password-stroke-rounded 1.svg"
 
 const Login = () => {
 
@@ -26,6 +27,13 @@ const Login = () => {
         icon: passIcon
     }
 
+    const thirdField = {
+        rememberMe:true,
+        linkNote:"فراموشی رمزعبور",
+        linkTo:"/auth/forgetPassword",
+        icon: forgetPassIcon
+    }
+
     const handleVisiblePassword = () => {
         if (!canILook) {
             setLetMeSeePassword("password")
@@ -42,7 +50,7 @@ const Login = () => {
     const initialValue = {
         phoneOrGmail: "",
         password: "",
-        rememberMe: true,
+        rememberMe: false,
     }
 
     const validationSchema = Yup.object({
@@ -53,11 +61,11 @@ const Login = () => {
     const authProps = {
         firstField:firstField,
         secondField:secondField,
+        thirdField:thirdField,
         canILook2:canILook,
         setCanILook2:setCanILook,
         initialValue:initialValue,
         validationSchema:validationSchema,
-        rememberMe:true,
         buttonText:"ورود به حساب کاربری",
     }
 

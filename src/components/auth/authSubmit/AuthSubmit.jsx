@@ -1,24 +1,25 @@
-import { ErrorMessage, Form, Formik } from "formik"
+import { ErrorMessage , Form, Formik } from "formik"
 import { Fragment } from "react"
 import { AuthFields } from "./authFields/AuthFields"
 import eyeLight from "../../../assets/icons/auth/view-stroke-rounded 1.svg"
-import forgetPassIcon from "../../../assets/icons/auth/security-password-stroke-rounded 1.svg"
-import { Link } from "react-router-dom"
+import { ThirdField } from "./thirdField/ThirdField"
+import { VerificationField } from "./VerificationField/VerificationField"
 
-const AuthSubmit = (props) => {
+const AuthSubmit = ({authProps}) => {
 
     const {
         firstField = undefined , 
-        secondField = undefined , 
+        secondField = undefined ,
+        thirdField = undefined ,  
+        verificationField = undefined ,
         canILook1 = undefined , 
         setCanILook1 , 
         canILook2 = undefined , 
         setCanILook2 ,
         initialValue , 
         validationSchema , 
-        rememberMe = false , 
         buttonText,
-    } = props.authProps
+    } = authProps
 
     return (
         <Formik
@@ -59,26 +60,11 @@ const AuthSubmit = (props) => {
                     <ErrorMessage name={secondField.name} className='text-red-600' component={"span"}/>
                 </Fragment>}
 
-                {rememberMe && <div className='flex items-center my-[2%]'>
-                    <input type="checkbox" id='rememberMe' name='rememberMe' className="w-5 h-5"/>
-                    <label className='text-sm font-bold text-[#272727] p-[1%]'>
-                        مرا به خاطر بسپار
-                    </label>
+                {/* verification field */}
+                {verificationField && <VerificationField verificationField={verificationField}/>}
 
-                    <Link
-                        to={"/auth/forgetPassword"}
-                        className='
-                            flex justify-center items-center gap-2 
-                            mr-auto px-[3%] py-[1.5%] bg-[#3772FF3B] hover:bg-[#0b44c852]
-                            rounded-3xl cursor-pointer transition-all
-                        '
-                    >
-                        <img src={forgetPassIcon} alt="" />
-                        <span className="text-sm md:text-md text-[#3772FF] mr-auto font-bold text-center">
-                            فراموشی رمزعبور
-                        </span>
-                    </Link>
-                </div>}
+                {/* third field */}
+                {thirdField && <ThirdField thirdField={thirdField}/>}
 
                 <button 
                     type="submit"

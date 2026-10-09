@@ -1,5 +1,5 @@
-import { Outlet } from "react-router-dom"
 import authLayoutLogo from "../../assets/icons/authLayout/authLogo.svg"
+import { Outlet } from "react-router-dom"
 
 const AuthLayout = () => {
     return (
