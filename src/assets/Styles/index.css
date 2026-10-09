@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
 :root {
+  --text-NightMode:#ede6e6;
+  --bg-NightMode: #29292a;
   --color-primary: #3772FF;
   --color-primary-soft: #3772FF3B;
   --color-background: #FEFDFF;
