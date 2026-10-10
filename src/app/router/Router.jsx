@@ -4,9 +4,14 @@ import { SignUpPage } from "../../pages/auth/signUp/SignUpPage"
 import HomePage from "../../pages/home/HomePage"
 import { AuthLayoutPage } from "../../pages/auth/AuthLayoutPage"
 import { LoginVerification } from "../../components/auth/login/LoginVerification"
+import { LandingLayoutPage } from "../../pages/landingLayoutPage/LandingLayoutPage"
 
 const router = createBrowserRouter ([
-    {path: "/" , element: <HomePage />},
+    {path: "/" , element: <LandingLayoutPage />,
+        children: [
+        {path: "/" , element: <HomePage />},
+        ]
+    },
     {path: "/auth" , element: <AuthLayoutPage />,
         children: [
         {path: "/auth" , element: <LoginPage />},
