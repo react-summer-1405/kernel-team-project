@@ -1,8 +1,10 @@
+import { RouterProvider } from 'react-router-dom';
 import '../assets/Styles/App.css'
+import router from './router/Router';
 
 const App = () => {
   return (
-    <div>kernel-team-project</div>
+    <RouterProvider router={router}/>
   )
 }
 

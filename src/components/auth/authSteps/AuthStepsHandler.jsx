@@ -1,0 +1,103 @@
+import stepOneIconActive from "../../../assets/icons/authLayout/mail-edit-02-stroke-rounded 1.svg"
+import stepTwoIcon from "../../../assets/icons/authLayout/password-validation-stroke-rounded 2.svg"
+import stepTwoIconActive from "../../../assets/icons/authLayout/password-validation-stroke-rounded 2(1).svg"
+import stepThreeIcon from "../../../assets/icons/authLayout/user-account-stroke-rounded 2.svg"
+import stepThreeIconActive from "../../../assets/icons/authLayout/user-account-stroke-rounded 2(1).svg"
+import { AuthSteps } from "./authSteps/AuthSteps"
+import { useLocation } from "react-router-dom"
+
+const AuthStepsHandler = () => {
+
+    const location = useLocation()
+
+    const steps = location.pathname
+
+    // locations for steps name
+
+    const isLogin = 
+        steps === "/auth" || 
+        steps === "/auth/" || 
+        steps === "/auth/loginVerification"
+
+    const isRegister = 
+        steps === "/auth/register" || 
+        steps === "/auth/register/" || 
+        steps === "/auth/register/step02" || 
+        steps === "/auth/register/step03"
+
+    const isForgetPassword = 
+        steps === "/auth/forgetPassword" || 
+        steps === "/auth/forgetPassword/" || 
+        steps === "/auth/forgetPassword/step02"
+
+
+    // active , notActive or pass
+
+    const isStepOne = 
+        steps === "/auth" || 
+        steps === "/auth/" || 
+        steps === "/auth/register" || 
+        steps === "/auth/register/" || 
+        steps === "/auth/forgetPassword" || 
+        steps === "/auth/forgetPassword/"
+
+    const isStepTwo = 
+        steps === "/auth/loginVerification" ||
+        steps === "/auth/register/step02" || 
+        steps === "/auth/forgetPassword/step02"
+
+    const isStepThree = steps === "/auth/register/step03"
+
+
+    // style for active and not active steps
+
+    const iconStyle = {
+        active:"w-15 h-15 bg-[#3772FF]",
+        notActive:"w-10 h-10 m-2.5 bg-[#FEFDFF]"
+    }
+
+    const textStyle = {
+        active:"font-bold text-xl text-[#272727]",
+        notActive:"text-md text-[#787878]",
+        pass:"font-bold text-lg text-[#787878]"
+    }
+
+    return (
+        <div className="w-[80%] h-[50%] mx-auto flex flex-col justify-start mt-[5%]">
+
+            {/* step one */}
+            <AuthSteps 
+                icon={stepOneIconActive}
+                stepName={
+                    isLogin ? "وارد کردن شماره همراه یا ایمیل" :
+                    isRegister ? "وارد کردن شماره همراه" :
+                    isForgetPassword && "وارد کردن ایمیل"
+                }  
+                iconStyle={iconStyle.active}  
+                textStyle={isStepOne ? textStyle.active : textStyle.pass}
+            />
+
+            {/* step two */}
+            <AuthSteps 
+                icon={isStepOne ? stepTwoIcon : stepTwoIconActive}
+                stepName={
+                    isLogin ? "تایید کد ارسال شده" :
+                    isRegister ? "تایید کد ارسال شده به شماره همراه" :
+                    isForgetPassword && "وارد کردن رمزعبور جدید"
+                }
+                iconStyle={isStepOne ? iconStyle.notActive : iconStyle.active}
+                textStyle={isStepOne ? textStyle.notActive : isStepTwo ? textStyle.active : isStepThree && textStyle.pass}
+            />
+
+            {/* step three */}
+            {isRegister && <AuthSteps 
+                icon={isStepThree ? stepThreeIconActive : stepThreeIcon}
+                stepName={"وارد کردن اطلاعات حساب کاربری"}
+                iconStyle={isStepThree ? iconStyle.active : iconStyle.notActive}
+                textStyle={isStepThree ? textStyle.active : textStyle.notActive}
+            />}
+        </div>
+    )
+}
+
+export {AuthStepsHandler}
