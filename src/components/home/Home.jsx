@@ -1,7 +1,13 @@
+import { Fragment } from "react"
+import { HomeHeader } from "./header/HomeHeader"
 
 const Home = () => {
     return (
-        <div>Home</div>
+        <Fragment>
+
+            {/* header */}
+            <HomeHeader />
+        </Fragment>
     )
 }
 

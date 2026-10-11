@@ -25,7 +25,7 @@ const Footer = () => {
     }
 
     return (
-        <div className="w-[90%] h-fit ml-[3%] my-20 pb-18 pt-10 bg-[#f4f4f4] rounded-4xl" dir="rtl">
+        <div className="w-[90%] h-fit ml-[3%] my-15 pb-18 pt-10 bg-[#f4f4f4] rounded-4xl" dir="rtl">
             <div className="w-[94%] h-fit mr-[1%] pb-8 border-b-2 border-[#e4e4e4] flex justify-between">
 
                 {/* logo and social media */}
