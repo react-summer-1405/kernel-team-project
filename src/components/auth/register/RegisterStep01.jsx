@@ -1,15 +1,23 @@
 import { Link } from "react-router-dom"
 import { AuthSubmit } from "../authSubmit/AuthSubmit"
-// import { useEffect, useState } from "react"
 import * as Yup from "yup"
-// import passIcon from "../../../assets/icons/auth/lock-password-stroke-rounded 1.svg"
-// import mailIcon from "../../../assets/icons/auth/mail-02-stroke-rounded 1.svg"
 import phoneIcon from "../../../assets/icons/auth/Vector (2).svg"
-
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { useRef } from "react";
 const RegisterStep01 = () => {
 
-    // const [canILook , setCanILook] = useState(false)
-    // const [letMeSeePassword , setLetMeSeePassword] = useState("password")
+    const layoutRef = useRef(null);
+
+    useGSAP(() => {
+    gsap.from(layoutRef.current, {
+    opacity: 0,
+    y: 30,
+    duration: 0.8,
+    ease: "power2.out",
+    });
+}, { scope: layoutRef });
+
 
     const firstField = {
         name:"phoneNumber",
@@ -19,26 +27,7 @@ const RegisterStep01 = () => {
         icon: phoneIcon
     }
 
-    // const secondField = {
-    //     name:"password",
-    //     type: letMeSeePassword,
-    //     holder:"رمزعبور خود را وارد کنید",
-    //     label:"رمزعبور",
-    //     icon: passIcon
-    // }
 
-    // const handleVisiblePassword = () => {
-    //     if (!canILook) {
-    //         setLetMeSeePassword("password")
-    //     }else {
-    //         setLetMeSeePassword("text")
-    //     }
-    // }
-
-    // useEffect(() => {
-    //     handleVisiblePassword()
-    // }, [canILook])
-    
 
     const initialValue = {
         phoneOrGmail: "",
@@ -59,6 +48,7 @@ const RegisterStep01 = () => {
     }
 
     return (
+        <div ref={layoutRef}>
         <div className="w-[88%] md:w-[100%] max-w-xl h-auto md:h-[85%]">
             <h1 className='text-3xl md:text-4xl font-bold mb-2 text-[#272727] whitespace-nowrap'>
                 به آکادمی بحر خوش اومدی!😍
@@ -78,6 +68,7 @@ const RegisterStep01 = () => {
                     ورود به حساب کاربری
                 </Link>
             </div>
+        </div>
         </div>
     )
 }

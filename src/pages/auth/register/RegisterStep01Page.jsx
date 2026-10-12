@@ -1,4 +1,5 @@
-import { RegisterStep01 } from "../../../components/auth/register/registerStep01"
+import { RegisterStep01 } from "../../../components/auth/register/RegisterStep01"
+
 
 
 const RegisterStep01Page = () => {

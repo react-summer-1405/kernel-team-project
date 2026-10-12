@@ -1,11 +1,23 @@
 import { Link } from "react-router-dom"
 import { AuthSubmit } from "../authSubmit/AuthSubmit"
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import * as Yup from "yup"
 import passIcon from "../../../assets/icons/auth/lock-password-stroke-rounded 1.svg"
 import mailIcon from "../../../assets/icons/auth/mail-02-stroke-rounded 1.svg"
-
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
 const Login = () => {
+
+    const layoutRef = useRef(null);
+
+    useGSAP(() => {
+    gsap.from(layoutRef.current, {
+    opacity: 0,
+    y: 30,
+    duration: 0.8,
+    ease: "power2.out",
+    });
+}, { scope: layoutRef });
 
     const [canILook , setCanILook] = useState(false)
     const [letMeSeePassword , setLetMeSeePassword] = useState("password")
@@ -62,6 +74,7 @@ const Login = () => {
     }
 
     return (
+        <div ref={layoutRef}>
         <div className="w-[88%] md:w-[80%] max-w-xl h-auto md:h-[85%]">
             <h1 className='text-3xl md:text-4xl font-bold mb-2 text-[#272727]'>
                 خوش برگشتی! 👋 
@@ -81,6 +94,7 @@ const Login = () => {
                     ایجاد حساب کاربری
                 </Link>
             </div>
+        </div>
         </div>
     )
 }
