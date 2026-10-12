@@ -30,3 +30,5 @@
   --color-boxHeaderAccount: #2A67F9;
   --color-primaryCircle: #91FFAD;
 }
+
+@custom-variant dark (&:where(.dark, .dark *));
