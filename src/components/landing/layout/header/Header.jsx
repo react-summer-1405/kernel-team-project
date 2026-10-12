@@ -1,11 +1,24 @@
-import { Link } from "react-router-dom"
 import academyLogo from "../../../../assets/icons/authLayout/authLogo.svg"
-import darkModeLogo from "../../../../assets/icons/landingLayout/moon-02-stroke-rounded 1.svg"
 import { HeaderNavigates } from "./headerNavigates/HeaderNavigates"
+import { useEffect, useState } from "react"
+import { HeaderHumber } from "./humberMenu/HeaderHumber"
+import { AuthAndDark } from "./authAndDark/AuthAndDark"
 
 const Header = () => {
+
+    const [isDark, setIsDark] = useState(() => {
+        return localStorage.getItem("theme") === "dark"
+    })
+
+    useEffect(() => {
+        document.documentElement.classList.toggle("dark" , isDark)
+
+        localStorage.setItem("theme" , isDark ? "dark" : "light")
+    }, [isDark])
+    
+
     return (
-        <div className="w-[95%] h-fit mx-auto py-[1%] flex justify-between items-center" dir="rtl">
+        <div className="lg:w-[95%] md:w-[97%] w-full h-fit lg:mx-auto py-[1%] flex justify-between items-center relative" dir="rtl">
             {/* logo */}
             <div className="flex items-center gap-5">
 
@@ -13,7 +26,7 @@ const Header = () => {
                 <img src={academyLogo} className="w-10"/>
 
                 {/* note */}
-                <div className="text-[#3772FF] text-lg font-bold">
+                <div className="text-[#3772FF] text-lg font-bold hidden lg:block">
                     آکادمی کدنویسی بحر 
                 </div>
             </div>
@@ -35,25 +48,10 @@ const Header = () => {
             </div>
 
             {/* auth and dark mode */}
-            <div className="flex items-center gap-5">
+            <AuthAndDark isDark={isDark} setIsDark={setIsDark} parentStyle={"lg:flex hidden items-center gap-5"}/>
 
-                {/* dark mode */}
-                <div 
-                    className="
-                        w-12 h-12 rounded-full 
-                        shadow-[0px_0px_2px_#ccc] hover:shadow-[0px_0px_6px_#aaa] 
-                        flex justify-center items-center 
-                        cursor-pointer transition-all
-                    "
-                >
-                    <img src={darkModeLogo} alt="" className="w-[50%]"/>
-                </div>
-
-                {/* link to auth */}
-                <Link to={"/auth"} className="bg-[#3772FF] hover:bg-[#0651ff] transition-colors py-3 px-5 text-[#FEFDFF] rounded-4xl">
-                    ورود یا ثبت نام
-                </Link>
-            </div>
+            {/* humber menu */}
+            <HeaderHumber isDark={isDark} setIsDark={setIsDark} academyLogo={academyLogo}/>
         </div>
     )
 }

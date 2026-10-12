@@ -13,7 +13,7 @@ const FooterNavigating = ({guideProps}) => {
     } = guideProps
 
     return (
-        <div className="flex flex-col gap-4 text-lg font-semibold">
+        <div className="flex flex-col gap-4 text-lg font-semibold order-3">
             {/* title */}
             <h1 className="text-[#787878] mb-5"> {title} </h1>
 

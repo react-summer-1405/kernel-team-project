@@ -5,15 +5,23 @@ const HomeHeader = () => {
     return (
         <div className="w-fit mx-auto my-17 flex flex-col gap-5" dir="rtl">
 
-            <div className="flex items-center gap-3 text-5xl">
+            <div className="flex items-center gap-3 lg:text-5xl sm:text-2xl text-md mx-auto transition-all">
                 <h1> تجربه‌ای بی‌نظیر در یادگیری </h1>
-                <div className="w-13 h-13 shadow-[0_5px_7px_#ccc] rounded-full flex justify-center items-center">
+
+                <div 
+                    className="
+                        lg:w-13 lg:h-13 w-8 h-8
+                        dark:bg-gray-600 
+                        shadow-[0_5px_7px_#ccc] rounded-full 
+                        flex justify-center items-center
+                    "
+                >
                     <img src={headerIcon} alt="" className="w-[60%]" />
                 </div>
                 <h1> کدنویسی؛   </h1>
             </div>
 
-            <div className="flex items-center gap-2 text-5xl mx-auto w-fit">
+            <div className="flex items-center gap-2 lg:text-5xl sm:text-2xl text-md mx-auto w-fit transition-all">
                 از
                 <h1 className="text-[#3772FF]">
                     مبتدی 
@@ -25,16 +33,17 @@ const HomeHeader = () => {
                 !
             </div>
 
-            <span className="w-fit m-auto text-[#787878] text-xl">
+            <span className="w-fit m-auto text-[#787878] lg:text-xl text-sm transition-all sm:scale-100 scale-75">
                 آکادمی فوق تخصصی کدنویسی و برنامه‌نویسی از سنین کودکی تا بزرگسالی
             </span>
 
             <Link 
+                to={"/courses"}
                 className="
                     text-center text-xl text-white 
                     bg-[#3772FF] hover:bg-[#0651ff] 
                     w-fit px-5 py-2.5 mx-auto rounded-4xl
-                    transition-colors
+                    transition-all md:scale-100 scale-50
                 "
             >
                 شروع یادگیری

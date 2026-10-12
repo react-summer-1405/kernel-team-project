@@ -1,7 +1,7 @@
 
 const FooterDescription = () => {
     return (
-        <div className="flex flex-col gap-8 w-78">
+        <div className="flex flex-col gap-8 w-78 order-5 md:order-2">
             {/* title */}
             <h1 className="font-bold text-2xl">
                 آکادمی کدنویسی بحر

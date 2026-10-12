@@ -6,11 +6,11 @@ import telegramIcon from "../../../../../assets/icons/landingLayout/telegram-str
 const FooterLogoAndSocial = () => {
 
     const linkStyle = [
-        "w-fit rounded-4xl shadow-[0_0_2px_#ccc] hover:shadow-[0_0_6px_#ccc] flex gap-2 py-1.5 px-4 transition-all bg-[#FEFDFF]"
+        "w-fit rounded-4xl shadow-[0_0_2px_#ccc] hover:shadow-[0_0_6px_#ccc] flex gap-2 py-1.5 px-4 transition-all bg-[#FEFDFF] dark:bg-gray-400"
     ]
 
     return (
-        <div className="flex flex-col gap-5">
+        <div className="flex flex-col gap-5 order-1">
 
             {/* logo */}
             <img src={footerIcon} className="w-25"/>

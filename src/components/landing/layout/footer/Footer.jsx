@@ -25,8 +25,8 @@ const Footer = () => {
     }
 
     return (
-        <div className="w-[90%] h-fit ml-[3%] my-15 pb-18 pt-10 bg-[#f4f4f4] rounded-4xl" dir="rtl">
-            <div className="w-[94%] h-fit mr-[1%] pb-8 border-b-2 border-[#e4e4e4] flex justify-between">
+        <div className="w-[90%] h-fit ml-[3%] my-15 pb-18 pt-10 bg-[#f4f4f4] dark:bg-gray-800 rounded-4xl" dir="rtl">
+            <div className="w-[94%] h-fit mr-[1%] pb-8 border-b-2 border-[#e4e4e4] flex flex-wrap justify-between gap-2">
 
                 {/* logo and social media */}
                 <FooterLogoAndSocial />
@@ -41,7 +41,14 @@ const Footer = () => {
                 <FooterNavigating guideProps={aboutUsGuideProps}/>
 
                 {/* symbol */}
-                <div className="w-30 h-30 flex items-center text-lg font-semibold text-center bg-[#D9D9D9]">
+                <div 
+                    className="
+                        w-30 h-30 flex items-center 
+                        text-lg font-semibold text-center 
+                        bg-[#D9D9D9] dark:bg-gray-400 
+                        order-2 md:order-5
+                    "
+                >
                     نماد اعتماد الکترونیک
                 </div>
             </div>
