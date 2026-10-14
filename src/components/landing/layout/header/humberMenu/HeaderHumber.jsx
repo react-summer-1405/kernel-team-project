@@ -21,7 +21,7 @@ const HeaderHumber = ({isDark , setIsDark , academyLogo}) => {
             className={`
                 flex flex-col items-center h-fit
                 lg:hidden transition-all duration-200
-                absolute top-0 left-0 bg-white dark:bg-gray-900
+                absolute z-30 top-0 left-0 bg-white dark:bg-gray-900
                 shadow-[0_4px_5px_#ccc]
                 ${humberMenu ? "w-full md:w-1/2" : "w-0"}
             `}
