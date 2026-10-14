@@ -33,17 +33,18 @@ const HomeHeader = () => {
                 !
             </div>
 
-            <span className="w-fit m-auto text-[#787878] lg:text-xl text-sm transition-all sm:scale-100 scale-75">
+            <span className="w-fit m-auto text-[#787878] lg:text-xl sm:text-sm text-[8px] transition-all">
                 آکادمی فوق تخصصی کدنویسی و برنامه‌نویسی از سنین کودکی تا بزرگسالی
             </span>
 
             <Link 
                 to={"/courses"}
                 className="
-                    text-center text-xl text-white 
+                    text-center md:text-xl text-sm text-white 
                     bg-[#3772FF] hover:bg-[#0651ff] 
-                    w-fit px-5 py-2.5 mx-auto rounded-4xl
-                    transition-all md:scale-100 scale-50
+                    w-fit md:px-5 md:py-2.5 px-2.5 py-1.75
+                    mx-auto rounded-4xl
+                    transition-all
                 "
             >
                 شروع یادگیری
