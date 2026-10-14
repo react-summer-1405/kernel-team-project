@@ -1,11 +1,24 @@
-import { Link } from "react-router-dom"
+import { Link, useNavigate  } from "react-router-dom"
 import { AuthSubmit } from "../authSubmit/AuthSubmit"
+import { useMutation } from "@tanstack/react-query";
+import { registerRequest } from "../../../services/api/post-data/Register";
 import * as Yup from "yup"
-import phoneIcon from "../../../assets/icons/auth/Vector (2).svg"
+import mailIcon from "../../../assets/icons/auth/mail-02-stroke-rounded 1.svg"
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { useRef } from "react";
 const RegisterStep01 = () => {
+
+
+    const navigate = useNavigate();
+
+    const { mutate, isPending } = useMutation({
+    mutationFn: registerRequest,
+    onSuccess: (res, variables) => {
+        console.log(res);
+        navigate("/auth/register/step02",{ state: {gmail: variables.gmail}});
+    },
+});
 
     const layoutRef = useRef(null);
 
@@ -20,24 +33,21 @@ const RegisterStep01 = () => {
 
 
     const firstField = {
-        name:"phoneNumber",
-        type:"text",
-        holder:"شماره همراه خود را وارد کنید",
-        label:"شماره همراه",
-        icon: phoneIcon
+        name:"gmail",
+        type:"email",
+        holder:"ایمیل خود را وارد کنید",
+        label:"ایمیل",
+        icon: mailIcon
     }
 
 
 
     const initialValue = {
-        phoneOrGmail: "",
-        password: "",
-        rememberMe: false,
+        gmail: "",
     }
 
     const validationSchema = Yup.object({
-    phoneOrGmail: Yup.string().email("این فیلد باید به صورت شماره پر شود").required("ایمیل اجباری است"),
-    password: Yup.string().required("رمز عبور اجباری است").min(6,"رمز عبور قوی تری انتخاب کنید").max(20,"رمز عبورتان طولانی است"),
+    gmail: Yup.string().email("این فیلد باید به صورت ایمیل پر شود").required("ایمیل اجباری است"),
     })
 
     const authProps = {
@@ -45,6 +55,8 @@ const RegisterStep01 = () => {
         initialValue:initialValue,
         validationSchema:validationSchema,
         buttonText:"ارسال کد تایید",
+        onSubmit: mutate,
+        isPending: isPending,
     }
 
     return (
@@ -55,8 +67,11 @@ const RegisterStep01 = () => {
             </h1>
 
             <p className='text-[#787878] text-base md:text-lg my-4 md:my-6 p-1 md:p-2'>
-                لطفا برای ثبت نام شماره همراه خود را وارد کنید تا برای شما کد   
+                لطفا برای ثبت نام ایمیل خود را وارد کنید تا برای شما کد  
+                <br/>
+                تایید ارسال شود
             </p>
+            
 
             <AuthSubmit authProps={authProps}/>
 

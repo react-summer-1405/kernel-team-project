@@ -1,12 +1,29 @@
-import { Link } from "react-router-dom"
+import { Link, useNavigate  } from "react-router-dom"
 import { AuthSubmit } from "../authSubmit/AuthSubmit"
 import { useEffect, useRef, useState } from "react"
+import { useMutation } from "@tanstack/react-query";
+import { loginRequest } from "../../../services/api/post-data/Login";
 import * as Yup from "yup"
 import passIcon from "../../../assets/icons/auth/lock-password-stroke-rounded 1.svg"
 import mailIcon from "../../../assets/icons/auth/mail-02-stroke-rounded 1.svg"
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import { setItem } from "../../../hooks/local-storage";
 const Login = () => {
+    const navigate = useNavigate();
+    const { mutate, isPending } = useMutation({
+    mutationFn: loginRequest,
+        onSuccess: (res, variables) => {
+        if (variables.rememberMe) {
+            setItem("token", res.token);
+            navigate("/");
+        } else {
+            navigate("/auth/loginVerification", {
+                state: { phoneOrGmail: variables.phoneOrGmail },
+            });
+        };
+    },
+});
 
     const layoutRef = useRef(null);
 
@@ -71,6 +88,8 @@ const Login = () => {
         initialValue:initialValue,
         validationSchema:validationSchema,
         buttonText:"ورود به حساب کاربری",
+        onSubmit: mutate,
+        isPending: isPending,
     }
 
     return (

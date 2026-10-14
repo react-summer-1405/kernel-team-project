@@ -1,4 +1,4 @@
-import { RegisterStep03 } from "../../../components/auth/register/registerStep03"
+import { RegisterStep03 } from "../../../components/auth/register/RegisterStep03"
 
 const RegisterStep03Page = () => {
     return (

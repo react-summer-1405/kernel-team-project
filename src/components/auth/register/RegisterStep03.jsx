@@ -1,6 +1,8 @@
-import { Link } from "react-router-dom"
+import { useLocation, useNavigate } from "react-router-dom"
 import { AuthSubmit } from "../authSubmit/AuthSubmit"
 import { useEffect, useRef, useState } from "react"
+import { useMutation } from "@tanstack/react-query"
+import { register } from "../../../services/api/post-data/Register"
 import * as Yup from "yup"
 import passIcon from "../../../assets/icons/auth/lock-password-stroke-rounded 1.svg"
 import mailIcon from "../../../assets/icons/auth/mail-02-stroke-rounded 1.svg"
@@ -10,6 +12,7 @@ import gsap from "gsap";
 
 const RegisterStep03 = () => {
 
+    const navigate = useNavigate();
     const layoutRef = useRef(null);
 
     useGSAP(() => {
@@ -24,8 +27,24 @@ const RegisterStep03 = () => {
     const [canILook , setCanILook] = useState(false)
     const [letMeSeePassword , setLetMeSeePassword] = useState("password")
 
+    const location = useLocation();
+    const gmail = location.state?.gmail || "";
+    const PhoneNumber = location.state?.PhoneNumber || "";
+    console.log(gmail,PhoneNumber,("اطلاعات منتقل شده :"));
+
+    const { mutate, isPending } = useMutation({
+        mutationFn: register,
+        onSuccess: (res) => {
+            console.log(res);
+            navigate("/auth");
+        },
+        onError: (error) => {
+            console.log(error.response?.data || error.message);
+        },
+    });
+
     const firstField = {
-        name:"Gmail",
+        name:"gmail",
         type:"email",
         holder:"ایمیل خود را وارد کنید",
         label:"ایمیل",
@@ -54,13 +73,14 @@ const RegisterStep03 = () => {
     
 
     const initialValue = {
-        phoneOrGmail: "",
+        gmail: gmail,
         password: "",
+        phoneNumber: PhoneNumber,
         rememberMe: false,
     }
 
     const validationSchema = Yup.object({
-    phoneOrGmail: Yup.string().email("این فیلد باید به صورت ایمیل پر شود").required("ایمیل اجباری است"),
+    gmail: Yup.string().email("ایمیل معتبر وارد کنید").required("ایمیل اجباری است"),
     password: Yup.string().required("رمز عبور اجباری است").min(6,"رمز عبور قوی تری انتخاب کنید").max(20,"رمز عبورتان طولانی است"),
     })
 
@@ -71,7 +91,15 @@ const RegisterStep03 = () => {
         setCanILook2:setCanILook,
         initialValue:initialValue,
         validationSchema:validationSchema,
-        buttonText:"ورود به حساب کاربری",
+        buttonText:"ثبت اطلاعات",
+        onSubmit: (values) => {
+            mutate({
+                gmail: values.gmail,
+                password: values.password,
+                phoneNumber: values.phoneNumber,
+            });
+        },
+        isPending: isPending,
     }
 
     return (

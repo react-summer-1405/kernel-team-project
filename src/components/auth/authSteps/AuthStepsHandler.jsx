@@ -49,7 +49,7 @@ const AuthStepsHandler = () => {
     const isStepThree = steps === "/auth/register/step03"
 
 
-    // style for active and not active steps
+    // style for active and not active steps  
 
     const iconStyle = {
         active:"w-15 h-15 bg-[#3772FF]",
@@ -70,7 +70,7 @@ const AuthStepsHandler = () => {
                 icon={stepOneIconActive}
                 stepName={
                     isLogin ? "وارد کردن شماره همراه یا ایمیل" :
-                    isRegister ? "وارد کردن شماره همراه" :
+                    isRegister ? "وارد کردن ایمیل" :
                     isForgetPassword && "وارد کردن ایمیل"
                 }  
                 iconStyle={iconStyle.active}  
@@ -82,7 +82,7 @@ const AuthStepsHandler = () => {
                 icon={isStepOne ? stepTwoIcon : stepTwoIconActive}
                 stepName={
                     isLogin ? "تایید کد ارسال شده" :
-                    isRegister ? "تایید کد ارسال شده به شماره همراه" :
+                    isRegister ? "تایید کد ارسال شده به ایمیل" :
                     isForgetPassword && "وارد کردن رمزعبور جدید"
                 }
                 iconStyle={isStepOne ? iconStyle.notActive : iconStyle.active}

@@ -1,4 +1,6 @@
-import { Link } from "react-router-dom"
+import { Link, useNavigate  } from "react-router-dom"
+import { useMutation } from "@tanstack/react-query"
+import { forgetPasswordRequest } from "../../../services/api/post-data/ForgetPass"
 import { AuthSubmit } from "../authSubmit/AuthSubmit"
 import * as Yup from "yup"
 import mailIcon from "../../../assets/icons/auth/mail-02-stroke-rounded 1.svg"
@@ -17,7 +19,19 @@ const ForgetPassStep01 = () => {
     ease: "power2.out",
     });
 }, { scope: layoutRef });
-
+    const navigate = useNavigate();
+    const { mutate, isPending } = useMutation({
+    mutationFn: forgetPasswordRequest,
+        onSuccess: (res, variables) => {
+            console.log(res);
+            navigate("/auth/forgetPassword/step02", {
+                state: { email: variables.email },
+            });
+        },
+            onError: (error) => {
+                console.log(error.response?.data || error.message);
+            },
+});
 
     const firstField = {
         name:"gmail",
@@ -29,22 +43,23 @@ const ForgetPassStep01 = () => {
     
 
     const initialValue = {
-        phoneOrGmail: "",
-        password: "",
-        rememberMe: false,
+        gmail: "",
     }
 
     const validationSchema = Yup.object({
-    phoneOrGmail: Yup.string().email("این فیلد باید به صورت ایمیل پر شود").required("ایمیل اجباری است"),
-    password: Yup.string().required("رمز عبور اجباری است").min(6,"رمز عبور قوی تری انتخاب کنید").max(20,"رمز عبورتان طولانی است"),
+    gmail: Yup.string().email("این فیلد باید به صورت ایمیل پر شود").required("ایمیل اجباری است"),
     })
 
     const authProps = {
         firstField:firstField,
-        
         initialValue:initialValue,
         validationSchema:validationSchema,
         buttonText:"ارسال لینک",
+        onSubmit: (values) => mutate({
+            email: values.gmail,
+            baseUrl: "https://localhost:5173/resetpassword",
+        }),
+            isPending: isPending,
     }
 
     return (
@@ -54,20 +69,23 @@ const ForgetPassStep01 = () => {
                 فراموشی رمزعبور؟🔐
             </h1>
 
-            <p className='text-[#787878] text-base md:text-lg my-4 md:my-6 p-1 md:p-2'>
+            <p className='text-[#787878] text-base md:text-lg my-4 md:my-6 p-1 md:p-2 text-nowrap'>
                 اگر رمزعبور خود را فراموش کرده‌اید ایمیل خود را وارد کنید
-                <p>تا لینک صفحه تغییر رمزعبور برای شما ارسال شود</p>
+                <br />
+                تا لینک صفحه تغییر رمزعبور برای شما ارسال شود
+                
             </p>
 
             
             <AuthSubmit authProps={authProps}/>
-            <div className='p-4 m-auto text-sm md:text-lg font-bold flex flex-wrap gap-2 justify-center text-[#272727]'>
+            <div className='p-4 m-auto text-sm md:text-lg font-bold flex flex-wrap gap-2 justify-center text-[#272727] text-nowrap'>
                 <h2 className='text-center'>
                     رمز عبور خود را فراموش نکردید؟
-                </h2>
-                <Link to='/auth' className="underline">
+                    <Link to='/auth' className="underline text-nowrap">
                     ورود حساب کاربری
-                </Link>
+                    </Link>
+                </h2>
+                
             </div>
             
         </div>

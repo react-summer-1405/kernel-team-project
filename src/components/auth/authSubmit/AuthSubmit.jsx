@@ -2,6 +2,8 @@ import { CheckField } from "./checkField/checkField"
 import { NormalField } from "./normalField/NormalField"
 import { Form, Formik } from "formik"
 
+
+
 const AuthSubmit = ({authProps}) => {
 
     const {
@@ -15,6 +17,8 @@ const AuthSubmit = ({authProps}) => {
         initialValue , 
         validationSchema , 
         buttonText,
+        onSubmit,
+        isPending,
     } = authProps
 
     return (
@@ -22,6 +26,7 @@ const AuthSubmit = ({authProps}) => {
             initialValues={initialValue}
             onSubmit={ (value) => {
                 console.log(value)
+                onSubmit?.(value)
             }}
             validationSchema={validationSchema}
         >
@@ -37,6 +42,7 @@ const AuthSubmit = ({authProps}) => {
 
                 <button 
                     type="submit"
+                    disabled={isPending}
                     className=" 
                         w-full h-[14%] bg-[#3772FF] hover:bg-[#0651ff] 
                         font-bold py-[2.5%] mt-[5%] rounded-4xl cursor-pointer

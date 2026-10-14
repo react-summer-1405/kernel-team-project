@@ -25,14 +25,14 @@ useGSAP(() => {
 
     const firstField = {
         name:"password",
-        type:"letMeSeePassword",
+        type:letMeSeePassword,
         holder:"رمز عبور جدید خود را وارد کنید",
         label:"رمز عبور",
         icon: passIcon
     }
 
     const secondField = {
-        name:"password",
+        name:"confirmPassword",
         type: letMeSeePassword,
         holder:"رمزعبور جدید خود را دوباره وارد کنید",
         label:"تکرار رمز عبور",
@@ -55,15 +55,14 @@ useGSAP(() => {
     
 
     const initialValue = {
-        phoneOrGmail: "",
+        confirmPassword: "",
         password: "",
-        rememberMe: false,
     }
 
     const validationSchema = Yup.object({
-    phoneOrGmail: Yup.string().email("این فیلد باید به صورت ایمیل پر شود").required("ایمیل اجباری است"),
-    password: Yup.string().required("رمز عبور اجباری است").min(6,"رمز عبور قوی تری انتخاب کنید").max(20,"رمز عبورتان طولانی است"),
-    })
+    password: Yup.string().required("رمز عبور اجباری است").min(6, "رمز عبور قوی تری انتخاب کنید").max(20, "رمز عبورتان طولانی است"),
+    confirmPassword: Yup.string().required("تکرار رمز عبور اجباری است").oneOf([Yup.ref("password")], "رمزها یکسان نیستند"),
+})
 
     const authProps = {
         firstField:firstField,
@@ -71,7 +70,7 @@ useGSAP(() => {
         canILook1:canILook,
         canILook2:canILook,
         setCanILook1:setCanILook,
-        setCanILook2:setCanILook2,
+        setCanILook2:setCanILook,
         initialValue:initialValue,
         validationSchema:validationSchema,
         buttonText:"تایید رمز عبور",
@@ -83,12 +82,13 @@ useGSAP(() => {
             <h1 className='text-3xl md:text-4xl font-bold mb-2 text-[#272727] whitespace-nowrap'>
                 رمز عبور جدید🔐
             </h1>
-
+            <div className="text-nowrap">
             <p className='text-[#787878] text-base md:text-lg my-4 md:my-6 p-1 md:p-2'>
                 اگر رمزعبور خود را فراموش کرده‌اید ایمیل خود را وارد کنید
-                <p>تا لینک صفحه تغییر رمزعبور برای شما ارسال شود</p>
+                <br/>
+                تا لینک صفحه تغییر رمزعبور برای شما ارسال شود
             </p>
-            
+            </div>
             
             <AuthSubmit authProps={authProps}/>
             

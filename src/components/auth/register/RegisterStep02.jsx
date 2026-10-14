@@ -1,11 +1,40 @@
+
+import { useNavigate, useLocation } from "react-router-dom"
+import { useMutation } from "@tanstack/react-query"
+import { verifyMessageRequest } from "../../../services/api/post-data/Register"
 import * as Yup from "yup"
 import { TwoStepVerification } from "../twoStepVerification/TwoStepVerification"
-import mailIcon from "../../../assets/icons/auth/arrow-move-up-left-stroke-rounded 1.svg"
+import backIcon from "../../../assets/icons/auth/arrow-move-up-left-stroke-rounded 1.svg"
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { useRef } from "react";
 
 const RegisterStep02 = () => {
+
+    const phoneField = {
+        name:"PhoneNumber",
+        type:"tell",
+        holder: "شماره همراه خود را وارد کنید",
+        label: "شماره همراه",
+    }
+
+    const navigate = useNavigate();
+    const location = useLocation();
+    const gmail = location.state?.gmail;
+
+    const { mutate, isPending } = useMutation({
+            mutationFn: verifyMessageRequest,
+            onSuccess: (res, variables) => {
+                console.log(res);
+                
+                navigate("/auth/register/step03", {
+                    state: {
+                        gmail: gmail,
+                        PhoneNumber: variables.PhoneNumber,
+                    },
+                });
+            },
+        });
 
     const layoutRef = useRef(null);
 
@@ -21,11 +50,12 @@ const RegisterStep02 = () => {
     const verificationField = {
         name:"twoStepVerification",
         label:"کد تایید"
-
     }
+    
 
     const initialValue = {
-        twoStepVerification: ""
+        twoStepVerification: "",
+        PhoneNumber: "",
     }
 
     const validationSchema = Yup.object({
@@ -38,9 +68,17 @@ const RegisterStep02 = () => {
     validationSchema:validationSchema,
     buttonText:"تایید",
     linkTo:"/auth/register",
-    linkNote:"تغییر شماره همراه",
-    icon: mailIcon
+    linkNote:"تغییر ایمیل",
+    linkIcon: backIcon,
+    phoneField: phoneField,
+    gmail: gmail,
 
+    onSubmit: (values) => mutate({
+        gmail: gmail, 
+        verifyCode: values.twoStepVerification,
+        PhoneNumber:values.PhoneNumber,
+    }),
+        isPending: isPending,
     }
 
     return (
@@ -51,7 +89,7 @@ const RegisterStep02 = () => {
             </h1>
 
             <p className='text-[#787878] text-ms my-4 md:my-6 py-1 md:py-2 whitespace-nowrap'>
-                    لطفا کد ارسال شده به شماره <span dir='ltr' className='text-[#3772ff]'>09382235050</span> را وارد کنید
+                    لطفا کد ارسال شده به ایمیل  را وارد کنید
             </p>
 
             

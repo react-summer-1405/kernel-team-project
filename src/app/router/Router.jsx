@@ -1,13 +1,14 @@
 import { createBrowserRouter } from "react-router-dom"
-import { LoginPage } from "../../pages/auth/login/LoginPage"
 import HomePage from "../../pages/home/HomePage"
 import { AuthLayoutPage } from "../../pages/auth/AuthLayoutPage"
+import { LoginPage } from "../../pages/auth/login/LoginPage"
 import { LoginVerification } from "../../components/auth/login/LoginVerification"
 import { RegisterStep01Page } from "../../pages/auth/register/RegisterStep01Page"
 import { RegisterStep02Page } from "../../pages/auth/register/RegisterStep02Page"
-import { ForgetPassStep01page } from "../../pages/auth/ForgetPass/ForgetPassStep01page"
-import { RegisterStep03 } from "../../components/auth/register/registerStep03"
 import { RegisterStep03Page } from "../../pages/auth/register/RegisterStep03Page"
+import { ForgetPassStep01page } from "../../pages/auth/ForgetPass/ForgetPassStep01page"
+import { ForgetPassStep02 } from "../../components/auth/forgetPass/ForgetPassStep02"
+
 
 const router = createBrowserRouter ([
     {path: "/" , element: <HomePage />},
@@ -17,9 +18,9 @@ const router = createBrowserRouter ([
         {path: "/auth/loginVerification" , element: <LoginVerification />},
         {path: "/auth/register" , element: <RegisterStep01Page />},
         {path: "/auth/register/step02" , element: <RegisterStep02Page />},
-        {path: "/auth/register/step03" , element: <RegisterStep03 />},
+        {path: "/auth/register/step03" , element: <RegisterStep03Page />},
         {path: "/auth/forgetPassword" , element: <ForgetPassStep01page />},
-        {path: "/auth/forgetPassword/step02" , element: <RegisterStep03Page />},
+        {path: "/auth/forgetPassword/step02" , element: <ForgetPassStep02 />},
         ]
     },
 ])
