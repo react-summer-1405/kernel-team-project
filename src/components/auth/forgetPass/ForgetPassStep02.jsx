@@ -5,7 +5,7 @@ import { useMutation } from "@tanstack/react-query"
 import { ResetPasswordRequest } from "../../../services/api/post-data/ForgetPass"
 import * as Yup from "yup"
 import mailIcon from "../../../assets/icons/auth/mail-02-stroke-rounded 1.svg"
-import passIcon from "../../../assets/icons/auth/arrow-move-up-left-stroke-rounded 1.svg"
+import passIcon from "../../../assets/icons/auth/lock-password-stroke-rounded 1.svg"
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 const ForgetPassStep02 = () => {
