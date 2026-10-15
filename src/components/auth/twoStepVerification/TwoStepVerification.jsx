@@ -1,7 +1,9 @@
 import { Form, Formik } from "formik"
+import { useMutation } from "@tanstack/react-query"
 import { VerificationField } from "../authSubmit/verificationField/VerificationField"
 import timeIcon from "../../../assets/icons/auth/time-quarter-pass-stroke-rounded 1.svg"
 import { Link } from "react-router-dom"
+import { NormalField } from "../authSubmit/normalField/NormalField"
 
 const TwoStepVerification = ({authProps}) => {
 
@@ -10,25 +12,59 @@ const TwoStepVerification = ({authProps}) => {
         linkTo = undefined,
         linkIcon = undefined,
         linkNote = undefined,
-        initialValue , 
+        initialValue, 
         validationSchema , 
         buttonText,
+        onSubmit,
+        isPending,
+        
     } = authProps
+
+    const verifyMutation = useMutation({
+    mutationFn: async (value) => {
+        const response = await fetch(
+            `${import.meta.env.VITE_BASE_URL}/Sign/VerifyMessage`,
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    gmail: authProps.gmail,
+                    verifyCode: value.twoStepVerification,
+                }),
+            }
+        )
+
+        const data = await response.json()
+
+        if (!response.ok) {
+            throw new Error(data.message || "تأیید کد ناموفق بود")
+        }
+
+        return data
+    },
+})
 
     return (
         <Formik
             initialValues={initialValue}
-            onSubmit={ (value) => {
-                console.log(value)
-            }}
+            onSubmit={onSubmit}
             validationSchema={validationSchema}
         >
             <Form>
+                {verifyMutation.isError && 
+                <p className="mt-3 text-red-500">
+                    {verifyMutation.error.message}
+                </p>
+                }
+                {authProps.phoneField && <NormalField fieldDetails={authProps.phoneField}/>}
                 {/* verification field */}
                 <VerificationField verificationField={verificationField}/>
 
                 <button
                     type="submit"
+                    disabled={isPending}
                     className="
                         w-full h-[14%] bg-[#3772FF] hover:bg-[#0651ff] 
                         font-bold py-[2.5%] mt-[5%] rounded-4xl cursor-pointer
