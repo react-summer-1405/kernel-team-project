@@ -1,9 +1,10 @@
 import { createBrowserRouter } from "react-router-dom"
-import HomePage from "../../pages/home/HomePage"
-import { AuthLayoutPage } from "../../pages/auth/AuthLayoutPage"
 import { LoginPage } from "../../pages/auth/login/LoginPage"
+import { HomePage } from "../../pages/home/HomePage"
+import { AuthLayoutPage } from "../../pages/auth/AuthLayoutPage"
 import { LoginVerification } from "../../components/auth/login/LoginVerification"
-import { LandingLayoutPage } from "../../pages/landingLayoutPage/LandingLayoutPage"
+import { LandingLayoutPage } from "../../pages/landingLayout/LandingLayoutPage"
+import { CoursesPage } from "../../pages/courses/CoursesPage"
 import { RegisterStep01Page } from "../../pages/auth/register/RegisterStep01Page"
 import { RegisterStep02Page } from "../../pages/auth/register/RegisterStep02Page"
 import { RegisterStep03Page } from "../../pages/auth/register/RegisterStep03Page"
@@ -15,7 +16,8 @@ const router = createBrowserRouter([
         path: "/",
         element: <LandingLayoutPage />,
         children: [
-            { path: "/", element: <HomePage /> },
+            {path: "/" , element: <HomePage />},
+            {path: "/courses" , element: <CoursesPage />},
         ]
     },
     {
