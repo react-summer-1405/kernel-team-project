@@ -1,7 +1,7 @@
 import { CheckField } from "./checkField/checkField"
 import { NormalField } from "./normalField/NormalField"
 import { Form, Formik } from "formik"
-
+import { VerificationField } from "./verificationField/VerificationField"
 
 
 const AuthSubmit = ({authProps}) => {
@@ -9,7 +9,8 @@ const AuthSubmit = ({authProps}) => {
     const {
         firstField = undefined , 
         secondField = undefined ,
-        thirdField = undefined ,  
+        thirdField = undefined ,
+        codeField = undefined,  
         canILook1 = undefined , 
         setCanILook1 , 
         canILook2 = undefined , 
@@ -31,6 +32,8 @@ const AuthSubmit = ({authProps}) => {
             validationSchema={validationSchema}
         >
             <Form>
+                {/* code field */}
+                {codeField && <VerificationField verificationField={codeField}/>}
                 {/* first field */}
                 {firstField && <NormalField canILook={canILook1} setCanILook={setCanILook1} fieldDetails={firstField}/>}
 
@@ -43,9 +46,9 @@ const AuthSubmit = ({authProps}) => {
                 <button 
                     type="submit"
                     disabled={isPending}
-                    className=" 
-                        w-full h-[14%] bg-[#3772FF] hover:bg-[#0651ff] 
-                        font-bold py-[2.5%] mt-[5%] rounded-4xl cursor-pointer
+                    className="
+                        w-full h-12 md:h-[14%] bg-[#3772FF] hover:bg-[#0651ff] 
+                        font-bold text-sm md:text-base md:py-[2.5%] mt-6 md:mt-[5%] rounded-4xl cursor-pointer
                         text-white transition-all
                     "
                 >

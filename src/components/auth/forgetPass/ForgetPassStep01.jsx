@@ -19,6 +19,7 @@ const ForgetPassStep01 = () => {
     ease: "power2.out",
     });
 }, { scope: layoutRef });
+
     const navigate = useNavigate();
     const { mutate, isPending } = useMutation({
     mutationFn: forgetPasswordRequest,

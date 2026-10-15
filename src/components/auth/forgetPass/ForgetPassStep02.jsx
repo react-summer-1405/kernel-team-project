@@ -1,11 +1,30 @@
-import { Link } from "react-router-dom"
+import { Link, useLocation, useNavigate } from "react-router-dom"
 import { AuthSubmit } from "../authSubmit/AuthSubmit"
 import { useEffect, useRef, useState } from "react"
+import { useMutation } from "@tanstack/react-query"
+import { ResetPasswordRequest } from "../../../services/api/post-data/ForgetPass"
 import * as Yup from "yup"
-import passIcon from "../../../assets/icons/auth/lock-password-stroke-rounded 1.svg"
+import mailIcon from "../../../assets/icons/auth/mail-02-stroke-rounded 1.svg"
+import passIcon from "../../../assets/icons/auth/arrow-move-up-left-stroke-rounded 1.svg"
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 const ForgetPassStep02 = () => {
+
+
+    const navigate = useNavigate();
+    const location = useLocation();
+    const gmail = location.state?.email;
+
+    const { mutate, isPending } = useMutation({
+            mutationFn: ResetPasswordRequest,
+            onSuccess: (res) => {
+                console.log(res);
+                navigate("/auth");
+            },
+            onError: (error) => {
+                console.log(error.response?.data || error.message);
+            },
+    });
 
     const layoutRef = useRef(null);
 
@@ -22,6 +41,13 @@ useGSAP(() => {
     const [letMeSeePassword , setLetMeSeePassword] = useState("password")
 
 
+    const codeField = {
+    name: "resetValue",
+    type: "text",
+    holder: "کد ارسال شده را وارد کنید",
+    label: "کد تایید",
+    icon: mailIcon
+}
 
     const firstField = {
         name:"password",
@@ -57,16 +83,19 @@ useGSAP(() => {
     const initialValue = {
         confirmPassword: "",
         password: "",
+        resetValue:"",
     }
 
     const validationSchema = Yup.object({
     password: Yup.string().required("رمز عبور اجباری است").min(6, "رمز عبور قوی تری انتخاب کنید").max(20, "رمز عبورتان طولانی است"),
     confirmPassword: Yup.string().required("تکرار رمز عبور اجباری است").oneOf([Yup.ref("password")], "رمزها یکسان نیستند"),
+    resetValue: Yup.string().required("کد اجباری است"),
 })
 
     const authProps = {
         firstField:firstField,
         secondField:secondField,
+        codeField: codeField,
         canILook1:canILook,
         canILook2:canILook,
         setCanILook1:setCanILook,
@@ -74,11 +103,17 @@ useGSAP(() => {
         initialValue:initialValue,
         validationSchema:validationSchema,
         buttonText:"تایید رمز عبور",
+        onSubmit: (values) => mutate({
+            gmail: gmail,
+            newPassword: values.password,
+            resetValue: values.resetValue,
+        }),
+        isPending: isPending,
     }
 
     return (
         <div ref={layoutRef}>
-        <div className="w-[88%] md:w-[80%] max-w-xl h-auto md:h-[85%]">
+        <div className="w-[88%] md:w-[100%] max-w-xl h-auto md:h-[85%]">
             <h1 className='text-3xl md:text-4xl font-bold mb-2 text-[#272727] whitespace-nowrap'>
                 رمز عبور جدید🔐
             </h1>

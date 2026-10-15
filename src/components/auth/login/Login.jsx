@@ -95,11 +95,11 @@ const Login = () => {
     return (
         <div ref={layoutRef}>
         <div className="w-[88%] md:w-[80%] max-w-xl h-auto md:h-[85%]">
-            <h1 className='text-3xl md:text-4xl font-bold mb-2 text-[#272727]'>
+            <h1 className='text-2xl md:text-4xl font-bold mb-2 text-[#272727]'>
                 خوش برگشتی! 👋 
             </h1>
 
-            <p className='text-[#787878] text-base md:text-lg my-4 md:my-6 p-1 md:p-2'>
+            <p className='text-[#787878] text-sm md:text-lg my-4 md:my-6 p-0 md:p-2'>
                 لطفا برای ورود به پنل خود ایمیل یا شماره همراه و رمزعبور خود را وارد کنید
             </p>
 
