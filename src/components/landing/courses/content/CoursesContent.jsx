@@ -10,7 +10,7 @@ const CoursesContent = () => {
         >
             
             {/* right */}
-            <div className="w-[77%]">
+            <div id="coursesWrapper" className="w-[77%]">
 
                 {/* sort */}
                 <CoursesSort />

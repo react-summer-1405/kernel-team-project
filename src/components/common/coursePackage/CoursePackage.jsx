@@ -4,40 +4,40 @@ import { CourseUpperPart } from "./upperPart/CourseUpperPart"
 const CoursePackage = ({courseDetail}) => {
 
     const {
-        name ,
-        picture , 
+        title ,
+        imageAddress , 
         category , 
         level , 
         rate , 
-        master , 
-        time , 
+        fullName , 
+        startTime , 
         status , 
-        isLive , 
-        students , 
-        price , 
+        active , 
+        capacity , 
+        cost , 
         like , 
         dislike , 
-        description
+        miniDescribe
     } = courseDetail
 
     const upperProps = {
-        picture: picture , 
+        picture: imageAddress , 
         category: category , 
         level: level , 
-        isLive: isLive
+        isLive: active
     }
 
     const bottomProps = {
-        name: name ,
-        master: master , 
-        time: time , 
+        name: title ,
+        master: fullName , 
+        time: startTime , 
         status: status ,
-        students: students , 
-        price: price , 
+        students: capacity , 
+        price: cost , 
         like: like , 
         dislike: dislike , 
         rate:rate , 
-        description: description
+        description: miniDescribe
     }
 
     return (
