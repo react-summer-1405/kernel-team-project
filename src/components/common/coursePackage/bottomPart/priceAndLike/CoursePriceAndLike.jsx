@@ -15,13 +15,13 @@ const CoursePriceAndLike = ({price , like , dislike }) => {
                 {/* dislike */}
                 <div title={like} className="w-fit max-w-1/2 flex items-center gap-1 truncate">
                     <span className="truncate max-w-[70%]"> {like} </span>
-                    <img src={disLikeIcon} className="h-full cursor-pointer" />
+                    <img src={disLikeIcon} className="h-full" />
                 </div>
 
                 {/* like */}
                 <div title={dislike} className="w-fit max-w-1/2 flex items-center gap-1">
                     <span className="truncate max-w-[70%]"> {dislike} </span>
-                    <img src={likeIcon} className="h-full cursor-pointer" />
+                    <img src={likeIcon} className="h-full" />
                 </div>
             </div>
         </div>

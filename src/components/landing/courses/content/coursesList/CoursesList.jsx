@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useRef, useState } from "react"
+import { Fragment, useEffect, useState } from "react"
 import { CoursePackage } from "../../../../common/coursePackage/CoursePackage"
 import { useQuery } from "@tanstack/react-query"
 import { getCoursesList } from "../../../../../services/api/get-data/CoursesList"
@@ -34,8 +34,6 @@ const CoursesList = () => {
     //     {id:22 , name:"ری‌اکت جی‌اس" , picture:"" , category:"برنامه نویسی" , level:"مبتدی" , rate:1 , master:"محسن اسفندیاری , مهدی اصغری" , time:14050220 , status:"شروع" , isLive:false , students:80 , price:1800000 , like:20 , dislike:5 , description:"آموزش صفر تا صد کتابخانه پرطرفدار جی‌اس یعنی ری‌اکت همراه تسک های م..."},
     // ]
 
-    const toastId = useRef(null)
-
     const dispatch = useDispatch()
 
     const [RowsOfPage] = useState(6)
@@ -59,12 +57,6 @@ const CoursesList = () => {
     }
 
     useEffect(() => {
-        if (isPending) {
-            toastId.current = toast.loading("در حال بارگذاری..." , {id:"loading",})
-        } else {
-            toast.dismiss("loading")
-            // dispatch(setCoursesData(data?.courseDtos))
-        }
         if (isError) return toast.error("خطایی رخ داده است")
         console.log(data , isPending , isError)
     }, [isPending , isError , data])
