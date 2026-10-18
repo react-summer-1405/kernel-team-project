@@ -10,6 +10,7 @@ import { RegisterStep02Page } from "../../pages/auth/register/RegisterStep02Page
 import { RegisterStep03Page } from "../../pages/auth/register/RegisterStep03Page"
 import { ForgetPassStep01page } from "../../pages/auth/forgetPass/ForgetPassStep01page"
 import { ForgetPassStep02page } from "../../pages/auth/forgetPass/ForgetPassStep02page"
+import { NewsDetailPage } from "../../pages/newsDetail/NewsDetailPage"
 
 const router = createBrowserRouter([
     {
@@ -31,6 +32,15 @@ const router = createBrowserRouter([
             { path: "/auth/register/step03", element: <RegisterStep03Page /> },
             { path: "/auth/forgetPassword", element: <ForgetPassStep01page /> },
             { path: "/auth/forgetPassword/step02", element: <ForgetPassStep02page /> },
+        ]
+    },
+    {
+        path: "/",
+        element: <LandingLayoutPage />,
+        children: [
+            {path: "/" , element: <HomePage />},
+            {path: "/courses" , element: <CoursesPage />},
+            {path: "/news/:id" , element: <NewsDetailPage />},
         ]
     },
 ])
