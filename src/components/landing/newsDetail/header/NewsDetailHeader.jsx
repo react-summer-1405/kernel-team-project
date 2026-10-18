@@ -10,11 +10,11 @@ export const NewsDetailHeader = () => {
     return (
         <section className="flex flex-col-reverse lg:flex-row gap-10">
             {/* عکس خبر */}
-            <div className="w-full lg:w-260 h-64 lg:h-107 rounded-2xl bg-[#4FC3FF]" />
+            <div className="w-full lg:w-260 h-64 lg:h-107 rounded-3xl bg-[#4FC3FF]" />
 
             {/* کارت اطلاعات */}
-            <div dir="rtl" className="w-full lg:w-160  border  border-gray-200 rounded-3xl p-5 flex flex-col gap-4">
-                <h1 className="text-lg lg:text-3xl text-[#272727] leading-8 lg:leading-10">
+            <div dir="rtl" className="w-160 border-4 border-gray-200 rounded-3xl p-5  flex flex-col gap-4">
+                <h1 className="text-3xl text-[#272727] leading-10">
                     ری اکت چیست و چرا باید ازش استفاده کنیم؟
                 </h1>
 

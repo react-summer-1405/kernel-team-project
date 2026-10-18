@@ -41,7 +41,7 @@ export const NewsDetailComments = () => {
         <section dir="rtl" className="flex flex-col w-165">
             <h2 className="text-3xl text-[#272727] py-3">نظرات</h2>
 
-            <div className="border-4 border-gray-200 rounded-3xl p-3 sm:p-4 flex flex-col gap-6">
+            <div className="border-4 border-gray-200 rounded-3xl p-3 flex flex-col gap-6">
                 <button className="w-full flex items-center justify-center gap-2 bg-gray-100 text-[#787878] text-sm rounded-full py-2">
                     <img src={comment} alt='' className='w-5 h-5'/>
                     نظر شما
@@ -52,7 +52,7 @@ export const NewsDetailComments = () => {
                         <CommentCard {...comment} />
                         {comment.reply && (
                         <>
-                        <div className="absolute right-5 top-10 w-15 sm:w-15 h-[calc(100%-9.5rem)] border-r-2 border-b-2 border-gray-300 rounded-br-2xl" />
+                        <div className="absolute right-5 top-10 w-10 h-[calc(100%-9.5rem)] border-r-2 border-b-2 border-gray-300 rounded-br-2xl" />
                         <CommentCard {...comment.reply} isReply />
                         </>
                         
