@@ -14,7 +14,7 @@ export const NewsDetailHeader = () => {
 
             {/* کارت اطلاعات */}
             <div dir="rtl" className="w-160 border-4 border-gray-200 rounded-3xl p-5  flex flex-col gap-4">
-                <h1 className="text-3xl text-[#272727] leading-10">
+                <h1 className="text-3xl text-[#272727] leading-10 ">
                     ری اکت چیست و چرا باید ازش استفاده کنیم؟
                 </h1>
 
