@@ -2,11 +2,20 @@ import rowWarpIcon from "../../../../../assets/icons/courses/grid-view-svgrepo-c
 import colIcon from "../../../../../assets/icons/courses/layout-3-row-stroke-rounded 1.svg"
 import cancelIcon from "../../../../../assets/icons/courses/cancel-01-stroke-rounded 1.svg"
 import { CoursesSortRadio } from "./sortRadios/CoursesSortRadio"
-import { useState } from "react"
+import { useEffect, useState } from "react"
+import { useDispatch } from "react-redux"
+import { setSortType } from "../../../../../hooks/redux/CourseSortSlice"
 
 const CoursesSort = () => {
 
     const [radioSelected, setRadioSelected] = useState("")
+
+    const dispatch = useDispatch()
+
+    useEffect(() => {
+        dispatch(setSortType(radioSelected))
+    }, [radioSelected , dispatch])
+    
 
     return (
         <div className="w-max h-fit flex justify-center items-center gap-5">
@@ -34,21 +43,24 @@ const CoursesSort = () => {
 
                 <CoursesSortRadio 
                     id={"courseSort1"} 
-                    value={"پرطرفدار ترین"} 
+                    value={"currentRegistrants"} 
+                    label={"پرطرفدار ترین"}
                     selected={radioSelected} 
                     setSelected={setRadioSelected}
                 />
 
                 <CoursesSortRadio 
                     id={"courseSort2"} 
-                    value={"محبوب ‌ترین"} 
+                    value={"likeCount"} 
+                    label={"محبوب ‌ترین"} 
                     selected={radioSelected} 
                     setSelected={setRadioSelected}
                 />
 
                 <CoursesSortRadio 
                     id={"courseSort3"} 
-                    value={"پرامتیاز ترین"} 
+                    value={"courseRate"} 
+                    label={"پرامتیاز ترین"} 
                     selected={radioSelected} 
                     setSelected={setRadioSelected}
                 />

@@ -36,41 +36,55 @@ const CoursesList = () => {
 
     const dispatch = useDispatch()
 
-    const [RowsOfPage] = useState(6)
+    const [RowsOfPage] = useState(9)
 
     const pageNumber = useSelector((state) => state.pagination.pageNumber)
 
+    const courseFilter = useSelector((state) => state.courseFilter)
+
+    const courseSort = useSelector((state) => state.courseSort?.sortType)
+
     const params ={
         RowsOfPage : RowsOfPage? RowsOfPage : undefined,
+        // SortingCol : SortingCol? SortingCol : undefined,
+        SortType : courseSort? courseSort: undefined,
+        Query : courseFilter.searchValue? courseFilter.searchValue: undefined,
+        CostDown : courseFilter?.minPrice? courseFilter?.minPrice: undefined,
+        CostUp : courseFilter?.maxPrice? courseFilter?.maxPrice: undefined,
+        // TechCount : TechCount? TechCount: undefined,
+        ListTech : courseFilter?.categoryValue? courseFilter?.categoryValue: undefined,
+        courseLevelId : courseFilter?.levelValue? courseFilter?.levelValue: undefined,
+        // CourseTypeId : CourseTypeId? CourseTypeId: undefined,
+        StartDate : courseFilter?.fromDate? courseFilter?.fromDate: undefined,
+        EndDate : courseFilter?.toDate? courseFilter?.toDate: undefined,
+        TeacherId : courseFilter?.teacherValue? courseFilter?.teacherValue: undefined,
         PageNumber : pageNumber? pageNumber: undefined,
-        // SortingCol : value? value: undefined,
-        // Query : search? search: undefined,
     }
 
     const {data , isPending , isError} = useQuery({
-        queryKey:["coursesList" , pageNumber],
+        queryKey:["coursesList" , params],
         queryFn: () => getCoursesList(params),
     })
 
-    const listData = ()  => {
-        dispatch(setTotalPages(Math.ceil(data?.totalCount / RowsOfPage)))
-    }
-
     useEffect(() => {
         if (isError) return toast.error("خطایی رخ داده است")
-        console.log(data , isPending , isError)
-    }, [isPending , isError , data])
+        console.log(data , isPending , isError , courseFilter?.categoryValue)
+    }, [isPending , isError , data , courseFilter])
     
 
     useEffect(() => {
-        listData()
-    }, [pageNumber , RowsOfPage , data])
+        dispatch(setTotalPages(Math.ceil(data?.totalCount / RowsOfPage)))
+    }, [pageNumber , RowsOfPage , data , dispatch])
+    
+    const searchedCourses = data?.courseFilterDtos?.filter((courses) => 
+        courses.title?.includes(courseFilter.searchValue)
+    )
 
     return (
         <Fragment>
             {isPending && <div className="w-30 h-30 mt-16 mx-auto rounded-full border-b-6 border-dotted animate-spin"></div>}
             <div className="w-full h-max my-6 flex flex-row flex-wrap gap-5 justify-center items-center">
-                {data?.courseDtos?.map((course) => (
+                {searchedCourses?.map((course) => (
                     <CoursePackage key={course.courseId} courseDetail={course}/>
                 ))}
             </div>

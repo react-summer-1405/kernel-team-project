@@ -10,14 +10,25 @@ const CourseBottomPart = ({bottomProps}) => {
         name ,
         master , 
         time , 
-        status ,
         students , 
         price , 
         like , 
+        userIsLiked,
         dislike , 
+        currentUserDissLike,
         rate , 
         description
     } = bottomProps
+
+    const handleDate = (date) => {
+        return new Intl.DateTimeFormat("fa-IR" , {
+            calendar: "persian",
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+            timeZone: "Asia/Tehran",
+        }).format(new Date(date))
+    }
 
     return (
         <div className="w-[90%] mx-auto flex flex-col items-start gap-2 text-[15px] text-(--color-heading)">
@@ -39,8 +50,8 @@ const CourseBottomPart = ({bottomProps}) => {
             {/* calender */}
             <div className="w-full flex items-center gap-2 truncate">
                 <img src={calendarIcon} className="h-full" />
-                {time}
-                <span className="text-(--color-body)">({status})</span>
+                {handleDate(time)}
+                <span className="text-(--color-body)">(شروع)</span>
             </div>
 
             {/* students count */}
@@ -50,7 +61,13 @@ const CourseBottomPart = ({bottomProps}) => {
             </div>
 
             {/* price and like */}
-            <CoursePriceAndLike price={price} like={like} dislike={dislike}/>
+            <CoursePriceAndLike 
+                price={price} 
+                like={like} 
+                dislike={dislike} 
+                userIsLiked={userIsLiked} 
+                currentUserDissLike={currentUserDissLike}
+            />
         </div>
     )
 }

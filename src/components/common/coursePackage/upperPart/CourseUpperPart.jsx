@@ -6,6 +6,7 @@ const CourseUpperPart = ({upperProps}) => {
         picture , 
         category , 
         level , 
+        courseLvlId ,
         isLive
     } = upperProps
 
@@ -32,9 +33,33 @@ const CourseUpperPart = ({upperProps}) => {
                 "
             >
                 {/* category */}
-                <div className={`px-2.5 py-1 ${level == "پیشرفته" ? `bg-(--color-PartCard2)` : `bg-(--color-PartCard)`} rounded-4xl shadow-[0_6px_3px_#6B6B6B1A]`}> {category} </div>
+                <div 
+                    className={`
+                        px-2.5 py-1 truncate max-w-40
+                        ${
+                            courseLvlId == "a17a1f11-e345-46a6-993b-bdea5d86570b" ? 
+                            `bg-(--color-PartCard2)` : 
+                            `bg-(--color-PartCard)`
+                        } 
+                        rounded-4xl shadow-[0_6px_3px_#6B6B6B1A]
+                    `}
+                > 
+                    {category} 
+                </div>
                 {/* level */}
-                <div className={`px-2.5 py-1 ${level == "پیشرفته" ? `bg-(--color-PartCard2)` : `bg-(--color-PartCard)`} rounded-4xl shadow-[0_6px_3px_#6B6B6B1A]`}> {level} </div>
+                <div 
+                    className={`
+                        px-2.5 py-1 truncate max-w-30
+                        ${
+                            courseLvlId == "a17a1f11-e345-46a6-993b-bdea5d86570b" ? 
+                            `bg-(--color-PartCard2)` : 
+                            `bg-(--color-PartCard)`
+                        } 
+                        rounded-4xl shadow-[0_6px_3px_#6B6B6B1A]
+                    `}
+                > 
+                    {level} 
+                </div>
             </div>
 
             {isLive && <div 

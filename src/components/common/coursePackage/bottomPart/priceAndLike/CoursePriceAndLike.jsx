@@ -1,7 +1,7 @@
 import likeIcon from "../../../../../assets/icons/courses/thumbs-up-stroke-rounded 1.svg"
 import disLikeIcon from "../../../../../assets/icons/courses/thumbs-down-stroke-rounded 2.svg"
 
-const CoursePriceAndLike = ({price , like , dislike }) => {
+const CoursePriceAndLike = ({price , like , dislike , userIsLiked , currentUserDissLike}) => {
     return (
         <div className="w-full flex items-center gap-1 justify-between text-lg">
             {/* right */}
@@ -15,13 +15,13 @@ const CoursePriceAndLike = ({price , like , dislike }) => {
                 {/* dislike */}
                 <div title={like} className="w-fit max-w-1/2 flex items-center gap-1 truncate">
                     <span className="truncate max-w-[70%]"> {like} </span>
-                    <img src={disLikeIcon} className="h-full" />
+                    <img src={!userIsLiked ? disLikeIcon : disLikeIcon} className="h-full" />
                 </div>
 
                 {/* like */}
                 <div title={dislike} className="w-fit max-w-1/2 flex items-center gap-1">
                     <span className="truncate max-w-[70%]"> {dislike} </span>
-                    <img src={likeIcon} className="h-full" />
+                    <img src={!currentUserDissLike ? likeIcon : likeIcon} className="h-full" />
                 </div>
             </div>
         </div>

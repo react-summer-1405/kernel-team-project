@@ -25,6 +25,7 @@
     "react-multi-date-picker": "^4.5.2",
     "react-otp-input": "^3.1.1",
     "react-paginate": "^8.3.0",
+    "react-persian-range-picker": "^1.1.2",
     "react-redux": "^9.3.0",
     "react-router-dom": "^7.18.4",
     "tailwindcss": "^4.3.3",

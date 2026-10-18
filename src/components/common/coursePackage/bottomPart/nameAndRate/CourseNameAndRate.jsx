@@ -3,7 +3,10 @@ import starIcon from "../../../../../assets/icons/courses/star.svg"
 const CourseNameAndRate = ({name , rate}) => {
     return (
         <div title={name} className="w-full flex gap-1 text-2xl truncate">
-            {name}
+            <p className="max-w-[80%] truncate">
+                {name}
+            </p>
+            
             {/* rate */}
             <div className="flex items-start text-sm">
                 ({rate}

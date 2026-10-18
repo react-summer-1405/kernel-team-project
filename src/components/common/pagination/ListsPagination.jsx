@@ -3,7 +3,6 @@ import ReactPaginateModule from "react-paginate"
 const ReactPaginate = ReactPaginateModule.default ?? ReactPaginateModule
 const ListsPagination=({ pageCount , handlePageClick })=>{
 
-    // console.log(ReactPaginate)
     return(
         <>
             <div>
