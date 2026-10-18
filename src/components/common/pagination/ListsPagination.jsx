@@ -15,11 +15,11 @@ const ListsPagination=({ pageCount , handlePageClick })=>{
                     pageRangeDisplayed={3}
                     pageCount={pageCount}
                     renderOnZeroPageCount={null}
-                    containerClassName="flex justify-center items-center mt-20 mb-20 gap-x-4"
-                    pageClassName="flex hover:bg-cyan-700 hover:text-white justify-center items-center border border-solid border-cyan-700 rounded-full w-10 h-10"
-                    activeClassName="bg-cyan-700 block  text-white"
-                    nextClassName="flex hover:bg-cyan-700 hover:text-white justify-center items-center border border-solid border-cyan-700 rounded-full w-10 h-10"
-                    previousClassName="flex hover:bg-cyan-700 hover:text-white justify-center items-center border border-solid border-cyan-700 rounded-full w-10 h-10"
+                    containerClassName="flex justify-center items-center my-10 mx-5 w-fit"
+                    pageClassName="flex bg-(--color-background2) hover:text-(--color-primary) justify-center items-center w-10 h-12"
+                    activeClassName="bg-(--color-primary) block text-white rounded-lg"
+                    nextClassName="flex bg-(--color-background2) hover:text-(--color-primary) text-xl justify-center rounded-l-lg items-center w-10 h-12"
+                    previousClassName="flex bg-(--color-background2) text-xl hover:text-(--color-primary) justify-center rounded-r-lg items-center w-10 h-12"
                 />
             </div>
         </>

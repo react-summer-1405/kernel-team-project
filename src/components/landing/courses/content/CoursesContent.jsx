@@ -1,4 +1,5 @@
 import { CoursesList } from "./coursesList/CoursesList"
+import { CoursesFilter } from "./filter/CoursesFilter"
 import { CoursesPagination } from "./pagination/CoursesPagination"
 import { CoursesSort } from "./sort/CoursesSort"
 
@@ -10,7 +11,7 @@ const CoursesContent = () => {
         >
             
             {/* right */}
-            <div className="w-[77%]">
+            <div id="coursesWrapper" className="w-[77%]">
 
                 {/* sort */}
                 <CoursesSort />
@@ -23,9 +24,7 @@ const CoursesContent = () => {
             </div>
 
             {/* left */}
-            <div className="w-[20%] bg-(--color-Footer) rounded-4xl">
-
-            </div>
+            <CoursesFilter />
         </div>
     )
 }

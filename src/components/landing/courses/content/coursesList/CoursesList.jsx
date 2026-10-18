@@ -1,9 +1,11 @@
-import { Fragment, useEffect, useRef, useState } from "react"
+import { Fragment, useEffect, useState } from "react"
 import { CoursePackage } from "../../../../common/coursePackage/CoursePackage"
-import { ListsPagination } from "../../../../common/pagination/ListsPagination"
 import { useQuery } from "@tanstack/react-query"
 import { getCoursesList } from "../../../../../services/api/get-data/CoursesList"
 import toast from "react-hot-toast"
+import { useDispatch, useSelector } from "react-redux"
+import { setTotalPages } from "../../../../../hooks/redux/PaginationSlice"
+// import { setCoursesData } from "../../../../../hooks/redux/CourseSlice"
 
 const CoursesList = () => {
 
@@ -32,65 +34,45 @@ const CoursesList = () => {
     //     {id:22 , name:"ری‌اکت جی‌اس" , picture:"" , category:"برنامه نویسی" , level:"مبتدی" , rate:1 , master:"محسن اسفندیاری , مهدی اصغری" , time:14050220 , status:"شروع" , isLive:false , students:80 , price:1800000 , like:20 , dislike:5 , description:"آموزش صفر تا صد کتابخانه پرطرفدار جی‌اس یعنی ری‌اکت همراه تسک های م..."},
     // ]
 
-    const toastId = useRef(null)
+    const dispatch = useDispatch()
 
-    const [rowsOfPage] = useState(9)
+    const [RowsOfPage] = useState(6)
 
-    const [coursesPageNumber, setCoursesPageNumber] = useState()
+    const pageNumber = useSelector((state) => state.pagination.pageNumber)
 
-    const [totalPage, setTotalPage] = useState();
+    const params ={
+        RowsOfPage : RowsOfPage? RowsOfPage : undefined,
+        PageNumber : pageNumber? pageNumber: undefined,
+        // SortingCol : value? value: undefined,
+        // Query : search? search: undefined,
+    }
 
-    const {coursesList , isPending , isError} = useQuery({
-        queryKey:["coursesList"],
-        queryFn: getCoursesList,
+    const {data , isPending , isError} = useQuery({
+        queryKey:["coursesList" , pageNumber],
+        queryFn: () => getCoursesList(params),
     })
-    
-    console.log(coursesList)
 
     const listData = ()  => {
-        setTotalPage(Math.ceil(coursesList?.length / rowsOfPage));
+        dispatch(setTotalPages(Math.ceil(data?.totalCount / RowsOfPage)))
     }
 
     useEffect(() => {
-        if (isPending) {
-            toastId.current = toast.loading("در حال بارگذاری...")
-        } else if (toastId.current) {
-            toast.dismiss(toastId.current)
-            toastId.current = null
-        }
-        if (isPending) {
-            <p>"در حال بارگذاری"</p> 
-        }
         if (isError) return toast.error("خطایی رخ داده است")
-        console.log(coursesList , isPending , isError)
-    }, [isPending , isError , coursesList])
+        console.log(data , isPending , isError)
+    }, [isPending , isError , data])
     
 
     useEffect(() => {
         listData()
-    }, [coursesPageNumber , rowsOfPage])
-
-    const handlePageClick = (event) => {
-        setCoursesPageNumber(event.selected + 1);
-    };
+    }, [pageNumber , RowsOfPage , data])
 
     return (
         <Fragment>
+            {isPending && <div className="w-30 h-30 mt-16 mx-auto rounded-full border-b-6 border-dotted animate-spin"></div>}
             <div className="w-full h-max my-6 flex flex-row flex-wrap gap-5 justify-center items-center">
-                {/* {coursesList.map((course) => (
-                    <CoursePackage key={course.id} courseDetail={course}/>
-                ))} */}
-            </div>
-
-            <div className={` ${totalPage === 0 ? "hidden" : ""}`}>
-                {totalPage === 0 ? (
-                    ""
-                ) : (
-                    <ListsPagination
-                        handlePageClick={handlePageClick}
-                        pageCount={totalPage}
-                    />
-                )}
+                {data?.courseDtos?.map((course) => (
+                    <CoursePackage key={course.courseId} courseDetail={course}/>
+                ))}
             </div>
         </Fragment>
     )

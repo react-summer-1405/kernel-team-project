@@ -1,6 +1,14 @@
 import arrowIcon from "../../../../assets/icons/courses/arrow-down-double-stroke-rounded 3.svg"
 
 const CoursesHeader = () => {
+
+    const toTheCourseList = () => {
+        document.getElementById("coursesWrapper")?.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        })
+    }
+
     return (
         <div className="w-fit mx-auto my-17 flex flex-col gap-5" dir="rtl">
 
@@ -12,7 +20,7 @@ const CoursesHeader = () => {
                 ما به شما تنوعی از دوره‌های آموزشی تخصصی را ارائه می‌دهیم که به شما کمک می‌کند تا مهارت‌های برنامه‌نویسی و کدنویسی خود را به سطح بالاتری برسانید.
             </span>
 
-            <div className="w-fit mx-auto my-2 text-sm text-center text-[#787878]">
+            <div onClick={toTheCourseList} className="w-fit mx-auto my-2 text-sm text-center text-[#787878]">
                 لیست دوره ها
                 <img src={arrowIcon} className="mx-auto w-[25%] mt-1 cursor-pointer" />
             </div>
