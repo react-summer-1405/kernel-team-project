@@ -5,12 +5,12 @@ const HomeHeader = () => {
     return (
         <div className="w-fit mx-auto my-17 flex flex-col gap-5" dir="rtl">
 
-            <div className="flex items-center gap-3 lg:text-5xl sm:text-2xl text-md mx-auto transition-all">
-                <h1> تجربه‌ای بی‌نظیر در یادگیری </h1>
+            <div className="flex flex-wrap items-center justify-center gap-3 md:text-5xl text-3xl mx-auto transition-all">
+                <h1 className="text-nowrap"> تجربه‌ای بی‌نظیر در یادگیری </h1>
 
                 <div 
                     className="
-                        lg:w-13 lg:h-13 w-8 h-8
+                        md:w-13 md:h-13 w-8 h-8
                         dark:bg-gray-600 
                         shadow-[0_5px_7px_#ccc] rounded-full 
                         flex justify-center items-center
@@ -21,7 +21,7 @@ const HomeHeader = () => {
                 <h1> کدنویسی؛   </h1>
             </div>
 
-            <div className="flex items-center gap-2 lg:text-5xl sm:text-2xl text-md mx-auto w-fit transition-all">
+            <div className="flex items-center gap-2 md:text-5xl text-3xl mx-auto w-fit transition-all">
                 از
                 <h1 className="text-[#3772FF]">
                     مبتدی 
@@ -33,7 +33,7 @@ const HomeHeader = () => {
                 !
             </div>
 
-            <span className="w-fit m-auto text-[#787878] lg:text-xl sm:text-sm text-[8px] transition-all">
+            <span className="w-fit m-auto text-[#787878] md:text-xl text-sm transition-all text-center">
                 آکادمی فوق تخصصی کدنویسی و برنامه‌نویسی از سنین کودکی تا بزرگسالی
             </span>
 

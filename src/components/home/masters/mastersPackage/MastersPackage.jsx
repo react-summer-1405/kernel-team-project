@@ -1,33 +1,43 @@
 import { Link } from "react-router-dom"
+import teacherIcon from "../../../../assets/pictures/home/teacher-svgrepo-com.svg"
 
 const MastersPackage = ({mastersInfo , medal , style}) => {
     return (
         <div className={`w-70 h-60 border-4 border-[#E4E4E4] rounded-4xl flex flex-col items-center ${style}`}>
 
             {/* picture */}
-            <img src={mastersInfo.picture} className="w-15 h-15 rounded-full bg-[#787878] -mt-7.5 overflow-hidden" />
+            <img 
+                src={
+                    mastersInfo?.pictureAddress == null ? 
+                    teacherIcon : 
+                    mastersInfo?.pictureAddress == "" ? 
+                    teacherIcon :
+                    mastersInfo?.pictureAddress
+                } 
+                className="w-15 h-15 rounded-full bg-[#787878] -mt-7.5 overflow-hidden" 
+            />
 
             {/* name */}
             <h1 className="mt-2 text-lg w-[90%] text-center text truncate">
-                {mastersInfo.name}
+                {mastersInfo?.fullName}
             </h1>
 
             {/* license */}
             <span className="mt-1 text-sm w-[90%] text-[#787878] text-center text truncate">
-                {mastersInfo.license}
+                {mastersInfo?.license}
             </span>
 
             {/* rate */}
-            <div className="mt-5 text-3xl font-semibold flex justify-center">
-                {mastersInfo.rate}{medal}
+            <div className="mt-5 text-2xl font-semibold flex justify-center truncate">
+                تعداد دوره ها: {mastersInfo?.courseCounts}
             </div>
 
             <span className="mt-1 text-[10px] w-[90%] h-8 text-[#787878] text-center text-wrap truncate">
-                {mastersInfo.description}
+                {mastersInfo?.description}
             </span>
 
             <Link 
-                to={mastersInfo.page} 
+                to={mastersInfo?.linkdinProfileLink} 
                 className="
                     w-[90%] h-7 mt-2.5 
                     flex justify-center items-center 

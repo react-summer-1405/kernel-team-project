@@ -3,6 +3,7 @@ import { HomeHeader } from "./header/HomeHeader"
 import { SiteInfo } from "./siteInfo/SiteInfo"
 import { HomeBillboard } from "./billboard/HomeBillboard"
 import { HomeMastersList } from "./masters/HomeMastersList"
+import { HomeCoursesList } from "./courses/HomeCoursesList"
 
 const Home = () => {
     return (
@@ -18,7 +19,7 @@ const Home = () => {
             <HomeBillboard />
 
             {/* courses */}
-
+            <HomeCoursesList />
 
             {/* masters */}
             <HomeMastersList />
