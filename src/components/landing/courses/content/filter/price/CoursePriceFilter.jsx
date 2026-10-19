@@ -17,17 +17,17 @@ const CoursePriceFilter = () => {
     }
 
     return (
-        <div className="w-[90%]" dir="ltr">
+        <div className="md:w-[90%] w-80 max-md:text-sm" dir="ltr">
             <label htmlFor="courseTeachers" className="flex items-center gap-2" dir="rtl">
-                <img src={priceIcon} className="w-[11%]" />
+                <img src={priceIcon} className="md:w-[11%] w-[5%]" />
                 قیمت
                 <div className="flex justify-between items-center min-w-2/3">
                     <div className="flex">
-                        <p className="text-(--color-body)"> تا </p>
+                        <p className="text-(--color-body) dark:text-(--color-squareFooter2)"> تا </p>
                         {courseFilterPrice?.maxPrice}
                     </div>
                     <div className="flex">
-                        <p className="text-(--color-body)"> از </p>
+                        <p className="text-(--color-body) dark:text-(--color-squareFooter2)"> از </p>
                         {courseFilterPrice?.minPrice}
                     </div>
                 </div>

@@ -1,6 +1,6 @@
 import courseIcon from "../../../../assets/icons/courses/course-svgrepo-com.svg"
 
-const CourseUpperPart = ({upperProps}) => {
+const CourseUpperPart = ({upperProps , coursesStyleType}) => {
 
     const {
         picture , 
@@ -12,14 +12,14 @@ const CourseUpperPart = ({upperProps}) => {
 
     return (
         <div 
-            className="
-                w-full h-55 
+            className={`
+                ${coursesStyleType ? "w-[60%] h-65" : "w-full h-55 "}
                 flex justify-center items-center
                 bg-(--color-boxCard) rounded-3xl 
                 relative overflow-hidden 
                 text-[12px] text-white text-center
                 shadow-[inset_0_-20px_15px_#5454541A]
-            "
+            `}
         >
 
             <img src={picture == "" ? courseIcon : picture} className="w-[65%]"/>

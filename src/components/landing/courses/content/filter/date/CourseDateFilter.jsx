@@ -16,12 +16,12 @@ const CourseDateFilter = () => {
         dispatch(setToDate(endDate))
 
     return (
-        <div className="w-[90%]">
+        <div className="md:w-[90%] w-80 max-md:text-sm">
             <label htmlFor="courseTeachers" className="flex items-center gap-2">
-                <img src={dateIcon} className="w-[11%]" />
+                <img src={dateIcon} className="md:w-[11%] w-[5%]" />
                 تاریخ برگزاری
             </label>
-            <div className="flex flex-col items-center gap-2 max-w-full h-fit">
+            <div className="flex md:flex-col flex-row items-center gap-2 max-w-full h-fit mt-1">
                 <div className="flex gap-5 items-center">
                     از
                     <Mask 

@@ -1,9 +1,9 @@
 import likeIcon from "../../../../../assets/icons/courses/thumbs-up-stroke-rounded 1.svg"
 import disLikeIcon from "../../../../../assets/icons/courses/thumbs-down-stroke-rounded 2.svg"
 
-const CoursePriceAndLike = ({price , like , dislike , userIsLiked , currentUserDissLike}) => {
+const CoursePriceAndLike = ({price , like , dislike , userIsLiked , currentUserDissLike , coursesStyleType}) => {
     return (
-        <div className="w-full flex items-center gap-1 justify-between text-lg">
+        <div className="w-full flex items-center gap-1 justify-between text-lg" dir={coursesStyleType ? "ltr" : "rtl"}>
             {/* right */}
             <div title={`${price} تومان`} className="max-w-[55%] flex items-end text-2xl font-bold truncate" dir="ltr">
                 <div className="text-lg font-medium text-(--color-primary)"> تومان </div>

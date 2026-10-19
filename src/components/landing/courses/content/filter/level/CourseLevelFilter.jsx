@@ -7,16 +7,16 @@ const CourseLevelFilter = () => {
     const dispatch = useDispatch()
 
     return (
-        <div className="w-[90%]">
+        <div className="md:w-[90%] w-80 max-md:text-sm">
             <label htmlFor="courseLevel" className="flex items-center gap-2">
-                <img src={levelIcon} className="w-[11%]" />
+                <img src={levelIcon} className="md:w-[11%] w-[5%]" />
                 سطح آموزشی
             </label>
             <select 
                 name="level" 
                 id="courseLevel" 
                 onChange={(e) => dispatch(setLevelValue(e.target.value))}
-                className="bg-(--color-squareFooter) w-full h-12 rounded-2xl indent-5 mt-2 text-[15px]"
+                className="bg-(--color-squareFooter) dark:bg-(--color-squareFooter2) w-full md:h-12 h-8 rounded-2xl indent-5 mt-2 md:text-[15px] text-[12px]"
             >
                 <option value="" className="text-(--color-body)"> انتخاب کنید </option>
                 <option value="4549b4db-5dbe-438e-9761-23cce1422030"> پروژه محور </option>

@@ -21,9 +21,11 @@ const HeaderHumber = ({isDark , setIsDark , academyLogo}) => {
             className={`
                 flex flex-col items-center h-fit
                 lg:hidden transition-all duration-200
-                absolute z-30 top-0 left-0 bg-white dark:bg-gray-900
-                shadow-[0_4px_5px_#ccc]
-                ${humberMenu ? "w-full md:w-1/2" : "w-0"}
+                z-30 left-0 bg-white dark:bg-gray-900
+                md:shadow-[0_4px_5px_#aaa] 
+                shadow-[0_-4px_5px_#ccc] dark:shadow-none 
+                max-md:rounded-t-4xl
+                ${humberMenu ? "w-full md:w-1/2 bottom-0 md:absolute fixed" : "w-0 top-0 absolute"}
             `}
         >
             <div
@@ -32,12 +34,19 @@ const HeaderHumber = ({isDark , setIsDark , academyLogo}) => {
                     flex justify-center items-center 
                     w-20 h-fit cursor-pointer 
                     absolute top-0 left-0 
+                    ${humberMenu && 
+                        "mt-2.5 ml-2 py-0.5 border border-(--color-danger) text-(--color-danger) hover:bg-(--color-danger) hover:text-white rounded-4xl transition-colors"
+                    }
                 `}
             >
-                <img 
-                    src={isDark ? darkHumberLogo : lightHumberLogo}
-                    className="w-[60%]"
-                />
+                {humberMenu ? 
+                    <p className="w-fit h-fit"> بستن </p> : 
+                    <img 
+                        src={isDark ? darkHumberLogo : lightHumberLogo}
+                        className="w-[60%]"
+                    />
+                }
+                
             </div>
 
             {/* humber header */}
