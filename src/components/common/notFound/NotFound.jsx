@@ -1,10 +1,24 @@
-import { Fragment } from "react"
+import { Fragment, useRef } from "react"
 import { Header } from "../../landing/layout/header/Header"
 import { Link } from "react-router-dom"
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
 
 const NotFound = () => {
+
+    const layoutRef = useRef(null);
+
+    useGSAP(() => {
+    gsap.from(layoutRef.current, {
+    opacity: 0,
+    y: 30,
+    duration: 0.8,
+    ease: "power2.out",
+    });
+}, { scope: layoutRef });
+
     return (
-        <Fragment>
+        <div ref={layoutRef}>
 
             <Header />
 
@@ -36,7 +50,7 @@ const NotFound = () => {
                     صفحه اصلی
                 </Link>
             </div>
-        </Fragment>
+        </div>
     )
 }
 
