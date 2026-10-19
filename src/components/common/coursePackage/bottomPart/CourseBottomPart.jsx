@@ -4,29 +4,47 @@ import studentsIcon from "../../../../assets/icons/courses/students-stroke-round
 import { CourseNameAndRate } from "./nameAndRate/CourseNameAndRate"
 import { CoursePriceAndLike } from "./priceAndLike/CoursePriceAndLike"
 
-const CourseBottomPart = ({bottomProps}) => {
+const CourseBottomPart = ({bottomProps , coursesStyleType}) => {
 
     const {
         name ,
         master , 
         time , 
-        status ,
         students , 
         price , 
         like , 
+        userIsLiked,
         dislike , 
+        currentUserDissLike,
         rate , 
         description
     } = bottomProps
 
+    const handleDate = (date) => {
+        return new Intl.DateTimeFormat("fa-IR" , {
+            calendar: "persian",
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+            timeZone: "Asia/Tehran",
+        }).format(new Date(date))
+    }
+
     return (
-        <div className="w-[90%] mx-auto flex flex-col items-start gap-2 text-[15px] text-(--color-heading)">
+        <div 
+            className={`
+                w-[90%] mx-auto 
+                ${coursesStyleType ? "py-2 gap-3" : "gap-2"} 
+                flex flex-col items-start  
+                text-[15px] text-(--color-heading)
+            `}
+        >
             
             {/* name and rate */}
             <CourseNameAndRate name={name} rate={rate}/>
 
             {/* description */}
-            <span className="w-full text-sm text-(--color-body) line-clamp-2">
+            <span className="w-full h-10.5 text-sm text-(--color-body) dark:text-(--bg-NightMode) line-clamp-2">
                 {description}
             </span>
 
@@ -39,8 +57,8 @@ const CourseBottomPart = ({bottomProps}) => {
             {/* calender */}
             <div className="w-full flex items-center gap-2 truncate">
                 <img src={calendarIcon} className="h-full" />
-                {time}
-                <span className="text-(--color-body)">({status})</span>
+                {handleDate(time)}
+                <span className="text-(--color-body) dark:text-(--bg-NightMode)">(شروع)</span>
             </div>
 
             {/* students count */}
@@ -50,7 +68,14 @@ const CourseBottomPart = ({bottomProps}) => {
             </div>
 
             {/* price and like */}
-            <CoursePriceAndLike price={price} like={like} dislike={dislike}/>
+            <CoursePriceAndLike 
+                price={price} 
+                like={like} 
+                dislike={dislike} 
+                userIsLiked={userIsLiked} 
+                currentUserDissLike={currentUserDissLike}
+                coursesStyleType={coursesStyleType}
+            />
         </div>
     )
 }

@@ -1,24 +1,25 @@
 import courseIcon from "../../../../assets/icons/courses/course-svgrepo-com.svg"
 
-const CourseUpperPart = ({upperProps}) => {
+const CourseUpperPart = ({upperProps , coursesStyleType}) => {
 
     const {
         picture , 
         category , 
         level , 
+        courseLvlId ,
         isLive
     } = upperProps
 
     return (
         <div 
-            className="
-                w-full h-55 
+            className={`
+                ${coursesStyleType ? "w-[60%] h-65" : "w-full h-55 "}
                 flex justify-center items-center
                 bg-(--color-boxCard) rounded-3xl 
                 relative overflow-hidden 
                 text-[12px] text-white text-center
                 shadow-[inset_0_-20px_15px_#5454541A]
-            "
+            `}
         >
 
             <img src={picture == "" ? courseIcon : picture} className="w-[65%]"/>
@@ -32,9 +33,33 @@ const CourseUpperPart = ({upperProps}) => {
                 "
             >
                 {/* category */}
-                <div className={`px-2.5 py-1 ${level == "پیشرفته" ? `bg-(--color-PartCard2)` : `bg-(--color-PartCard)`} rounded-4xl shadow-[0_6px_3px_#6B6B6B1A]`}> {category} </div>
+                <div 
+                    className={`
+                        px-2.5 py-1 truncate max-w-40
+                        ${
+                            courseLvlId == "a17a1f11-e345-46a6-993b-bdea5d86570b" ? 
+                            `bg-(--color-PartCard2)` : 
+                            `bg-(--color-PartCard)`
+                        } 
+                        rounded-4xl shadow-[0_6px_3px_#6B6B6B1A]
+                    `}
+                > 
+                    {category} 
+                </div>
                 {/* level */}
-                <div className={`px-2.5 py-1 ${level == "پیشرفته" ? `bg-(--color-PartCard2)` : `bg-(--color-PartCard)`} rounded-4xl shadow-[0_6px_3px_#6B6B6B1A]`}> {level} </div>
+                <div 
+                    className={`
+                        px-2.5 py-1 truncate max-w-30
+                        ${
+                            courseLvlId == "a17a1f11-e345-46a6-993b-bdea5d86570b" ? 
+                            `bg-(--color-PartCard2)` : 
+                            `bg-(--color-PartCard)`
+                        } 
+                        rounded-4xl shadow-[0_6px_3px_#6B6B6B1A]
+                    `}
+                > 
+                    {level} 
+                </div>
             </div>
 
             {isLive && <div 

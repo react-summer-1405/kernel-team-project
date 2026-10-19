@@ -1,5 +1,5 @@
 
-const CoursesSortRadio = ({id , value , selected , setSelected}) => {
+const CoursesSortRadio = ({id , value , label , selected , setSelected}) => {
     return (
         <div>
             <input 
@@ -19,7 +19,7 @@ const CoursesSortRadio = ({id , value , selected , setSelected}) => {
                     text-[15px] peer-checked:bg-(--color-primary) peer-checked:text-white
                 "
             >
-                {value}
+                {label}
             </label>
         </div>
     )
