@@ -4,6 +4,7 @@ import { SiteInfo } from "./siteInfo/SiteInfo"
 import { HomeBillboard } from "./billboard/HomeBillboard"
 import { HomeMastersList } from "./masters/HomeMastersList"
 import { HomeCoursesList } from "./courses/HomeCoursesList"
+import { HomeNewsList } from "./news/HomeNewsList"
 
 const Home = () => {
     return (
@@ -25,6 +26,7 @@ const Home = () => {
             <HomeMastersList />
 
             {/* news */}
+            <HomeNewsList/>
         </Fragment>
     )
 }

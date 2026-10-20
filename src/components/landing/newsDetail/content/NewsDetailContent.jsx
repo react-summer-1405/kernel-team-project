@@ -1,16 +1,21 @@
 import starCircleIcon from "../../../../assets/icons/newsDetail/star-circle-stroke-rounded 1.svg"
 
-const sentence =
-    "ری اکت (React) یک کتابخانه جاوا اسکریپتی برای ساخت رابط کاربری بوده که برای ایجاد برنامه‌های تحت وب با استفاده از کامپوننت‌ها، قابل استفاده است. "
+// const sentence =
+    // "ری اکت (React) یک کتابخانه جاوا اسکریپتی برای ساخت رابط کاربری بوده که برای ایجاد برنامه‌های تحت وب با استفاده از کامپوننت‌ها، قابل استفاده است. "
 
-const paragraphs = [sentence.repeat(6), sentence.repeat(12)]
+// const paragraphs = [sentence.repeat(6), sentence.repeat(12)]
 
-export const NewsDetailContent = () => {
+export const NewsDetailContent = ({newsData}) => {
+    // const {
+    //     describe,
+    // } = newsData
     return (
         <article dir="rtl" className="flex flex-col gap-6 text-sm leading-7  w-167">
-            {paragraphs.map((text, index) => (
+            {/* {newsData?.describe?.((text, index) => (
                 <p key={index}>{text}</p>
-            ))}
+            ))} */}
+
+            <p> {newsData?.describe} </p>
 
             {/* امتیاز */}
             <div dir='rtl' className="flex items-center gap-2">

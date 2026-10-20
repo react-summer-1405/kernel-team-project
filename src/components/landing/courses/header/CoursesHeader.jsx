@@ -1,4 +1,4 @@
-// import arrowIcon from "../../../../assets/icons/courses/arrow-down-double-stroke-rounded 3.svg"
+import arrowIcon from "../../../../assets/icons/courses/arrow-down-double-stroke-rounded 3.svg"
 import star1Icon from "../../../../assets/icons/news/Star 1.svg"
 import star2Icon from "../../../../assets/icons/news/Star 2.svg"
 import glassyIcon from "../../../../assets/icons/courses/3d-glassy-twisted-line-2 1.svg"
@@ -41,15 +41,18 @@ const CoursesHeader = () => {
             </div>
 
             <span className="md:w-130 w-fit m-auto text-[#787878] text-center md:text-xl text-2xl transition-all">
-                <img src={star1Icon} className="floating-icon absolute w-7 h-5 right-110 " />
+                <img src={glassyIcon} className="floating-icon absolute w-17 h-15 right-100 " />
                 ما به شما تنوعی از دوره‌های آموزشی تخصصی را ارائه می‌دهیم که به شما کمک می‌کند تا مهارت‌های برنامه‌نویسی و کدنویسی خود را به سطح بالاتری برسانید.
             </span>
 
-            <div onClick={toTheCourseList} className="w-fit mx-auto my-2 text-sm text-center text-[#787878] md:block hidden">
-                لیست دوره ها
-                
-                <img src={glassyIcon} className="floating-icon absolute  w-23 h-15 left-90 top-30" />
+            <div onClick={toTheCourseList} className="w-fit mx-auto my-2 text-sm text-center text-[#787878] md:block hidden  mb">
+                لیست اخبار و مقالات
+                <img src={star1Icon} className="floating-icon absolute  w-5 h-4 left-130 " />
+            
             </div>
+                <>
+                    <img src={arrowIcon} className=" w-5 h-4 m-auto" />
+                </>
         </div>
     )
 }
