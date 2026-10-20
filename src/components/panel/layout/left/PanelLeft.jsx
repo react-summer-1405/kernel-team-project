@@ -1,0 +1,61 @@
+import { Link, Outlet } from "react-router-dom"
+import editIcon from "../../../../assets/icons/panel/pencil-edit-01-stroke-rounded 1.svg"
+import noticeIcon from "../../../../assets/icons/panel/notification-02-stroke-rounded 1.svg"
+import { DarkModeBtn } from "../../../landing/layout/header/authAndDark/DarkModeBtn"
+
+const PanelLeft = () => {
+    return (
+        <div className="w-full h-20 bg-white rounded-2xl shadow dark:bg-gray-900">
+
+            {/* header */}
+            <div className="flex h-full px-3 justify-between items-center">
+
+                {/* right */}
+                <div className="flex items-center gap-3">
+
+                    {/* profile picture */}
+                    <Link className="w-15 h-15 rounded-full bg-(--color-PartCard2) relative">
+                        <img src="" className="w-full" />
+                        <div className="w-5 h-5 rounded-full bg-(--color-PartCard) absolute bottom-0.5 right-0.5 flex justify-center items-center">
+                            <img src={editIcon} className="w-[90%]" />
+                        </div>
+                    </Link>
+
+                    {/* user name */}
+                    <div className="text-xl text-center">
+                        پارسا آقایی
+                        <div className="text-[15px] text-(--color-body)">
+                            ادمین ، دانشجو 
+                        </div>
+                    </div>
+                </div>
+
+                {/* left */}
+                <div className="flex items-center gap-3 ">
+                    <div 
+                        className={`
+                            w-12 h-12 rounded-full 
+                            shadow-[0px_0px_2px_#ccc] hover:shadow-[0px_0px_6px_#aaa]
+                            dark:shadow-[0px_0px_2px_#eee] dark:hover:shadow-[0px_0px_6px_#fff] 
+                            flex justify-center items-center 
+                            cursor-pointer transition-all
+                            bg-(image:--dark-icon) bg-center bg-size-[50%] bg-no-repeat
+                            dark:bg-(image:--light-icon) dark:bg-size-[60%]
+                        `}
+                        style={{
+                            "--dark-icon": `url("${noticeIcon}")`,
+                            "--light-icon": `url("${noticeIcon}")`,
+                        }}
+                    >
+                    </div>
+                    <DarkModeBtn />
+                </div>
+            </div>
+
+            {/* content */}
+            <Outlet />
+        </div>
+    )
+}
+
+export {PanelLeft}
