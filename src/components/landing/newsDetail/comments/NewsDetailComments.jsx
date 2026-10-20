@@ -39,9 +39,9 @@ const comments = [
 export const NewsDetailComments = () => {
     return (
         <section dir="rtl" className="flex flex-col w-165">
-            <h2 className="text-3xl text-[#272727] py-3">نظرات</h2>
+            <h2 className="text-3xl  py-3">نظرات</h2>
 
-            <div className="border-4 border-gray-200 rounded-3xl p-3 flex flex-col gap-6">
+            <div className="border-4 border-gray-200 rounded-3xl p-3 flex flex-col gap-6 ">
                 <button className="w-full flex items-center justify-center gap-2 bg-gray-100 text-[#787878] text-sm rounded-full py-2">
                     <img src={comment} alt='' className='w-5 h-5'/>
                     نظر شما

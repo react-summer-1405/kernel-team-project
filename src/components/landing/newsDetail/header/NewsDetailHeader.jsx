@@ -14,7 +14,7 @@ export const NewsDetailHeader = () => {
 
             {/* کارت اطلاعات */}
             <div dir="rtl" className="w-160 border-4 border-gray-200 rounded-3xl p-5  flex flex-col gap-4">
-                <h1 className="text-3xl text-[#272727] leading-10 ">
+                <h1 className="text-3xl leading-10 ">
                     ری اکت چیست و چرا باید ازش استفاده کنیم؟
                 </h1>
 
@@ -23,13 +23,13 @@ export const NewsDetailHeader = () => {
                 <span className="bg-[#5A7EFF] text-white text-xs px-3 py-1 rounded-full">برنامه نویسی</span>
             </div>
 
-            <div className="flex flex-col gap-2 text-sm text-[#272727]">
+            <div className="flex flex-col gap-2 text-sm ">
                 <div className="flex items-center gap-2 py-2">
-                    <img src={calenderIcon} alt='ناریخ' className='w-5 h-5'/>
+                    <img src={calenderIcon} alt='ناریخ' className='w-5 h-5 bg-[#a7a7a7] rounded-2xl'/>
                     <span>۲۰ اردیبهشت ۱۴۰۳</span>
                 </div>
                 <div className="flex items-center gap-2 py-2">
-                    <img src={viewIcon} alt='یازدید' className='w-5 h-5'/>
+                    <img src={viewIcon} alt='یازدید' className='w-5 h-5 bg-[#a7a7a7] rounded-2xl'/>
                     <span>۲۲۵</span>
                 </div>
             </div>
@@ -43,13 +43,13 @@ export const NewsDetailHeader = () => {
             </div>
 
                 <div className="flex shrink-0 gap-1.5 sm:gap-2">
-                    <button className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-gray-200 flex items-center justify-center">
+                    <button className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-gray-200 flex items-center justify-center bg-[#a7a7a7]">
                         <img src={saveIcon} alt="ذخیره" className="w-5 h-5 m-auto"/>
                     </button>
-                    <button className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-gray-200 flex items-center justify-center">
+                    <button className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-gray-200 flex items-center justify-center bg-[#a7a7a7]">
                         <img src={likeIcon} alt="لایک" className="w-5 h-5 m-auto"/>
                     </button>
-                    <button className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-gray-200 flex items-center justify-center">
+                    <button className="w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-gray-200 flex items-center justify-center bg-[#a7a7a7]">
                         <img src={dislikeIcon} alt="دیسلایک" className="w-5 h-5 m-auto"/>
                     </button>
                 </div>
