@@ -56,7 +56,7 @@ const NewsList = ({coursesStyleType}) => {
                 `}
             >
                 {data?.news?.map((news) => (
-                    <NewsPackage key={news.id} courseDetail={news} coursesStyleType={coursesStyleType}/>
+                    <NewsPackage key={news?.id} newsDetail={news} coursesStyleType={coursesStyleType}/>
                 ))}
             </div>
         </Fragment>

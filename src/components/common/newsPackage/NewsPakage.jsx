@@ -1,7 +1,7 @@
 import { NewsBottomPart } from "./bottomPart/NewsBottomPart"
 import { NewsUpperPart } from "./upperPart/NewsUpperPart"
 
-const NewsPackage = ({courseDetail , coursesStyleType}) => {
+const NewsPackage = ({newsDetail , coursesStyleType}) => {
     
     const {
         id,
@@ -18,7 +18,7 @@ const NewsPackage = ({courseDetail , coursesStyleType}) => {
         currentDissLikeCount , 
         dissLikeId ,
         miniDescribe
-    } = courseDetail
+    } = newsDetail
 
     const upperProps = {
         picture: currentImageAddress , 

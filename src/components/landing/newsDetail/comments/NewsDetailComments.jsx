@@ -1,42 +1,47 @@
 import comment from "../../../../assets/icons/newsDetail/comment.svg"
 import commentMore from "../../../../assets/icons/newsDetail/comment-more 1.svg"
-import avatar1 from "../../../../assets/icons/newsDetail/face-one.svg"
-import avatar2 from "../../../../assets/icons/newsDetail/face-tow.svg"
+// import avatar1 from "../../../../assets/icons/newsDetail/face-one.svg"
+// import avatar2 from "../../../../assets/icons/newsDetail/face-tow.svg"
 import { CommentCard } from "./CommentCard"
+import { useEffect } from "react"
 
-const comments = [
-    {
-        id: 1,
-        avatar: avatar1,
-        name: "میثم علی",
-        date: "۲۷ اردیبهشت ۱۴۰۳",
-        title: "دوره خوبی بود استاداش خوب بودن",
-        text: "خوب بود دیگه نظری ندارم ولم کنین :|",
-        likes: 20,
-        dislikes: 2,
-        reply: {
-            name: "پارسا آقایی",
-            avatar: avatar2,
-            date: "۲۷ اردیبهشت ۱۴۰۳",
-            title: "داش مگه زورت کردن نظر بدی",
-            text: "بیا مارو بزن میخوای :|",
-            likes: 20,
-            dislikes: 2,
-        },
-    },
-    {
-        id: 2,
-        avatar: avatar1,
-        name: "میثم علی",
-        date: "۲۷ اردیبهشت ۱۴۰۳",
-        title: "دوره خوبی بود استاداش خوب بودن",
-        text: "خوب بود دیگه نظری ندارم ولم کنین :|",
-        likes: 20,
-        dislikes: 2,
-    },
-]
+// const comments = [
+//     {
+//         id: 1,
+//         avatar: avatar1,
+//         name: "میثم علی",
+//         date: "۲۷ اردیبهشت ۱۴۰۳",
+//         title: "دوره خوبی بود استاداش خوب بودن",
+//         text: "خوب بود دیگه نظری ندارم ولم کنین :|",
+//         likes: 20,
+//         dislikes: 2,
+//         reply: {
+//             name: "پارسا آقایی",
+//             avatar: avatar2,
+//             date: "۲۷ اردیبهشت ۱۴۰۳",
+//             title: "داش مگه زورت کردن نظر بدی",
+//             text: "بیا مارو بزن میخوای :|",
+//             likes: 20,
+//             dislikes: 2,
+//         },
+//     },
+//     {
+//         id: 2,
+//         avatar: avatar1,
+//         name: "میثم علی",
+//         date: "۲۷ اردیبهشت ۱۴۰۳",
+//         title: "دوره خوبی بود استاداش خوب بودن",
+//         text: "خوب بود دیگه نظری ندارم ولم کنین :|",
+//         likes: 20,
+//         dislikes: 2,
+//     },
+// ]
 
-export const NewsDetailComments = () => {
+export const NewsDetailComments = ({newsData}) => {
+
+    useEffect(() => {
+        console.log(newsData);
+    },[newsData])
     return (
         <section dir="rtl" className="flex flex-col w-165">
             <h2 className="text-3xl  py-3">نظرات</h2>
@@ -47,7 +52,7 @@ export const NewsDetailComments = () => {
                     نظر شما
                 </button>
 
-                {comments.map((comment) => (
+                {Array.isArray(newsData) && newsData.map((comment) => (
                     <div key={comment.id} className="relative flex flex-col gap-4">
                         <CommentCard {...comment} />
                         {comment.reply && (

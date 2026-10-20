@@ -1,4 +1,4 @@
-// import arrowIcon from "../../../../assets/icons/courses/arrow-down-double-stroke-rounded 3.svg"
+import arrowIcon from "../../../../assets/icons/courses/arrow-down-double-stroke-rounded 3.svg"
 import star1Icon from "../../../../assets/icons/news/Star 1.svg"
 import star2Icon from "../../../../assets/icons/news/Star 2.svg"
 import glassyIcon from "../../../../assets/icons/news/3d-glassy-gradient-crisscross-form 1.svg"
@@ -45,10 +45,14 @@ const NewsHeader = () => {
                 اخبار و مقالات که میتوانند برای پیشرفت و یادگیری شما مفید باشند رو ما در اختیار شما قرار میدیم
             </span>
 
-            <div onClick={toTheCourseList} className="w-fit mx-auto my-2 text-sm text-center text-[#787878] md:block hidden">
-                لیست دوره ها
-                <img src={star1Icon} className="floating-icon absolute  w-5 h-4 left-130 " />
+            <div onClick={toTheCourseList} className="w-fit mx-auto my-2 text-sm text-center text-[#787878] md:block hidden  mb">
+                لیست اخبار و مقالات
+            <img src={star1Icon} className="floating-icon absolute  w-5 h-4 left-130 " />
+
             </div>
+            <>
+            <img src={arrowIcon} className=" w-5 h-4 m-auto" />
+            </>
         </div>
     )
 }
