@@ -13,6 +13,7 @@ import { ForgetPassStep02page } from "../../pages/auth/forgetPass/ForgetPassStep
 import { NotFoundPage } from "../../pages/notFound/NotFoundPage"
 import { NewsDetailPage } from "../../pages/newsDetail/NewsDetailPage"
 import { NewsPage } from "../../pages/news/NewsPage"
+import { PanelLayoutPage } from "../../pages/panel/PanelLayoutPage"
 
 const router = createBrowserRouter([
     {
@@ -37,6 +38,10 @@ const router = createBrowserRouter([
             { path: "/auth/forgetPassword", element: <ForgetPassStep01page /> },
             { path: "/auth/forgetPassword/step02", element: <ForgetPassStep02page /> },
         ]
+    },
+    {
+        path: "/panel",
+        element: <PanelLayoutPage />
     },
     {path:"*" , element:<NotFoundPage />}
 ])
