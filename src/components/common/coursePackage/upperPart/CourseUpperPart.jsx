@@ -22,7 +22,7 @@ const CourseUpperPart = ({upperProps , coursesStyleType}) => {
             `}
         >
 
-            <img src={picture == "" ? courseIcon : picture} className="w-[65%]"/>
+            <img src={picture == "" ? courseIcon : picture} className="w-[90%]"/>
 
             <div 
                 className="

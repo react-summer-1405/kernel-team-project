@@ -1,13 +1,15 @@
+import { PanelRight } from "./right/PanelRight"
+import { PanelLeft } from "./left/PanelLeft"
 
 const PanelLayout = () => {
     return (
-        <div className="" dir="rtl">
+        <div className="w-[97%] mt-5 mx-auto flex gap-5" dir="rtl">
 
             {/* right */}
-            <div className=""></div>
+            <PanelRight />
 
             {/* left */}
-            <div className=""></div>
+            <PanelLeft />
         </div>
     )
 }
