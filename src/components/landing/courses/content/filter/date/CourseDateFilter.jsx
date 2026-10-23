@@ -1,19 +1,15 @@
 import dateIcon from "../../../../../../assets/icons/courses/calendar-03-stroke-rounded 1.svg"
 import { useState } from "react"
 import { Mask } from "react-persian-range-picker"
-import { useDispatch } from "react-redux"
-import { setFromDate, setToDate } from "../../../../../../hooks/redux/CourseFilterSlice"
 
-const CourseDateFilter = () => {
+const CourseDateFilter = ({handleStartDateValue , handleEndDateValue}) => {
 
     // date
     const [startDate, setStartDate] = useState(null)
     const [endDate, setEndDate] = useState(null)
 
-    const dispatch = useDispatch()
-
-        dispatch(setFromDate(startDate))
-        dispatch(setToDate(endDate))
+        handleStartDateValue(startDate)
+        handleEndDateValue(endDate)
 
     return (
         <div className="md:w-[90%] w-80 max-md:text-sm">

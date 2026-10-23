@@ -1,10 +1,6 @@
 import levelIcon from "../../../../../../assets/icons/courses/filter/layers-01-stroke-rounded 2.svg"
-import { useDispatch } from "react-redux"
-import { setLevelValue } from "../../../../../../hooks/redux/CourseFilterSlice"
 
-const CourseLevelFilter = () => {
-
-    const dispatch = useDispatch()
+const CourseLevelFilter = ({handleLevelValue}) => {
 
     return (
         <div className="md:w-[90%] w-80 max-md:text-sm">
@@ -15,7 +11,7 @@ const CourseLevelFilter = () => {
             <select 
                 name="level" 
                 id="courseLevel" 
-                onChange={(e) => dispatch(setLevelValue(e.target.value))}
+                onChange={(e) => handleLevelValue(e.target.value)}
                 className="bg-(--color-squareFooter) dark:bg-(--color-squareFooter2) w-full md:h-12 h-8 rounded-2xl indent-5 mt-2 md:text-[15px] text-[12px]"
             >
                 <option value="" className="text-(--color-body)"> انتخاب کنید </option>

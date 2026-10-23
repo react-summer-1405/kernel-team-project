@@ -1,19 +1,16 @@
 import SliderImport from "multi-range-slider-react";
 import priceIcon from "../../../../../../assets/icons/courses/filter/money-04-stroke-rounded 2.svg"
-import { useDispatch, useSelector } from "react-redux";
-import { setMaxPrice, setMinPrice } from "../../../../../../hooks/redux/CourseFilterSlice";
+import { useSelector } from "react-redux";
 
-const CoursePriceFilter = () => {
+const CoursePriceFilter = ({handleMinPriceValue , handleMaxPriceValue}) => {
 
     const MultiRangeSlider = SliderImport.default ?? SliderImport
-
-    const dispatch = useDispatch()
 
     const courseFilterPrice = useSelector((state) => state.courseFilter)
 
     const handlePrice = (e) => {
-        dispatch(setMinPrice(e.minValue))
-        dispatch(setMaxPrice(e.maxValue))
+        handleMinPriceValue(e.minValue)
+        handleMaxPriceValue(e.maxValue)
     }
 
     return (

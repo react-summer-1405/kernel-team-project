@@ -1,10 +1,6 @@
 import catIcon from "../../../../../../assets/icons/courses/filter/cells-stroke-rounded 1.svg"
-import { useDispatch } from "react-redux"
-import { setCategoryValue } from "../../../../../../hooks/redux/CourseFilterSlice"
 
-const CourseCategoryFilter = () => {
-
-    const dispatch = useDispatch()
+const CourseCategoryFilter = ({handleCategoryValue}) => {
 
     return (
         <div className="md:w-[90%] w-80 max-md:text-sm">
@@ -15,7 +11,7 @@ const CourseCategoryFilter = () => {
             <select 
                 name="category" 
                 id="courseCategory" 
-                onChange={(e) => dispatch(setCategoryValue(e.target.value))}
+                onChange={(e) => handleCategoryValue(e.target.value)}
                 className="
                     bg-(--color-squareFooter) dark:bg-(--color-squareFooter2) 
                     w-full md:h-12 h-8 

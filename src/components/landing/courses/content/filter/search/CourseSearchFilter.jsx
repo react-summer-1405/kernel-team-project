@@ -1,11 +1,7 @@
 import searchIconLight from "../../../../../../assets/icons/courses/filter/search-01-stroke-rounded 1.svg"
 import searchIconDark from "../../../../../../assets/icons/courses/filter/search-01-stroke-rounded 2.svg"
-import { useDispatch } from "react-redux"
-import { setSearchValue } from "../../../../../../hooks/redux/CourseFilterSlice"
 
-const CourseSearchFilter = () => {
-
-    const dispatch = useDispatch()
+const CourseSearchFilter = ({handleSearchValue}) => {
 
     return (
         <div className="md:w-[90%] w-80 max-md:text-sm max-md:mt-2">
@@ -17,7 +13,7 @@ const CourseSearchFilter = () => {
                 type="search" 
                 name="searchQuery" 
                 id="searchBox" 
-                onChange={(e) => dispatch(setSearchValue(e.target.value))}
+                onChange={(e) => handleSearchValue(e.target.value)}
                 placeholder=" جست جو کنید ... "
                 className="
                     bg-(--color-squareFooter) dark:bg-(--color-squareFooter2) 

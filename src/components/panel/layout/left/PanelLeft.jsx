@@ -5,7 +5,7 @@ import { DarkModeBtn } from "../../../landing/layout/header/authAndDark/DarkMode
 
 const PanelLeft = () => {
     return (
-        <div className="w-full h-20 bg-white rounded-2xl shadow dark:bg-gray-900">
+        <div className="2xl:w-full w-[80%] h-20 bg-white rounded-2xl shadow dark:bg-gray-900">
 
             {/* header */}
             <div className="flex h-full px-3 justify-between items-center">
