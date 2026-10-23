@@ -32,7 +32,7 @@ const PanelRight = () => {
                     عمومی
                 </span>
 
-                <PanelNavigates navigateTo={"/panel"} note={"داشبرد"} icon={dashboardIcon}/>
+                <PanelNavigates navigateTo={"/panel/dashboard"} note={"داشبرد"} icon={dashboardIcon}/>
                 <PanelNavigates navigateTo={"/panel/myCourses"} note={"دوره من"} icon={myCourseIcon}/>
                 <PanelNavigates navigateTo={"/panel/myReserveCourses"} note={"رزرو من"} icon={myReserveIcon}/>
                 <PanelNavigates navigateTo={"/panel/myFavCourses"} note={"علاقه‌مندی دوره"} icon={myCourseFavIcon}/>

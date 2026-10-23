@@ -14,7 +14,7 @@ const PanelLeft = () => {
                 <div className="flex items-center gap-3">
 
                     {/* profile picture */}
-                    <Link className="w-15 h-15 rounded-full bg-(--color-PartCard2) relative">
+                    <Link to={"/panel/profile"} className="w-15 h-15 rounded-full bg-(--color-PartCard2) relative">
                         <img src="" className="w-full" />
                         <div className="w-5 h-5 rounded-full bg-(--color-PartCard) absolute bottom-0.5 right-0.5 flex justify-center items-center">
                             <img src={editIcon} className="w-[90%]" />
