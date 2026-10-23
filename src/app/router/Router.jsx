@@ -13,6 +13,7 @@ import { ForgetPassStep02page } from "../../pages/auth/forgetPass/ForgetPassStep
 import { NotFoundPage } from "../../pages/notFound/NotFoundPage"
 import { NewsDetailPage } from "../../pages/newsDetail/NewsDetailPage"
 import { NewsPage } from "../../pages/news/NewsPage"
+import { CoursesDetailPage } from "../../pages/coursesDetail/coursesDetailPage"
 
 const router = createBrowserRouter([
     {
@@ -23,6 +24,7 @@ const router = createBrowserRouter([
             {path: "/courses" , element: <CoursesPage />},
             {path: "/news" , element: <NewsPage />},
             {path: "/news/:id" , element: <NewsDetailPage />},
+            {path: "/courses/:id" , element: <CoursesDetailPage />},
         ]
     },
     {

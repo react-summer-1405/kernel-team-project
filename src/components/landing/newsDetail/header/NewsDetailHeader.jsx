@@ -77,7 +77,7 @@ export const NewsDetailHeader = ({newsData}) => {
                             w-9 h-9 sm:w-10 sm:h-10 
                             rounded-full border border-gray-200 
                             flex items-center justify-center 
-                            ${newsData?.isCurrentUserFavorite ? "bg-[#1f4a69]" : "bg-[#a7a7a7]"}
+                            ${newsData?.currentLikeCount ? "bg-[#1f4a69]" : "bg-[#a7a7a7]"}
                         `}
                     
                     >
@@ -89,7 +89,7 @@ export const NewsDetailHeader = ({newsData}) => {
                             w-9 h-9 sm:w-10 sm:h-10 
                             rounded-full border border-gray-200 
                             flex items-center justify-center 
-                            ${newsData?.isCurrentUserFavorite ? "bg-[#1f4a69]" : "bg-[#a7a7a7]"}
+                            ${newsData?.currentDissLikeCount ? "bg-[#1f4a69]" : "bg-[#a7a7a7]"}
                         `}>
                         <img src={dislikeIcon} alt="دیسلایک" className="w-5 h-5 m-auto"/>
                     </button>
