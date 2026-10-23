@@ -1,7 +1,14 @@
+import { useNavigate } from "react-router-dom"
 import panelPic from "../../../../assets/pictures/home/Frame.svg"
 const LandingStudentPanel = () => {
+
+    const navigate = useNavigate()
+
     return (
-        <div className="w-150 h-82 border-4 border-[#E4E4E4] rounded-4xl relative overflow-hidden">
+        <div 
+            onClick={() => navigate("/panel")}
+            className="w-150 h-82 border-4 border-[#E4E4E4] rounded-4xl relative overflow-hidden cursor-pointer"
+        >
 
             <div className="w-[90%] mx-auto mt-5">
                 <h1 className="text-3xl font-bold">
