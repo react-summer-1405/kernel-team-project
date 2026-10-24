@@ -3,7 +3,7 @@ import { MapContainer, TileLayer , Marker, useMapEvents, useMap } from "react-le
 import "leaflet/dist/leaflet.css"
 import toast from "react-hot-toast"
 import currentLocationIconLight from "../../../assets/icons/panel/current-location-svgrepo-comLight.svg"
-import currentLocationIconDark from "../../../assets/icons/panel/current-location-svgrepo-comDark.svg"
+// import currentLocationIconDark from "../../../assets/icons/panel/current-location-svgrepo-comDark.svg"
 
 const HandleMapClick = ({onSelected}) => {
     useMapEvents({
@@ -28,7 +28,7 @@ const MapController = ({position}) => {
     return null
 }
 
-const LocationPicker = ({setLocation}) => {
+const LocationPicker = ({setLocation = undefined , isAbsolute = false}) => {
 
     const [position, setPosition] = useState([35.6892 , 51.389])
 
@@ -41,7 +41,7 @@ const LocationPicker = ({setLocation}) => {
         setPosition([lat , lng])
         setSelected([lat , lng])
 
-        setLocation(location)
+        if (setLocation) setLocation(location)
     }
 
     const getUserCurrentLocation = () => {
@@ -63,7 +63,7 @@ const LocationPicker = ({setLocation}) => {
     return (
         <div className="my-5 relative">
 
-            <button 
+            {!isAbsolute && <button 
                 type="button"
                 onClick={getUserCurrentLocation}
                 className="
@@ -77,12 +77,18 @@ const LocationPicker = ({setLocation}) => {
             >
                 <img src={currentLocationIconLight} className="h-8" />
                 موقعیت فعلی من
-            </button>
+            </button>}
 
             <MapContainer
                 center={position}
                 zoom={13}
                 className="h-96 w-full z-5"
+                dragging={isAbsolute ? false : true}
+                scrollWheelZoom={isAbsolute ? false : true}
+                doubleClickZoom={isAbsolute ? false : true}
+                touchZoom={isAbsolute ? false : true}
+                zoomControl={isAbsolute ? false : true}
+                keyboard={isAbsolute ? false : true}
             >
 
                 <TileLayer 
@@ -90,11 +96,13 @@ const LocationPicker = ({setLocation}) => {
                     attribution="&copy; OpenStreetMap contributors"
                 />
 
-                <HandleMapClick onSelected={handleOnMapSelect}/>
+                {!isAbsolute && <HandleMapClick onSelected={handleOnMapSelect}/>}
 
-                <MapController position={position}/>
+                {!isAbsolute && <MapController position={position}/>}
 
                 {selected && <Marker position={selected}/>}
+
+                {isAbsolute && <Marker position={position}/>}
             </MapContainer>
         </div>
     )
