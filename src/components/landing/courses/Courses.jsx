@@ -1,4 +1,4 @@
-import { Fragment, useRef } from "react"
+import { useRef } from "react"
 import { CoursesHeader } from "./header/CoursesHeader"
 import { CoursesContent } from "./content/CoursesContent"
 import { useGSAP } from "@gsap/react";

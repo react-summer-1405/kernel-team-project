@@ -8,6 +8,7 @@ import contactUsRouteLogo from "../../../../../assets/icons/landingLayout/flip-p
 import instagramIcon from "../../../../../assets/icons/landingLayout/instagram-stroke-rounded 1.svg"
 import telegramIcon from "../../../../../assets/icons/landingLayout/telegram-stroke-rounded 1.svg"
 import { useState } from "react"
+import { createPortal } from "react-dom"
 import { HeaderHumberNavigate } from "./humberNavigate/HeaderHumberNavigate"
 import { Link } from "react-router-dom"
 import { AuthAndDark } from "../authAndDark/AuthAndDark"
@@ -17,102 +18,118 @@ const HeaderHumber = ({isDark , setIsDark , academyLogo}) => {
     const [humberMenu, setHumberMenu] = useState(false)
 
     return (
-        <div
-            className={`
-                flex flex-col items-center h-fit
-                lg:hidden transition-all duration-200
-                z-30 left-0 bg-white dark:bg-gray-900
-                md:shadow-[0_4px_5px_#aaa] 
-                shadow-[0_-4px_5px_#ccc] dark:shadow-none 
-                max-md:rounded-t-4xl
-                ${humberMenu ? "w-full md:w-1/2 bottom-0 md:absolute fixed" : "w-0 top-0 absolute"}
-            `}
-        >
-            <div
-                onClick={() => setHumberMenu(!humberMenu)}
-                className={`
-                    flex justify-center items-center 
-                    w-20 h-fit cursor-pointer 
-                    absolute top-0 left-0 
-                    ${humberMenu && 
-                        "mt-2.5 ml-2 py-0.5 border border-(--color-danger) text-(--color-danger) hover:bg-(--color-danger) hover:text-white rounded-4xl transition-colors"
-                    }
-                `}
-            >
-                {humberMenu ? 
-                    <p className="w-fit h-fit"> بستن </p> : 
-                    <img 
-                        src={isDark ? darkHumberLogo : lightHumberLogo}
-                        className="w-[60%]"
-                    />
-                }
-                
-            </div>
+        <div className="lg:hidden">
 
-            {/* humber header */}
-            <AuthAndDark 
-                isDark={isDark} 
-                setIsDark={setIsDark} 
-                parentStyle={` lg:hidden items-center w-full ml-18 gap-5 scale-75 ${humberMenu ? "flex" : "hidden"}`}
+            {/* humber button */}
+            <img
+                onClick={() => setHumberMenu(true)}
+                src={isDark ? darkHumberLogo : lightHumberLogo}
+                className="w-10 cursor-pointer"
             />
 
-            {/* navigates */}
-            <div className={`w-[90%] h-fit ${humberMenu ? "flex" : "hidden"} flex-col gap-2 mt-12 pb-3 border-b border-[#E4E4E4]`}>
+            {createPortal(
+                <div className="lg:hidden">
 
-                {/* home */}
-                <HeaderHumberNavigate 
-                    icon={homeRouteLogo} 
-                    navTo={"/"} 
-                    title={"خانه"} 
-                    note={"صفحه اصلی"}
-                />
-                
-                {/* courses */}
-                <HeaderHumberNavigate 
-                    icon={courseRouteLogo} 
-                    navTo={"/courses"} 
-                    title={"دوره ها"} 
-                    note={"تمامی دوره های برگزار شده یا درحال برگزاری"}
-                />
+                    {/* overlay */}
+                    <div
+                        onClick={() => setHumberMenu(false)}
+                        className={`
+                            fixed inset-0 z-40 bg-black/40
+                            transition-opacity duration-300
+                            ${humberMenu ? "opacity-100" : "opacity-0 pointer-events-none"}
+                        `}
+                    />
 
-                {/* news */}
-                <HeaderHumberNavigate 
-                    icon={newsRouteLogo} 
-                    navTo={"/news"} 
-                    title={"اخبار و مقالات"} 
-                    note={"خبر های پژوهشگاه و مقالاتی مرتبط با برنامه نویسی و ..."}
-                />
+                    {/* panel */}
+                    <div
+                        dir="rtl"
+                        className={`
+                            fixed bottom-0 left-0 z-50
+                            w-full md:w-1/2 max-h-[85vh] overflow-y-auto
+                            flex flex-col items-center
+                            bg-white dark:bg-gray-900
+                            max-md:rounded-t-4xl
+                            transition-transform duration-300
+                            ${humberMenu ? "translate-y-0 shadow-[0_-4px_5px_#ccc] dark:shadow-none" : "translate-y-full"}
+                        `}
+                    >
 
-                {/* contact us */}
-                <HeaderHumberNavigate 
-                    icon={contactUsRouteLogo} 
-                    navTo={"/contactUs"} 
-                    title={"ارتباط باما"} 
-                    note={""}
-                />
-            </div>
+                        {/* top row: auth + dark mode + close (left side) */}
+                        <div className="w-full flex justify-end items-center gap-3 px-4 pt-3">
+                            <AuthAndDark
+                                isDark={isDark}
+                                setIsDark={setIsDark}
+                                parentStyle="flex items-center gap-3 scale-75 origin-left"
+                            />
 
-            {/* humber footer */}
-            <div className={`${humberMenu ? "flex" : "hidden"} w-[90%] justify-between items-center my-2`}>
+                            <p
+                                onClick={() => setHumberMenu(false)}
+                                className="px-4 py-0.5 cursor-pointer border border-(--color-danger) text-(--color-danger) hover:bg-(--color-danger) hover:text-white rounded-4xl transition-colors"
+                            >
+                                بستن
+                            </p>
+                        </div>
 
-                {/*logo  */}
-                <div className="flex justify-center items-center gap-2 w-fit">
-                    <img src={academyLogo} className="w-8" />
-                    <img src={academyNameLogo} className="h-8 mt-3" />
-                </div>
+                        {/* navigates */}
+                        <div className="w-[90%] h-fit flex flex-col gap-2 mt-4 pb-3 border-b border-[#E4E4E4]">
 
-                {/* socials */}
-                <div className="flex gap-3 w-fit">
+                            {/* home */}
+                            <HeaderHumberNavigate
+                                icon={homeRouteLogo}
+                                navTo={"/"}
+                                title={"خانه"}
+                                note={"صفحه اصلی"}
+                            />
 
-                    <Link to={""}>
-                        <img src={telegramIcon} className="" />
-                    </Link>
+                            {/* courses */}
+                            <HeaderHumberNavigate
+                                icon={courseRouteLogo}
+                                navTo={"/courses"}
+                                title={"دوره ها"}
+                                note={"تمامی دوره های برگزار شده یا درحال برگزاری"}
+                            />
 
-                    <Link to={""}>
-                        <img src={instagramIcon} className="" />
-                    </Link>
-                </div>
-            </div>
+                            {/* news */}
+                            <HeaderHumberNavigate
+                                icon={newsRouteLogo}
+                                navTo={"/news"}
+                                title={"اخبار و مقالات"}
+                                note={"خبر های پژوهشگاه و مقالاتی مرتبط با برنامه نویسی و ..."}
+                            />
+
+                            {/* contact us */}
+                            <HeaderHumberNavigate
+                                icon={contactUsRouteLogo}
+                                navTo={"/contactUs"}
+                                title={"ارتباط باما"}
+                                note={""}
+                            />
+                        </div>
+
+                        {/* humber footer */}
+                        <div className="flex w-[90%] justify-between items-center my-2">
+
+                            {/* logo */}
+                            <div className="flex justify-center items-center gap-2 w-fit">
+                                <img src={academyLogo} className="w-8" />
+                                <img src={academyNameLogo} className="h-8 mt-3" />
+                            </div>
+
+                            {/* socials */}
+                            <div className="flex gap-3 w-fit">
+                                <Link to={""}>
+                                    <img src={telegramIcon} />
+                                </Link>
+
+                                <Link to={""}>
+                                    <img src={instagramIcon} />
+                                </Link>
+                            </div>
+                        </div>
+                    </div>
+                </div>,
+                document.body
+            )}
         </div>
     )
 }

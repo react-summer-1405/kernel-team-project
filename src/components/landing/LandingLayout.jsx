@@ -1,4 +1,4 @@
-import { Fragment, useRef } from "react"
+import { useRef } from "react"
 import { Outlet } from "react-router-dom"
 import { Header } from "./layout/header/Header"
 import { Footer } from "./layout/footer/Footer"
@@ -15,12 +15,13 @@ const LandingLayout = () => {
     y: 30,
     duration: 0.8,
     ease: "power2.out",
+    clearProps: "transform",
     });
 }, { scope: layoutRef });
 
     return (
 
-        <div ref={layoutRef}>
+        <div ref={layoutRef} className="relative overflow-x-clip">
 
             {/* header */}
             <Header />

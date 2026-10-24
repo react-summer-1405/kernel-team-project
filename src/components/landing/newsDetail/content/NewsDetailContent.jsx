@@ -10,7 +10,7 @@ export const NewsDetailContent = ({newsData}) => {
     //     describe,
     // } = newsData
     return (
-        <article dir="rtl" className="flex flex-col gap-6 text-sm leading-7  w-167">
+        <article dir="rtl" className="flex flex-col gap-6 text-sm leading-7 w-full lg:w-167">
             {/* {newsData?.describe?.((text, index) => (
                 <p key={index}>{text}</p>
             ))} */}

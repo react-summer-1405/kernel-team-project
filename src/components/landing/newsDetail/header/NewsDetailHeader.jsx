@@ -29,7 +29,7 @@ export const NewsDetailHeader = ({newsData}) => {
             <div className="w-full lg:w-260 h-64 lg:h-107 rounded-3xl bg-[#4FC3FF]" />
 
             {/* کارت اطلاعات */}
-            <div dir="rtl" className="w-160 border-4 border-gray-200 rounded-3xl p-5  flex flex-col gap-4">
+            <div dir="rtl" className="w-full lg:w-160 border-4 border-gray-200 rounded-3xl p-5 flex flex-col gap-4">
                 <h1 className="text-3xl leading-10 ">
                     {newsData?.title}
                 </h1>

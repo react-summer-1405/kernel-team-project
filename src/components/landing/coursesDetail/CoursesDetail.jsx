@@ -28,7 +28,7 @@ const CoursesDetail = () => {
     
 
 return (
-    <div className='max-w-6xl mx-auto px-4 py-8 flex flex-col gap-10 '>
+    <div className='max-w-6xl mx-auto px-4 py-8 flex flex-col gap-10 [&_*]:max-w-full'>
         
         {isPending ?
         <div className='mx-auto my-10 w-50 h-50 rounded-full border-b-2 border-dotted animate-spin'></div> :
