@@ -23,7 +23,7 @@ const PanelDashboardBottomPart = () => {
         <div 
             className={`
                 ${isFullScreen ? "absolute min-h-full h-fit top-0 right-0 p-10" : "p-4"}
-                w-full 
+                w-full transition-all
                 rounded-2xl bg-white
             `}
         >

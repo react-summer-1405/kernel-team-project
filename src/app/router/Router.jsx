@@ -22,6 +22,9 @@ import { PanelEditLocation } from "../../components/panel/profile/editLocation/P
 import { PanelEditUserLinks } from "../../components/panel/profile/userLinks/PanelEditUserLinks"
 import { PanelFavCoursesPage } from "../../pages/panel/myFavCourses/PanelFavCoursesPage"
 import { PanelFavNewsPage } from "../../pages/panel/myFavNews/PanelFavNewsPage"
+import { PanelSecurityPage } from "../../pages/panel/security/PanelSecurityPage"
+import { AboutUsPage } from "../../pages/aboutUs/AboutUsPage"
+import { ContactUsPage } from "../../pages/contactUs/ContactUsPage"
 
 const router = createBrowserRouter([
     {
@@ -32,6 +35,8 @@ const router = createBrowserRouter([
             {path: "/courses" , element: <CoursesPage />},
             {path: "/news" , element: <NewsPage />},
             {path: "/news/:id" , element: <NewsDetailPage />},
+            {path: "/aboutUs" , element: <AboutUsPage />},
+            {path: "/contactUs" , element: <ContactUsPage />},
         ]
     },
     {
@@ -64,6 +69,7 @@ const router = createBrowserRouter([
                     {path: "/panel/profile/profileLinks", element: <PanelEditUserLinks />},
                 ] 
             },
+            { path: "/panel/security", element: <PanelSecurityPage /> },
         ]
     },
     {path:"*" , element:<NotFoundPage />}
