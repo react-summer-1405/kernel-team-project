@@ -13,10 +13,10 @@ const ContactUs = () => {
             <ContactUsHeader />
 
             {/* content */}
-            <div className="flex justify-center gap-10 p-10 w-full" dir="rtl">
+            <div className="flex md:flex-row flex-col justify-center gap-10 p-10 w-full" dir="rtl">
 
                 {/* right */}
-                <div className="w-4/9 flex flex-col gap-3">
+                <div className="md:w-135 w-full flex flex-col gap-3">
 
                     {/* location */}
                     <div className="flex items-center gap-4 text-shadow-lg">
@@ -44,13 +44,13 @@ const ContactUs = () => {
                 </div>
 
                 {/* left */}
-                <div className="w-5/9">
+                <div className="md:w-195 w-full">
                     <ContactUsSubmitMessage />
                 </div>
             </div>
 
             {/* map */}
-            <div className="p-10 mx-auto">
+            <div className="p-10 mx-auto xl:w-380 w-full">
                 <LocationPicker isAbsolute={true}/>
             </div>
         </Fragment>
