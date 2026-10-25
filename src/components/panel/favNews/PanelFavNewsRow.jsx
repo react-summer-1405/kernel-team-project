@@ -1,6 +1,5 @@
-import deleteIcon from "../../../assets/icons/panel/delete-02-stroke-rounded 1.svg"
-import reserveIcon from "../../../assets/icons/panel/time-setting-03-stroke-rounded 1.svg"
-import viewIcon from "../../../assets/icons/panel/dashboard/view-stroke-rounded 1.svg"
+import deleteIcon from "../../../assets/icons/panel/FavCourse-FavNews/cancel-01-stroke-rounded 1.svg"
+import reserveIcon from "../../../assets/icons/panel/FavCourse-FavNews/book-download-stroke-rounded 1.svg"
 
 const PanelFavNewsRow = ({course}) => {
 
@@ -39,18 +38,7 @@ const PanelFavNewsRow = ({course}) => {
                         w-12 h-12 rounded-full 
                         bg-white hover:bg-(--color-background3) 
                         flex items-center justify-center 
-                        cursor-pointer transition-colors
-                    "
-                >
-                    <img src={deleteIcon} className="w-[60%]" />
-                </div>
-
-                <div 
-                    className="
-                        w-12 h-12 rounded-full 
-                        bg-white hover:bg-(--color-background3) 
-                        flex items-center justify-center 
-                        cursor-pointer transition-colors
+                        cursor-pointer transition-colors m-1
                     "
                 >
                     <img src={reserveIcon} className="w-[60%]" />
@@ -61,11 +49,13 @@ const PanelFavNewsRow = ({course}) => {
                         w-12 h-12 rounded-full 
                         bg-white hover:bg-(--color-background3) 
                         flex items-center justify-center 
-                        cursor-pointer transition-colors
+                        cursor-pointer transition-colors m-1
                     "
                 >
-                    <img src={viewIcon} className="w-[60%]" />
+                    <img src={deleteIcon} className="w-[60%]" />
                 </div>
+
+                
             </div>
         </div>
     )

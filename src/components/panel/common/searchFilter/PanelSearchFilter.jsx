@@ -1,7 +1,7 @@
 import { useState } from "react"
 import searchIcon from "../../../../assets/icons/courses/filter/search-01-stroke-rounded 1.svg"
 
-const PanelSearchFilter = ({handleSearchValue}) => {
+const PanelSearchFilter = ({label ,handleSearchValue}) => {
 
     const [value, setValue] = useState("")
 
@@ -9,7 +9,7 @@ const PanelSearchFilter = ({handleSearchValue}) => {
         <div className="w-full">
             <label htmlFor="panelSearchBox" className="flex items-center gap-2">
                 <img src={searchIcon} className="w-5" />
-                جست‌جو دوره
+                {label}
             </label>
 
             <div className="relative mt-2">

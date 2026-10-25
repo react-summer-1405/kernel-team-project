@@ -55,7 +55,7 @@ const PanelFavCourses = () => {
                 {/* filter */}
                 <div className="flex items-center gap-2 w-full ">
                     <div className="w-80">
-                        <PanelSearchFilter handleSearchValue={handleSearchValue}/>
+                        <PanelSearchFilter label="جست جو دوره" handleSearchValue={handleSearchValue}/>
                     </div>
 
                     <div className="w-80">
