@@ -20,6 +20,8 @@ import { PanelEditProfile } from "../../components/panel/profile/edit/PanelEditP
 import { PanelEditPicture } from "../../components/panel/profile/editPicture/PanelEditPicture"
 import { PanelEditLocation } from "../../components/panel/profile/editLocation/PanelEditLocation"
 import { PanelEditUserLinks } from "../../components/panel/profile/userLinks/PanelEditUserLinks"
+import { PanelFavCoursesPage } from "../../pages/panel/myFavCourses/PanelFavCoursesPage"
+import { PanelFavNewsPage } from "../../pages/panel/myFavNews/PanelFavNewsPage"
 
 const router = createBrowserRouter([
     {
@@ -50,6 +52,8 @@ const router = createBrowserRouter([
         element: <PanelLayoutPage />,
         children:[
             { path: "/panel/dashboard", element: <PanelDashboardPage /> },
+            { path: "/panel/myFavCourses", element: <PanelFavCoursesPage /> },
+            { path: "/panel/myFavNews", element: <PanelFavNewsPage /> },
             { 
                 path: "/panel/profile", 
                 element: <PanelProfilePage />,
