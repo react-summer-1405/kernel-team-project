@@ -5,7 +5,7 @@ import { DarkModeBtn } from "../../../landing/layout/header/authAndDark/DarkMode
 
 const PanelLeft = () => {
     return (
-        <div className="w-full h-20 bg-white rounded-2xl shadow dark:bg-gray-900">
+        <div className="2xl:w-full w-[80%] h-20 bg-white rounded-2xl shadow dark:bg-gray-900">
 
             {/* header */}
             <div className="flex h-full px-3 justify-between items-center">
@@ -14,7 +14,7 @@ const PanelLeft = () => {
                 <div className="flex items-center gap-3">
 
                     {/* profile picture */}
-                    <Link className="w-15 h-15 rounded-full bg-(--color-PartCard2) relative">
+                    <Link to={"/panel/profile"} className="w-15 h-15 rounded-full bg-(--color-PartCard2) relative">
                         <img src="" className="w-full" />
                         <div className="w-5 h-5 rounded-full bg-(--color-PartCard) absolute bottom-0.5 right-0.5 flex justify-center items-center">
                             <img src={editIcon} className="w-[90%]" />

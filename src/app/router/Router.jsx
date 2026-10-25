@@ -15,6 +15,17 @@ import { NewsDetailPage } from "../../pages/newsDetail/NewsDetailPage"
 import { NewsPage } from "../../pages/news/NewsPage"
 import { CoursesDetailPage } from "../../pages/coursesDetail/coursesDetailPage"
 import { PanelLayoutPage } from "../../pages/panel/PanelLayoutPage"
+import { PanelDashboardPage } from "../../pages/panel/dashboard/PanelDashboardPage"
+import { PanelProfilePage } from "../../pages/panel/profile/PanelProfilePage"
+import { PanelEditProfile } from "../../components/panel/profile/edit/PanelEditProfile"
+import { PanelEditPicture } from "../../components/panel/profile/editPicture/PanelEditPicture"
+import { PanelEditLocation } from "../../components/panel/profile/editLocation/PanelEditLocation"
+import { PanelEditUserLinks } from "../../components/panel/profile/userLinks/PanelEditUserLinks"
+import { PanelFavCoursesPage } from "../../pages/panel/myFavCourses/PanelFavCoursesPage"
+import { PanelFavNewsPage } from "../../pages/panel/myFavNews/PanelFavNewsPage"
+import { PanelSecurityPage } from "../../pages/panel/security/PanelSecurityPage"
+import { AboutUsPage } from "../../pages/aboutUs/AboutUsPage"
+import { ContactUsPage } from "../../pages/contactUs/ContactUsPage"
 
 const router = createBrowserRouter([
     {
@@ -26,6 +37,8 @@ const router = createBrowserRouter([
             {path: "/news" , element: <NewsPage />},
             {path: "/news/:id" , element: <NewsDetailPage />},
             {path: "/courses/:id" , element: <CoursesDetailPage />},
+            {path: "/aboutUs" , element: <AboutUsPage />},
+            {path: "/contactUs" , element: <ContactUsPage />},
         ]
     },
     {
@@ -43,7 +56,23 @@ const router = createBrowserRouter([
     },
     {
         path: "/panel",
-        element: <PanelLayoutPage />
+        element: <PanelLayoutPage />,
+        children:[
+            { path: "/panel/dashboard", element: <PanelDashboardPage /> },
+            { path: "/panel/myFavCourses", element: <PanelFavCoursesPage /> },
+            { path: "/panel/myFavNews", element: <PanelFavNewsPage /> },
+            { 
+                path: "/panel/profile", 
+                element: <PanelProfilePage />,
+                children:[
+                    {path: "/panel/profile/editProfile", element: <PanelEditProfile />},
+                    {path: "/panel/profile/profilePicture", element: <PanelEditPicture />},
+                    {path: "/panel/profile/profileLocation", element: <PanelEditLocation />},
+                    {path: "/panel/profile/profileLinks", element: <PanelEditUserLinks />},
+                ] 
+            },
+            { path: "/panel/security", element: <PanelSecurityPage /> },
+        ]
     },
     {path:"*" , element:<NotFoundPage />}
 ])

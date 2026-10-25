@@ -6,10 +6,56 @@ import { CoursePriceFilter } from "./price/CoursePriceFilter"
 import { CourseDateFilter } from "./date/CourseDateFilter"
 import { CourseSortFilter } from "./sort/CourseSortFilter";
 import { useState } from "react";
+import { useDispatch } from "react-redux";
+import { setCategoryValue, setFromDate, setLevelValue, setMaxPrice, setMinPrice, setSearchValue, setTeacherValue, setToDate } from "../../../../../hooks/redux/CourseFilterSlice";
+import { setSortType } from "../../../../../hooks/redux/CourseSortSlice";
 
 const CoursesFilter = () => {
 
+    const dispatch = useDispatch()
+
     const [filterHumber, setFilterHumber] = useState(false)
+
+    // search
+    const handleSearchValue = (value) => {
+        dispatch(setSearchValue(value))
+    }
+
+    // category
+    const handleCategoryValue = (value) => {
+        dispatch(setCategoryValue(value))
+    }
+
+    // level
+    const handleLevelValue = (value) => {
+        dispatch(setLevelValue(value))
+    }
+
+    // teacher
+    const handleTeacherValue = (value) => {
+        dispatch(setTeacherValue(value))
+    }
+
+    // price
+    const handleMinPriceValue = (value) => {
+        dispatch(setMinPrice(value))
+    }
+    const handleMaxPriceValue = (value) => {
+        dispatch(setMaxPrice(value))
+    }
+
+    // date
+    const handleStartDateValue = (value) => {
+        dispatch(setFromDate(value))
+    }
+    const handleEndDateValue = (value) => {
+        dispatch(setToDate(value))
+    }
+
+    // sort
+    const handleSortValue = (value) => {
+        dispatch(setSortType(value))
+    }
 
     return (
         <div
@@ -41,25 +87,25 @@ const CoursesFilter = () => {
             </div>
 
             {/* search */}
-            <CourseSearchFilter />
+            <CourseSearchFilter handleSearchValue={handleSearchValue}/>
 
             {/* category */}
-            <CourseCategoryFilter />
+            <CourseCategoryFilter handleCategoryValue={handleCategoryValue}/>
 
             {/* level */}
-            <CourseLevelFilter />
+            <CourseLevelFilter handleLevelValue={handleLevelValue}/>
 
             {/* teachers */}
-            <CourseTeacherFilter />
+            <CourseTeacherFilter handleTeacherValue={handleTeacherValue}/>
 
             {/* price */}
-            <CoursePriceFilter />
+            <CoursePriceFilter handleMinPriceValue={handleMinPriceValue} handleMaxPriceValue={handleMaxPriceValue}/>
 
             {/* date */}
-            <CourseDateFilter />
+            <CourseDateFilter handleStartDateValue={handleStartDateValue} handleEndDateValue={handleEndDateValue}/>
 
             {/* filter */}
-            <CourseSortFilter />
+            <CourseSortFilter handleSortValue={handleSortValue}/>
         </div>
     )
 }
