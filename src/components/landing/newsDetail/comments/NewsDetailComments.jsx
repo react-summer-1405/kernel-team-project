@@ -43,7 +43,7 @@ export const NewsDetailComments = ({newsData}) => {
         console.log(newsData);
     },[newsData])
     return (
-        <section dir="rtl" className="flex flex-col w-165">
+        <section dir="rtl" className="flex flex-col w-full lg:w-165">
             <h2 className="text-3xl  py-3">نظرات</h2>
 
             <div className="border-4 border-gray-200 rounded-3xl p-3 flex flex-col gap-6 ">

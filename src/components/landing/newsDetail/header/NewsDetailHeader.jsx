@@ -29,7 +29,7 @@ export const NewsDetailHeader = ({newsData}) => {
             <div className="w-full lg:w-260 h-64 lg:h-107 rounded-3xl bg-[#4FC3FF]" />
 
             {/* کارت اطلاعات */}
-            <div dir="rtl" className="w-160 border-4 border-gray-200 rounded-3xl p-5  flex flex-col gap-4">
+            <div dir="rtl" className="w-full lg:w-160 border-4 border-gray-200 rounded-3xl p-5 flex flex-col gap-4">
                 <h1 className="text-3xl leading-10 ">
                     {newsData?.title}
                 </h1>
@@ -77,7 +77,7 @@ export const NewsDetailHeader = ({newsData}) => {
                             w-9 h-9 sm:w-10 sm:h-10 
                             rounded-full border border-gray-200 
                             flex items-center justify-center 
-                            ${newsData?.isCurrentUserFavorite ? "bg-[#1f4a69]" : "bg-[#a7a7a7]"}
+                            ${newsData?.currentLikeCount ? "bg-[#1f4a69]" : "bg-[#a7a7a7]"}
                         `}
                     
                     >
@@ -89,7 +89,7 @@ export const NewsDetailHeader = ({newsData}) => {
                             w-9 h-9 sm:w-10 sm:h-10 
                             rounded-full border border-gray-200 
                             flex items-center justify-center 
-                            ${newsData?.isCurrentUserFavorite ? "bg-[#1f4a69]" : "bg-[#a7a7a7]"}
+                            ${newsData?.currentDissLikeCount ? "bg-[#1f4a69]" : "bg-[#a7a7a7]"}
                         `}>
                         <img src={dislikeIcon} alt="دیسلایک" className="w-5 h-5 m-auto"/>
                     </button>

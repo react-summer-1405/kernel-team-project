@@ -13,6 +13,7 @@ import { ForgetPassStep02page } from "../../pages/auth/forgetPass/ForgetPassStep
 import { NotFoundPage } from "../../pages/notFound/NotFoundPage"
 import { NewsDetailPage } from "../../pages/newsDetail/NewsDetailPage"
 import { NewsPage } from "../../pages/news/NewsPage"
+import { CoursesDetailPage } from "../../pages/coursesDetail/coursesDetailPage"
 import { PanelLayoutPage } from "../../pages/panel/PanelLayoutPage"
 import { PanelDashboardPage } from "../../pages/panel/dashboard/PanelDashboardPage"
 import { PanelProfilePage } from "../../pages/panel/profile/PanelProfilePage"
@@ -37,6 +38,7 @@ const router = createBrowserRouter([
             {path: "/news/:id" , element: <NewsDetailPage />},
             {path: "/aboutUs" , element: <AboutUsPage />},
             {path: "/contactUs" , element: <ContactUsPage />},
+            {path: "/courses/:id" , element: <CoursesDetailPage />},
         ]
     },
     {
