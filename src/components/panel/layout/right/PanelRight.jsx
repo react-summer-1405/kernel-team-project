@@ -6,6 +6,7 @@ import myCourseFavIcon from "../../../../assets/icons/panel/book-bookmark-02-str
 import myNewsFavIcon from "../../../../assets/icons/panel/file-bookmark-stroke-rounded 1.svg"
 import profileIcon from "../../../../assets/icons/panel/user-edit-01-stroke-rounded 1.svg"
 import paymentIcon from "../../../../assets/icons/panel/money-send-02-stroke-rounded 1.svg"
+import securityIcon from "../../../../assets/icons/panel/security-safe-svgrepo-com.svg"
 import userSettingIcon from "../../../../assets/icons/panel/user-settings-01-stroke-rounded 1.svg"
 import logoutIcon from "../../../../assets/icons/panel/logout-03-stroke-rounded 1.svg"
 import { PanelNavigates } from "./navigates/PanelNavigates"
@@ -32,7 +33,7 @@ const PanelRight = () => {
                     عمومی
                 </span>
 
-                <PanelNavigates navigateTo={"/panel"} note={"داشبرد"} icon={dashboardIcon}/>
+                <PanelNavigates navigateTo={"/panel/dashboard"} note={"داشبرد"} icon={dashboardIcon}/>
                 <PanelNavigates navigateTo={"/panel/myCourses"} note={"دوره من"} icon={myCourseIcon}/>
                 <PanelNavigates navigateTo={"/panel/myReserveCourses"} note={"رزرو من"} icon={myReserveIcon}/>
                 <PanelNavigates navigateTo={"/panel/myFavCourses"} note={"علاقه‌مندی دوره"} icon={myCourseFavIcon}/>
@@ -47,6 +48,15 @@ const PanelRight = () => {
                 </span>
 
                 <PanelNavigates navigateTo={"/panel/payments"} note={"پرداخت ها"} icon={paymentIcon}/>
+            </div>
+
+            <div className="w-[85%] mt-8 flex flex-col gap-2">
+
+                <span className="text-(--color-body) text-[14px]">
+                    امنیت
+                </span>
+
+                <PanelNavigates navigateTo={"/panel/security"} note={"تنظیمات امنیتی"} icon={securityIcon}/>
             </div>
 
             {/* accounts */}

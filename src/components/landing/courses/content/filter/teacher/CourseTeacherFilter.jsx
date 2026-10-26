@@ -1,10 +1,6 @@
 import teachersIcon from "../../../../../../assets/icons/courses/teacher-stroke-rounded 1.svg"
-import { useDispatch } from "react-redux"
-import { setTeacherValue } from "../../../../../../hooks/redux/CourseFilterSlice"
 
-const CourseTeacherFilter = () => {
-
-    const dispatch = useDispatch()
+const CourseTeacherFilter = ({handleTeacherValue}) => {
 
     return (
         <div className="md:w-[90%] w-80 max-md:text-sm">
@@ -15,8 +11,14 @@ const CourseTeacherFilter = () => {
             <select 
                 name="teacher" 
                 id="courseTeachers" 
-                onChange={(e) => dispatch(setTeacherValue(e.target.value))}
-                className="bg-(--color-squareFooter) dark:bg-(--color-squareFooter2) w-full md:h-12 h-8 rounded-2xl indent-5 mt-2 md:text-[15px] text-[12px]"
+                onChange={(e) => handleTeacherValue(e.target.value)}
+                className="
+                    bg-(--color-squareFooter) 
+                    dark:bg-(--color-squareFooter2) 
+                    w-full md:h-12 h-8 
+                    rounded-2xl indent-5
+                    mt-2 dark:text-(--bg-NightMode)
+                    md:text-[15px] text-[12px]"
             >
                 <option value="" className="text-(--color-body)"> انتخاب کنید </option>
                 <option value="1"> محمدرضا ساداتی </option>

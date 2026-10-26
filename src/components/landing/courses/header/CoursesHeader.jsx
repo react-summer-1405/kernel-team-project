@@ -46,7 +46,7 @@ const CoursesHeader = () => {
             </span>
 
             <div onClick={toTheCourseList} className="w-fit mx-auto my-2 text-sm text-center text-[#787878] md:block hidden  mb">
-                لیست اخبار و مقالات
+                لیست دوره ها
                 <img src={star1Icon} className="floating-icon absolute  w-5 h-4 left-130 " />
             
             </div>

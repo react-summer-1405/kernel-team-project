@@ -1,11 +1,13 @@
 import { Link, Outlet } from "react-router-dom"
 import editIcon from "../../../../assets/icons/panel/pencil-edit-01-stroke-rounded 1.svg"
-import noticeIcon from "../../../../assets/icons/panel/notification-02-stroke-rounded 1.svg"
+// import noticeIcon from "../../../../assets/icons/panel/notification-02-stroke-rounded 1.svg"
+import homeIconLight from "../../../../assets/icons/panel/home-svgrepo-comLight.svg"
+import homeIconDark from "../../../../assets/icons/panel/home-svgrepo-comDark.svg"
 import { DarkModeBtn } from "../../../landing/layout/header/authAndDark/DarkModeBtn"
 
 const PanelLeft = () => {
     return (
-        <div className="w-full h-20 bg-white rounded-2xl shadow dark:bg-gray-900">
+        <div className="2xl:w-full w-[80%] h-20 bg-white rounded-2xl shadow dark:bg-gray-900">
 
             {/* header */}
             <div className="flex h-full px-3 justify-between items-center">
@@ -14,7 +16,7 @@ const PanelLeft = () => {
                 <div className="flex items-center gap-3">
 
                     {/* profile picture */}
-                    <Link className="w-15 h-15 rounded-full bg-(--color-PartCard2) relative">
+                    <Link to={"/panel/profile"} className="w-15 h-15 rounded-full bg-(--color-PartCard2) relative">
                         <img src="" className="w-full" />
                         <div className="w-5 h-5 rounded-full bg-(--color-PartCard) absolute bottom-0.5 right-0.5 flex justify-center items-center">
                             <img src={editIcon} className="w-[90%]" />
@@ -32,7 +34,8 @@ const PanelLeft = () => {
 
                 {/* left */}
                 <div className="flex items-center gap-3 ">
-                    <div 
+                    <Link 
+                        to={"/"}
                         className={`
                             w-12 h-12 rounded-full 
                             shadow-[0px_0px_2px_#ccc] hover:shadow-[0px_0px_6px_#aaa]
@@ -40,14 +43,14 @@ const PanelLeft = () => {
                             flex justify-center items-center 
                             cursor-pointer transition-all
                             bg-(image:--dark-icon) bg-center bg-size-[50%] bg-no-repeat
-                            dark:bg-(image:--light-icon) dark:bg-size-[60%]
+                            dark:bg-(image:--light-icon) dark:bg-size-[50%]
                         `}
                         style={{
-                            "--dark-icon": `url("${noticeIcon}")`,
-                            "--light-icon": `url("${noticeIcon}")`,
+                            "--dark-icon": `url("${homeIconLight}")`,
+                            "--light-icon": `url("${homeIconDark}")`,
                         }}
                     >
-                    </div>
+                    </Link>
                     <DarkModeBtn />
                 </div>
             </div>
