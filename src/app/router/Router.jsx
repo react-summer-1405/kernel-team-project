@@ -34,11 +34,11 @@ const router = createBrowserRouter([
         children: [
             {path: "/" , element: <HomePage />},
             {path: "/courses" , element: <CoursesPage />},
+            {path: "/courses/:id" , element: <CoursesDetailPage />},
             {path: "/news" , element: <NewsPage />},
             {path: "/news/:id" , element: <NewsDetailPage />},
             {path: "/aboutUs" , element: <AboutUsPage />},
             {path: "/contactUs" , element: <ContactUsPage />},
-            {path: "/courses/:id" , element: <CoursesDetailPage />},
         ]
     },
     {

@@ -46,7 +46,7 @@ return (
             <OtherCourses courses={CoursesList} />
         </Fragment>
         
-        } 
+        }
     </div>
 )
 }
