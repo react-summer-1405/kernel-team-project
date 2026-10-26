@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { LocationPicker } from "../../../common/locatinPicker/LocationPicker"
+import { LocationPicker } from "../../../common/locationPicker/LocationPicker"
 
 const PanelEditLocation = () => {
 

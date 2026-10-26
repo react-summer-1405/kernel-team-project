@@ -1,17 +1,34 @@
 import authLayoutLogo from "../../assets/icons/authLayout/authLogo.svg"
 import feedbackImage from "../../assets/icons/authLayout/feedback.png"
-import { Outlet } from "react-router-dom"
+import modalIcon from "../../assets/icons/authLayout/user-story-stroke-rounded (1) 1.svg"
+import { Outlet, useBlocker } from "react-router-dom"
 import { AuthStepsHandler } from "./authSteps/AuthStepsHandler"
+import { ConfirmModal } from "../common/confirmModal/ConfirmModal"
 
 const AuthLayout = () => {
+
+    const exitBlocker = useBlocker(({currentLocation , nextLocation}) => 
+        currentLocation.pathname.startsWith("/auth") && 
+        !nextLocation.pathname.startsWith("/auth")
+    )
+
     return (
-        <div className="w-full min-h-screen bg-white flex flex-col md:min-h-0 md:h-fit md:flex-row md:justify-end md:items-center md:py-[5%]" dir="rtl">
+        <div className="w-full min-h-screen flex flex-col md:min-h-0 md:h-fit md:flex-row md:justify-end md:items-center md:py-[5%]" dir="rtl">
+
+            {/* modal */}
+            <ConfirmModal 
+                exitBlocker={exitBlocker}
+                icon={modalIcon} 
+                question={"آیا از خروج خود مطمئن هستید؟"} 
+                note={"در صورت خروج از سایت اطلاعات وارد شده در این صفحه ذخیره نمیشود"} 
+                buttonsNote={"خروج از سایت"}
+            />
 
             {/* logo (mobile) */}
             <img className="order-1 w-8 self-start ms-6 mt-8 md:hidden" src={authLayoutLogo}/>
 
             {/* panel: mobile = زیر فرم، desktop = پنل خاکستری */}
-            <div className="order-3 w-full pt-8 pb-10 md:order-none md:w-[42%] md:h-full md:fixed md:right-0 md:top-0 md:bg-[#E4E4E4] md:p-0">
+            <div className="order-3 w-full pt-8 pb-10 md:order-0 md:w-[42%] md:h-full md:fixed md:right-0 md:top-0 md:bg-[#E4E4E4] md:p-0">
 
                 {/* logo (desktop) */}
                 <div className="hidden md:flex w-[80%] mx-auto mt-[12%] text-[#3772FF] text-lg font-bold justify-start items-center gap-[8%]">

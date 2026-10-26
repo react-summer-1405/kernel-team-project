@@ -4,7 +4,7 @@ import locationIcon from "../../../assets/icons/contactUs/SVG.svg"
 import phoneIcon from "../../../assets/icons/contactUs/SVG(1).svg"
 import mailIcon from "../../../assets/icons/contactUs/SVG(2).svg"
 import { ContactUsSubmitMessage } from "./submitMessage/ContactUsSubmitMessage"
-import { LocationPicker } from "../../common/locatinPicker/LocationPicker"
+import { LocationPicker } from "../../common/locationPicker/LocationPicker"
 
 const ContactUs = () => {
     return (

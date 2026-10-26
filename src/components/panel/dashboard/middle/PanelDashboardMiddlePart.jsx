@@ -15,7 +15,7 @@ const PanelDashboardMiddlePart = () => {
         <div className="w-full flex items-center justify-between gap-6">
             
             {/* comment */}
-            <div className="w-150 h-76 bg-white shadow rounded-2xl overflow-hidden">
+            <div className="w-150 h-76 bg-white dark:bg-gray-900 shadow rounded-2xl overflow-hidden">
 
                 {/* top */}
                 <div className="text-lg flex items-center justify-between w-19/20 mx-auto mt-2">
@@ -56,7 +56,7 @@ const PanelDashboardMiddlePart = () => {
             </div>
 
             {/* process */}
-            <div className="w-75 h-76 py-5 bg-white shadow rounded-2xl flex flex-col items-center justify-between">
+            <div className="w-75 h-76 py-5 bg-white dark:bg-gray-900 shadow rounded-2xl flex flex-col items-center justify-between">
                 <div className="w-[90%] mx-auto flex items-center justify-between"> 
                     وضعیت اطلاعات حساب
                     <Link to={"/panel/profile/editProfile"}>

@@ -12,7 +12,13 @@ const CourseTeacherFilter = ({handleTeacherValue}) => {
                 name="teacher" 
                 id="courseTeachers" 
                 onChange={(e) => handleTeacherValue(e.target.value)}
-                className="bg-(--color-squareFooter) dark:bg-(--color-squareFooter2) w-full md:h-12 h-8 rounded-2xl indent-5 mt-2 md:text-[15px] text-[12px]"
+                className="
+                    bg-(--color-squareFooter) 
+                    dark:bg-(--color-squareFooter2) 
+                    w-full md:h-12 h-8 
+                    rounded-2xl indent-5
+                    mt-2 dark:text-(--bg-NightMode)
+                    md:text-[15px] text-[12px]"
             >
                 <option value="" className="text-(--color-body)"> انتخاب کنید </option>
                 <option value="1"> محمدرضا ساداتی </option>
