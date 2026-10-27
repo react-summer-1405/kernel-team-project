@@ -12,10 +12,10 @@ const PanelDashboardMiddlePart = () => {
     const [progress] = useState(60)
 
     return (
-        <div className="w-full flex items-center justify-between gap-6">
+        <div className="w-full flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 lg:gap-6">
             
             {/* comment */}
-            <div className="w-150 h-76 bg-white dark:bg-gray-900 shadow rounded-2xl overflow-hidden">
+            <div className="order-2 lg:order-1 w-full lg:w-150 min-h-40 lg:h-76 pb-3 lg:pb-0 bg-white shadow rounded-2xl overflow-hidden">
 
                 {/* top */}
                 <div className="text-lg flex items-center justify-between w-19/20 mx-auto mt-2">
@@ -43,7 +43,7 @@ const PanelDashboardMiddlePart = () => {
             </div>
 
             {/* date */}
-            <div className="w-75 h-76 shadow rounded-2xl overflow-hidden">
+            <div className="order-1 lg:order-2 w-full lg:w-75 h-76 shadow rounded-2xl overflow-hidden">
                 <Calendar 
                     className="my-calender"
                     calendar={persian}
@@ -56,7 +56,7 @@ const PanelDashboardMiddlePart = () => {
             </div>
 
             {/* process */}
-            <div className="w-75 h-76 py-5 bg-white dark:bg-gray-900 shadow rounded-2xl flex flex-col items-center justify-between">
+            <div className="order-3 w-75 h-76 py-5 bg-white shadow rounded-2xl hidden lg:flex flex-col items-center justify-between">
                 <div className="w-[90%] mx-auto flex items-center justify-between"> 
                     وضعیت اطلاعات حساب
                     <Link to={"/panel/profile/editProfile"}>
@@ -76,7 +76,7 @@ const PanelDashboardMiddlePart = () => {
 
                 {/* Note */}
                 <div className="w-[90%] mx-auto h-fit text-center text-[#FFC619] text-[14px]">
-                    {progress > 79 ?` شما بیشتر از ${"%" + progress} پروفایل خود را تکمیل کرده اید ` : progress == 100 ? "پروفایل شما کامل است:)"  : "برای شرکت در دوره ها باید حداقل ٪ ۸۰ از پروفایل خود را تکمیل کنید."}
+                    {progress == 100 ? "پروفایل شما کامل است:)" : progress > 79 ? ` شما بیشتر از ${"%" + progress} پروفایل خود را تکمیل کرده اید ` : "برای شرکت در دوره ها باید حداقل ٪ ۸۰ از پروفایل خود را تکمیل کنید."}
                 </div>
             </div>
         </div>

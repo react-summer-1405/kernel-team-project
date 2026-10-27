@@ -7,7 +7,7 @@ const PanelEditProcess = () => {
     const [progress] = useState(60)
 
     return (
-        <div className="px-3 py-3 h-fit rounded-2xl flex flex-col gap-5 border-2 border-(--color-Footer)">
+        <div className="px-3 py-3 w-full md:w-auto h-fit rounded-2xl flex flex-col items-center md:items-stretch gap-5 border-2 border-(--color-Footer)">
 
             <p className=""> 
                 وضعیت اطلاعات حساب
@@ -24,8 +24,8 @@ const PanelEditProcess = () => {
             />
 
             {/* Note */}
-            <div className="w-55 h-fit text-center text-[#FFC619] text-[14px]">
-                {progress > 79 ?` شما بیشتر از ${"%" + progress} پروفایل خود را تکمیل کرده اید ` : progress == 100 ? "پروفایل شما کامل است:)"  : "برای شرکت در دوره ها باید حداقل ٪ ۸۰ از پروفایل خود را تکمیل کنید."}
+            <div className="w-full max-w-55 h-fit text-center text-[#FFC619] text-[14px]">
+                {progress == 100 ? "پروفایل شما کامل است:)" : progress > 79 ? ` شما بیشتر از ${"%" + progress} پروفایل خود را تکمیل کرده اید ` : "برای شرکت در دوره ها باید حداقل ٪ ۸۰ از پروفایل خود را تکمیل کنید."}
             </div>
         </div>
     )

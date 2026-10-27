@@ -55,7 +55,7 @@ const PanelDashboardBottomPart = () => {
     return (
         <div 
             className={`
-                ${isFullScreen ? "absolute min-h-full h-fit top-0 right-0 p-10" : "p-4"}
+                ${isFullScreen ? "absolute max-lg:z-60 min-h-full h-fit top-0 right-0 p-4 lg:p-10" : "p-4"}
                 w-full transition-all
                 rounded-2xl bg-white dark:bg-gray-900
             `}
@@ -65,7 +65,7 @@ const PanelDashboardBottomPart = () => {
                 id="top-of-dashboard-courses-list"
                 className={`
                     flex  items-center justify-between
-                    ${isFullScreen ? "text-3xl mb-8" : "text-lg"}
+                    ${isFullScreen ? "text-xl lg:text-3xl mb-5 lg:mb-8" : "text-lg"}
                 `}
             >
                 جدیدترین دوره ها
@@ -94,7 +94,7 @@ const PanelDashboardBottomPart = () => {
                     bg-(--color-background3) dark:bg-gray-500 
                     text-(--color-body) dark:text-(--color-body3)
                     rounded-2xl my-5 
-                    flex items-center justify-between gap-2
+                    hidden lg:flex items-center justify-between gap-2
                 "
             >
 
@@ -126,8 +126,8 @@ const PanelDashboardBottomPart = () => {
                 className={`
                 ${isFullScreen ? "h-fit" : " max-h-93"}
                 max-w-full
-                rounded-2xl p-4
-                flex flex-col items-center gap-2
+                rounded-2xl p-0 lg:p-4 mt-3 lg:mt-0
+                flex flex-col items-center gap-0 lg:gap-2
             `}
             >
                 {searchedCourses?.map((item) => (

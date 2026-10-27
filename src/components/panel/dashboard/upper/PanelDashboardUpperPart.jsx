@@ -16,25 +16,25 @@ const PanelDashboardUpperPart = () => {
     
 
     return (
-        <div className="w-full py-3 flex items-center justify-between">
+        <div className="w-full py-3 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
             
             {/* greeting */}
-            <div className="text-3xl font-bold text-shadow-lg w-1/2">
+            <div className="text-xl lg:text-3xl font-bold text-shadow-lg w-full lg:w-1/2">
                 سلام، صبح‌ بخیر پارسا 😍
             </div>
 
             {/* time */}
-            <div className="w-1/2 flex items-center gap-20">
+            <div className="w-full lg:w-1/2 flex items-center justify-between lg:justify-start gap-4 lg:gap-20">
 
                 {/* time */}
                 <div className="flex items-center gap-3">
                     {/* icon */}
-                    <div className="w-12 h-12 rounded-full bg-white dark:bg-(--color-body2) shadow flex items-center justify-center">
+                    <div className="w-10 h-10 lg:w-12 lg:h-12 rounded-full bg-white shadow flex items-center justify-center">
                         <img src={clockIcon} className="w-[50%]"/>
                     </div>
 
                     {/* clock */}
-                    <div className="font-bold text-shadow-lg">
+                    <div className="text-sm lg:text-base font-bold text-shadow-lg">
                         <p className="text-(--color-body) font-normal"> ساعت </p>
                         {systemTime.toLocaleTimeString("en-GB" , {
                             hour: "2-digit",
@@ -47,12 +47,12 @@ const PanelDashboardUpperPart = () => {
                 {/* date */}
                 <div className="flex items-center gap-3">
                     {/* icon */}
-                    <div className="w-12 h-12 rounded-full bg-white dark:bg-(--color-body2) shadow flex items-center justify-center">
+                    <div className="w-10 h-10 lg:w-12 lg:h-12 rounded-full bg-white shadow flex items-center justify-center">
                         <img src={calendarIcon} className="w-[50%]"/>
                     </div>
 
                     {/* clock */}
-                    <div className="font-bold text-shadow-lg">
+                    <div className="text-sm lg:text-base font-bold text-shadow-lg">
                         <p className="text-(--color-body) font-normal"> تاریخ </p>
                         {systemTime.toLocaleDateString("fa-IR-u-ca-persian-nu-latn" , {
                             year: "numeric",

@@ -15,7 +15,7 @@ const ContactUsSubmitMessage = () => {
         >
             <Form>
                 {/* message */}
-                <div className="">
+                <div className="w-550">
                     <ContactSubmitBigField 
                         fieldId="user-message" 
                         label="برای ما پیام ارسال کنید" 

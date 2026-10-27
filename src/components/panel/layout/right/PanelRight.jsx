@@ -13,7 +13,7 @@ import { PanelNavigates } from "./navigates/PanelNavigates"
 
 const PanelRight = () => {
     return (
-        <div className="w-70 py-4 rounded-2xl bg-white dark:bg-gray-900 shadow flex flex-col items-center">
+        <div className="w-70 py-4 rounded-2xl bg-white dark:bg-gray-900 shadow hidden lg:flex flex-col items-center">
 
             {/* logo */}
             <div className="flex w-fit items-center gap-3">
