@@ -1,14 +1,26 @@
+import { Link } from "react-router-dom"
 import viewIcon from "../../../../assets/icons/panel/dashboard/view-stroke-rounded 1.svg"
 
 const PanelCoursesPackage = ({course}) => {
 
     const {
+        courseId,
         title ,
-        teachers,
-        date,
+        teacherName,
+        startTime,
         cost,
-        desc,
+        miniDescribe,
     } = course
+
+    const handleDate = (date) => {
+        return new Intl.DateTimeFormat("fa-IR" , {
+            calendar: "persian",
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+            timeZone: "Asia/Tehran",
+        }).format(new Date(date))
+    }
 
     return (
         <div className="w-full h-13 flex items-center justify-between gap-2">
@@ -17,15 +29,15 @@ const PanelCoursesPackage = ({course}) => {
             </div>
 
             <div className="w-80 truncate text-(--color-body)">
-                {desc}
+                {miniDescribe}
             </div>
 
             <div className="w-45 truncate">
-                {teachers}
+                {teacherName}
             </div>
 
             <div className="w-45 truncate">
-                {date}
+                {handleDate(startTime)}
             </div>
 
             <div className="w-50 truncate text-xl font-semibold flex items-end justify-end" dir="ltr">
@@ -33,7 +45,8 @@ const PanelCoursesPackage = ({course}) => {
                 {cost}
             </div>
 
-            <div 
+            <Link 
+                to={`/courses/${courseId}`}
                 className="
                     w-12 h-12 rounded-full 
                     bg-white hover:bg-(--color-background3) 
@@ -43,7 +56,7 @@ const PanelCoursesPackage = ({course}) => {
                 "
             >
                 <img src={viewIcon} className="w-[60%]" />
-            </div>
+            </Link>
         </div>
     )
 }

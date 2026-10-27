@@ -17,8 +17,8 @@ const ListsPagination=({ pageCount , handlePageClick })=>{
                     containerClassName="flex justify-center items-center my-10 mx-5 w-fit bg-(--color-background2) dark:bg-(--color-body) rounded-lg"
                     pageClassName="flex hover:text-(--color-primary) justify-center items-center w-10 h-12"
                     activeClassName="bg-(--color-primary) block text-white rounded-lg"
-                    nextClassName="flex hover:text-(--color-primary) text-xl justify-center rounded-l-lg items-center w-10 h-12"
-                    previousClassName="flex text-xl hover:text-(--color-primary) justify-center rounded-r-lg items-center w-10 h-12"
+                    nextClassName="flex hover:text-(--color-primary) text-xl justify-center rounded-l-lg items-center w-10 h-12 cursor-pointer"
+                    previousClassName="flex text-xl hover:text-(--color-primary) justify-center rounded-r-lg items-center w-10 h-12 cursor-pointer"
                 />
             </div>
         </>

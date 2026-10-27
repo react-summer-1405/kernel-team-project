@@ -1,32 +1,38 @@
+import { useDispatch } from "react-redux"
 import { CourseDateFilter } from "../../../../landing/courses/content/filter/date/CourseDateFilter"
 import { CoursePriceFilter } from "../../../../landing/courses/content/filter/price/CoursePriceFilter"
 import { CourseSearchFilter } from "../../../../landing/courses/content/filter/search/CourseSearchFilter"
 import { CourseTeacherFilter } from "../../../../landing/courses/content/filter/teacher/CourseTeacherFilter"
+import { setFromDate, setMaxPrice, setMinPrice, setSearchValue, setTeacherValue, setToDate } from "../../../../../hooks/redux/PanelDashboardSlice"
 
 const PanelDashboardCoursesFilter = () => {
 
+    const dispatch = useDispatch()
+
+    // search
     const handleSearchValue = (value) => {
-        console.log(value)
+        dispatch(setSearchValue(value))
     }
 
-    const handleStartDateValue = (value) => {
-        console.log(value)
-    }
-
-    const handleEndDateValue = (value) => {
-        console.log(value)
-    }
-
+    // teacher
     const handleTeacherValue = (value) => {
-        console.log(value)
+        dispatch(setTeacherValue(value))
     }
 
+    // price
     const handleMinPriceValue = (value) => {
-        console.log(value)
+        dispatch(setMinPrice(value))
+    }
+    const handleMaxPriceValue = (value) => {
+        dispatch(setMaxPrice(value))
     }
 
-    const handleMaxPriceValue = (value) => {
-        console.log(value)
+    // date
+    const handleStartDateValue = (value) => {
+        dispatch(setFromDate(value))
+    }
+    const handleEndDateValue = (value) => {
+        dispatch(setToDate(value))
     }
 
     return (
