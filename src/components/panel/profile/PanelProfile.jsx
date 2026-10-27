@@ -37,7 +37,7 @@ const PanelProfile = () => {
 
                 {/* navigates */}
                 <div className="w-full border-b border-(--color-Footer) text-(--color-body) mt-2">
-                    <div className="w-[94%] mx-auto flex items-center gap-15">
+                    <div className="w-[94%] mx-auto flex items-center gap-6 md:gap-15 overflow-x-auto [scrollbar-width:none]">
                         <ProfileNavigates navTo={"/panel/profile/editProfile"} note={"اطلاعات شخصی"}/>
                         <ProfileNavigates navTo={"/panel/profile/profilePicture"} note={"عکس پروفایل"}/>
                         <ProfileNavigates navTo={"/panel/profile/profileLocation"} note={"آدرس سکونت"}/>

@@ -3,10 +3,10 @@ import { PanelEditProcess } from "./process/PanelEditProcess"
 
 const PanelEditProfile = () => {
     return (
-        <div className="w-full h-fit flex justify-between">
+        <div className="w-full h-fit flex flex-col gap-8 md:flex-row md:justify-between">
 
             {/* right */}
-            <div className="w-[70%] h-fit">
+            <div className="w-full md:w-[70%] h-fit">
                 <PanelEditSubmit />
             </div>
 

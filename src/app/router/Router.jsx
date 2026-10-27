@@ -26,6 +26,8 @@ import { PanelFavNewsPage } from "../../pages/panel/myFavNews/PanelFavNewsPage"
 import { PanelSecurityPage } from "../../pages/panel/security/PanelSecurityPage"
 import { AboutUsPage } from "../../pages/aboutUs/AboutUsPage"
 import { ContactUsPage } from "../../pages/contactUs/ContactUsPage"
+import { MyCoursePage } from "../../pages/panel/MyCourse/MyCoursePage"
+import { MyReserveCoursesPage } from "../../pages/panel/myReserveCourses/myReserveCoursesPage"
 
 const router = createBrowserRouter([
     {
@@ -61,6 +63,8 @@ const router = createBrowserRouter([
             { path: "/panel/dashboard", element: <PanelDashboardPage /> },
             { path: "/panel/myFavCourses", element: <PanelFavCoursesPage /> },
             { path: "/panel/myFavNews", element: <PanelFavNewsPage /> },
+            { path: "/panel/myCourses", element: <MyCoursePage /> },
+            { path: "/panel/myReserveCourses", element: <MyReserveCoursesPage /> },
             { 
                 path: "/panel/profile", 
                 element: <PanelProfilePage />,

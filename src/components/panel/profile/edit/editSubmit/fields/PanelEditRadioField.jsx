@@ -3,10 +3,10 @@ import { Field } from "formik"
 const PanelEditRadioField = ({ label , fieldName}) => {
 
     return (
-        <div className="flex flex-col gap-1">
+        <div className="flex flex-col gap-1 w-full md:w-fit">
             <label className=""> {label} </label>
 
-            <div className="flex items-center gap-15 h-12">
+            <div className="flex items-center gap-8 md:gap-15 h-12">
                 <div className="flex items-center gap-1">
                     <label htmlFor="userGender1" className="">
                         مرد
