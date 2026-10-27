@@ -1,7 +1,9 @@
 import { Link, Outlet } from "react-router-dom"
 import academyLogo from "../../../../assets/icons/authLayout/authLogo.svg"
 import editIcon from "../../../../assets/icons/panel/pencil-edit-01-stroke-rounded 1.svg"
-import noticeIcon from "../../../../assets/icons/panel/notification-02-stroke-rounded 1.svg"
+// import noticeIcon from "../../../../assets/icons/panel/notification-02-stroke-rounded 1.svg"
+import homeIconLight from "../../../../assets/icons/panel/home-svgrepo-comLight.svg"
+import homeIconDark from "../../../../assets/icons/panel/home-svgrepo-comDark.svg"
 import { DarkModeBtn } from "../../../landing/layout/header/authAndDark/DarkModeBtn"
 
 const PanelLeft = () => {
@@ -48,14 +50,14 @@ const PanelLeft = () => {
                             flex justify-center items-center
                             cursor-pointer transition-all
                             bg-(image:--dark-icon) bg-center bg-size-[50%] bg-no-repeat
-                            dark:bg-(image:--light-icon) dark:bg-size-[60%]
+                            dark:bg-(image:--light-icon) dark:bg-size-[50%]
                         `}
                         style={{
-                            "--dark-icon": `url("${noticeIcon}")`,
-                            "--light-icon": `url("${noticeIcon}")`,
+                            "--dark-icon": `url("${homeIconLight}")`,
+                            "--light-icon": `url("${homeIconDark}")`,
                         }}
                     >
-                    </div>
+                    </Link>
                     <DarkModeBtn />
                 </div>
             </div>

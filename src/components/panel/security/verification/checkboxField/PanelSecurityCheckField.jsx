@@ -7,7 +7,7 @@ const PanelSecurityCheckField = () => {
 
     return (
         <div className="flex items-center gap-1 mt-5">
-            <label htmlFor="activeVerification" className='text-sm font-bold text-[#272727] p-[1%]'>
+            <label htmlFor="activeVerification" className='text-sm font-bold p-[1%]'>
                 مایل به ورود دو مرحله ای هستم
             </label>
             <Field 
