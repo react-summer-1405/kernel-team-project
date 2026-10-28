@@ -29,7 +29,7 @@ const PanelDashboardUpperPart = () => {
                 {/* time */}
                 <div className="flex items-center gap-3">
                     {/* icon */}
-                    <div className="w-10 h-10 lg:w-12 lg:h-12 rounded-full bg-white shadow flex items-center justify-center">
+                    <div className="w-10 h-10 lg:w-12 lg:h-12 rounded-full shadow flex items-center justify-center">
                         <img src={clockIcon} className="w-[50%]"/>
                     </div>
 
@@ -47,7 +47,7 @@ const PanelDashboardUpperPart = () => {
                 {/* date */}
                 <div className="flex items-center gap-3">
                     {/* icon */}
-                    <div className="w-10 h-10 lg:w-12 lg:h-12 rounded-full bg-white shadow flex items-center justify-center">
+                    <div className="w-10 h-10 lg:w-12 lg:h-12 rounded-full shadow flex items-center justify-center">
                         <img src={calendarIcon} className="w-[50%]"/>
                     </div>
 

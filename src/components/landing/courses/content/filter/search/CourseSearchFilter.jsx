@@ -1,5 +1,5 @@
 import searchIconLight from "../../../../../../assets/icons/courses/filter/search-01-stroke-rounded 1.svg"
-import searchIconDark from "../../../../../../assets/icons/courses/filter/search-01-stroke-rounded 2.svg"
+// import searchIconDark from "../../../../../../assets/icons/courses/filter/search-01-stroke-rounded 2.svg"
 
 const CourseSearchFilter = ({handleSearchValue}) => {
 

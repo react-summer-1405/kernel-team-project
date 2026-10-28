@@ -40,7 +40,7 @@ const PanelDashboardCoursesFilter = () => {
             <button
                 type="button"
                 onClick={() => setIsOpen(!isOpen)}
-                className="lg:hidden px-6 py-1.5 mb-3 rounded-4xl bg-(--color-primary) text-white cursor-pointer"
+                className="lg:hidden px-6 py-1.5 mb-3 rounded-4xl bg-(--color-primary) text-white cursor-pointer" 
             >
                 فیلتر
             </button>

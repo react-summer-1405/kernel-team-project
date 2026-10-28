@@ -24,7 +24,7 @@ const PanelDashboardBottomPart = () => {
             className={`
                 ${isFullScreen ? "absolute max-lg:z-60 min-h-full h-fit top-0 right-0 p-4 lg:p-10" : "p-4"}
                 w-full transition-all
-                rounded-2xl bg-white
+                rounded-2xl bg-white dark:bg-(--color-primary-soft) 
             `}
         >
             
@@ -57,7 +57,7 @@ const PanelDashboardBottomPart = () => {
             <div 
                 className="
                     w-full h-13 px-4 
-                    bg-(--color-background3) text-(--color-body) 
+                    bg-(--color-background3) dark:bg-(--color-primary-soft)  text-(--color-body) 
                     rounded-2xl my-5 
                     hidden lg:flex items-center justify-between gap-2
                 "
@@ -83,7 +83,7 @@ const PanelDashboardBottomPart = () => {
                     قیمت دوره
                 </div>
 
-                <div className="w-12 h-12 rounded-full bg-(--color-background2)"></div>
+                <div></div>
             </div>
 
             {/* list */}
