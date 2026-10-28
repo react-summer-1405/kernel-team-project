@@ -8,7 +8,9 @@ import { setFromDate, setMaxPrice, setMinPrice, setSearchValue, setTeacherValue,
 
 const PanelDashboardCoursesFilter = () => {
 
+    // فقط برای موبایل: باز و بسته شدن فیلترها
     const [isOpen, setIsOpen] = useState(false)
+
     const dispatch = useDispatch()
 
     // search
@@ -44,7 +46,7 @@ const PanelDashboardCoursesFilter = () => {
             <button
                 type="button"
                 onClick={() => setIsOpen(!isOpen)}
-                className="lg:hidden px-6 py-1.5 mb-3 rounded-4xl bg-(--color-primary) text-white cursor-pointer" 
+                className="lg:hidden px-6 py-1.5 mb-3 rounded-4xl bg-(--color-primary) text-white cursor-pointer"
             >
                 فیلتر
             </button>

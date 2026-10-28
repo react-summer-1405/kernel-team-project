@@ -1,10 +1,14 @@
 import { Link, Outlet } from "react-router-dom"
-import examplePic from "../../../assets/icons/panel/dashboard/Hand.svg"
 import addImgIcon from "../../../assets/icons/panel/dashboard/image-add-02-stroke-rounded 1.svg"
 import { ProfileUserInfo } from "./userInfo/ProfileUserInfo"
 import { ProfileNavigates } from "./navigates/ProfileNavigates"
+import { useSelector } from "react-redux"
+import userIcon from "../../../assets/icons/panel/user-circle-svgrepo-com.svg"
 
 const PanelProfile = () => {
+
+    const userInfo = useSelector((state) => state.profileInfo?.userInfo)
+
     return (
         <div className="pt-30 bg-(--color-primary) w-full h-fit rounded-2xl mt-5 shadow-lg overflow-hidden">
             <div className="w-full py-4 bg-white dark:bg-gray-800 flex flex-col gap-5">
@@ -18,7 +22,11 @@ const PanelProfile = () => {
                         flex justify-center items-center
                     "
                 >
-                    <img src={examplePic} className="w-[75%]"/>
+                    <img 
+                        src={userInfo?.currentPictureAddress == null ? userIcon :
+                        userInfo?.currentPictureAddress} 
+                        className="w-full h-full rounded-full" 
+                    />
                     <Link 
                         to={"/panel/profile/profilePicture"} 
                         className="
@@ -33,7 +41,14 @@ const PanelProfile = () => {
                 </div>
 
                 {/* user info */}
-                <ProfileUserInfo />
+                {userInfo && <ProfileUserInfo 
+                    fName={userInfo?.fName} 
+                    lName={userInfo?.lName} 
+                    phoneNumber={userInfo?.phoneNumber} 
+                    gmail={userInfo?.gmail}
+                    nationalCode={userInfo?.nationalCode}
+                    userAbout={userInfo?.userAbout}
+                />}
 
                 {/* navigates */}
                 <div className="w-full border-b border-(--color-Footer) text-(--color-body) mt-2">
