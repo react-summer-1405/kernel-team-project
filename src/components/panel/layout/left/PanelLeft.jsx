@@ -42,7 +42,8 @@ const PanelLeft = () => {
 
                 {/* left */}
                 <div className="flex items-center gap-3">
-                    <div
+                    <Link
+                        to="/"
                         className={`
                             w-12 h-12 rounded-full
                             shadow-[0px_0px_2px_#ccc] hover:shadow-[0px_0px_6px_#aaa]

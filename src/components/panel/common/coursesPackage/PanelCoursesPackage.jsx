@@ -41,7 +41,7 @@ const PanelCoursesPackage = ({course}) => {
             <div 
                 className="
                     w-10 h-10 lg:w-12 lg:h-12 shrink-0 rounded-full 
-                    bg-white hover:bg-(--color-background3) 
+                    hover:bg-(--color-background3) 
                     flex items-center justify-center 
                     cursor-pointer transition-colors
                 "
