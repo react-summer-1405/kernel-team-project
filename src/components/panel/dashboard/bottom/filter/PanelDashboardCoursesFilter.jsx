@@ -11,9 +11,6 @@ const PanelDashboardCoursesFilter = () => {
     // فقط برای موبایل: باز و بسته شدن فیلترها
     const [isOpen, setIsOpen] = useState(false)
 
-    const handleSearchValue = (value) => {
-        console.log(value)
-    }
     const dispatch = useDispatch()
 
     // search

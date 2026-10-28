@@ -2,7 +2,7 @@ import clockIcon from "../../../../assets/icons/panel/dashboard/clock-01-stroke-
 import calendarIcon from "../../../../assets/icons/panel/dashboard/calendar-03-stroke-rounded 1.svg"
 import { useEffect, useState } from "react"
 
-const PanelDashboardUpperPart = () => {
+const PanelDashboardUpperPart = ({userFName , gender}) => {
 
     const [systemTime, setSystemTime] = useState(new Date())
 
@@ -20,7 +20,7 @@ const PanelDashboardUpperPart = () => {
             
             {/* greeting */}
             <div className="text-xl lg:text-3xl font-bold text-shadow-lg w-full lg:w-1/2">
-                سلام، صبح‌ بخیر پارسا 😍
+                سلام، صبح‌ بخیر {gender ? userFName && "آقا" + userFName : userFName && userFName + "خانوم"} 😍
             </div>
 
             {/* time */}
@@ -29,7 +29,7 @@ const PanelDashboardUpperPart = () => {
                 {/* time */}
                 <div className="flex items-center gap-3">
                     {/* icon */}
-                    <div className="w-10 h-10 lg:w-12 lg:h-12 rounded-full bg-white shadow flex items-center justify-center">
+                    <div className="w-10 h-10 lg:w-12 lg:h-12 rounded-full bg-white dark:bg-(--color-body3) shadow flex items-center justify-center">
                         <img src={clockIcon} className="w-[50%]"/>
                     </div>
 
@@ -47,7 +47,7 @@ const PanelDashboardUpperPart = () => {
                 {/* date */}
                 <div className="flex items-center gap-3">
                     {/* icon */}
-                    <div className="w-10 h-10 lg:w-12 lg:h-12 rounded-full bg-white shadow flex items-center justify-center">
+                    <div className="w-10 h-10 lg:w-12 lg:h-12 rounded-full bg-white dark:bg-(--color-body3) shadow flex items-center justify-center">
                         <img src={calendarIcon} className="w-[50%]"/>
                     </div>
 

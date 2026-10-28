@@ -7,15 +7,15 @@ import { useState } from "react"
 import { Link } from "react-router-dom"
 import editIcon from "../../../../assets/icons/panel/dashboard/pencil-edit-01-stroke-rounded 2.svg"
 
-const PanelDashboardMiddlePart = () => {
+const PanelDashboardMiddlePart = ({profileCompletionPercentage}) => {
 
-    const [progress] = useState(60)
+    const [progress] = useState(profileCompletionPercentage)
 
     return (
         <div className="w-full flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 lg:gap-6">
             
             {/* comment */}
-            <div className="order-2 lg:order-1 w-full lg:w-150 min-h-40 lg:h-76 pb-3 lg:pb-0 bg-white shadow rounded-2xl overflow-hidden">
+            <div className="order-2 lg:order-1 w-full lg:w-150 min-h-40 lg:h-76 pb-3 lg:pb-0 bg-white dark:bg-gray-900 shadow rounded-2xl overflow-hidden">
 
                 {/* top */}
                 <div className="text-lg flex items-center justify-between w-19/20 mx-auto mt-2">
@@ -56,7 +56,7 @@ const PanelDashboardMiddlePart = () => {
             </div>
 
             {/* process */}
-            <div className="order-3 w-75 h-76 py-5 bg-white shadow rounded-2xl hidden lg:flex flex-col items-center justify-between">
+            <div className="order-3 w-75 h-76 py-5 bg-white dark:bg-gray-900 shadow rounded-2xl hidden lg:flex flex-col items-center justify-between">
                 <div className="w-[90%] mx-auto flex items-center justify-between"> 
                     وضعیت اطلاعات حساب
                     <Link to={"/panel/profile/editProfile"}>
@@ -67,15 +67,23 @@ const PanelDashboardMiddlePart = () => {
                 {/* Percent */}
                 <CircularProgressbar 
                     styles={buildStyles({
-                        pathColor: "#FFC619",
+                        pathColor: progress == 100 ? "#3772FF" : progress > 79 ? "#DE59FF" : "#FFC619",
                         trailColor: "#F0F0F0",
-                        textColor: "#FFC619",
+                        textColor: progress == 100 ? "#3772FF" : progress > 79 ? "#DE59FF" : "#FFC619",
                     })}
                     className="w-35 h-35 text-2xl" value={progress} text={`${progress}%`} 
                 />
 
                 {/* Note */}
-                <div className="w-[90%] mx-auto h-fit text-center text-[#FFC619] text-[14px]">
+                <div 
+                    className={`
+                        w-[90%] mx-auto h-fit 
+                        ${progress == 100 ? "text-(--color-primary)" : 
+                        progress > 79 ? "text-(--color-PartCard2)" : 
+                        "text-(--color-accountStatus)"} 
+                        text-[14px] text-center
+                    `}
+                >
                     {progress == 100 ? "پروفایل شما کامل است:)" : progress > 79 ? ` شما بیشتر از ${"%" + progress} پروفایل خود را تکمیل کرده اید ` : "برای شرکت در دوره ها باید حداقل ٪ ۸۰ از پروفایل خود را تکمیل کنید."}
                 </div>
             </div>

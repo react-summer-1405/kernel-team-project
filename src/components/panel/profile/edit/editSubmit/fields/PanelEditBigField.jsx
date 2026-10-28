@@ -1,4 +1,4 @@
-import { Field } from "formik"
+import { ErrorMessage, Field } from "formik"
 
 const PanelEditBigField = ({label , fieldName , fieldId , holder}) => {
     return (
@@ -12,6 +12,7 @@ const PanelEditBigField = ({label , fieldName , fieldId , holder}) => {
                 className="h-25 w-full md:w-172 rounded-xl bg-(--color-body3) dark:bg-(--color-primary-soft) shadow indent-3 pt-2 resize-none"
                 placeholder={holder}
             />
+            <ErrorMessage name={fieldName} className='text-red-600' component={"span"}/>
         </div>
     )
 }

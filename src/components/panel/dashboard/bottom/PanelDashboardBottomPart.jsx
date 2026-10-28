@@ -130,8 +130,12 @@ const PanelDashboardBottomPart = () => {
                 flex flex-col items-center gap-0 lg:gap-2
             `}
             >
-                {searchedCourses?.map((item) => (
-                    <PanelCoursesPackage key={item?.id} course={item}/>
+                {isPending ? 
+                    <div className="w-40 h-40 rounded-full animate-spin border-b-4 border-dashed mx-auto my-20"></div> : 
+                isError ? 
+                    <p className="text-3xl text-(--color-danger) mx-auto my-20 w-fit"> مشکلی پیش آمده است </p> :
+                searchedCourses?.map((item) => (
+                    <PanelCoursesPackage key={item?.courseId} course={item}/>
                 ))}
             </div>
 

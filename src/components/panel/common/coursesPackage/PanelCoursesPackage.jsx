@@ -31,48 +31,38 @@ const PanelCoursesPackage = ({course}) => {
                     {title}
                 </div>
 
-                <div className="hidden lg:block w-80 truncate text-(--color-body)">
-                    {desc}
+                <div className="w-80 truncate text-(--color-body)">
+                    {miniDescribe}
                 </div>
 
-                <div className="lg:w-45 truncate text-sm lg:text-base text-(--color-body) lg:text-inherit">
-                    {teachers}
+                <div className="w-45 truncate">
+                    {teacherName}
                 </div>
 
-                <div className="lg:w-45 truncate text-sm lg:text-base text-(--color-body) lg:text-inherit">
-                    {date}
+                <div className="w-45 truncate">
+                    {handleDate(startTime)}
                 </div>
-            <div className="w-80 truncate text-(--color-body)">
-                {miniDescribe}
-            </div>
 
-            <div className="w-45 truncate">
-                {teacherName}
-            </div>
+                {/* price (desktop only) */}
+                <div className="hidden lg:flex w-50 truncate text-xl font-semibold items-end justify-end" dir="ltr">
+                    <p className="text-[15px]"> تومان </p>
+                    {cost}
+                </div>
 
-            <div className="w-45 truncate">
-                {handleDate(startTime)}
+                <Link 
+                    to={`/courses/${courseId}`}
+                    className="
+                        w-10 h-10 lg:w-12 lg:h-12 shrink-0 rounded-full 
+                        bg-white hover:bg-(--color-background3) 
+                        dark:bg-gray-900 dark:hover:bg-gray-800
+                        flex items-center justify-center 
+                        cursor-pointer transition-colors
+                    "
+                >
+                    <img src={viewIcon} className="w-[60%]" />
+                </Link>
             </div>
-
-            {/* price (desktop only) */}
-            <div className="hidden lg:flex w-50 truncate text-xl font-semibold items-end justify-end" dir="ltr">
-                <p className="text-[15px]"> تومان </p>
-                {cost}
-            </div>
-
-            <Link 
-                to={`/courses/${courseId}`}
-                className="
-                    w-10 h-10 lg:w-12 lg:h-12 shrink-0 rounded-full 
-                    bg-white hover:bg-(--color-background3) 
-                    dark:bg-gray-900 dark:hover:bg-gray-800
-                    flex items-center justify-center 
-                    cursor-pointer transition-colors
-                "
-            >
-                <img src={viewIcon} className="w-[60%]" />
-            </Link>
-        </div>
+    </div>
     )
 }
 

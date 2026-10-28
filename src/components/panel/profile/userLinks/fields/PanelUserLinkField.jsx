@@ -1,4 +1,4 @@
-import { Field } from "formik"
+import { ErrorMessage, Field } from "formik"
 
 const PanelUserLinkField = ({label , fieldName , FieldId , holder , icon}) => {
     return (
@@ -16,6 +16,7 @@ const PanelUserLinkField = ({label , fieldName , FieldId , holder , icon}) => {
                     backgroundRepeat: "no-repeat",
                 }}
             />
+            <ErrorMessage name={fieldName} className='text-red-600' component={"span"}/>
         </div>
     )
 }
