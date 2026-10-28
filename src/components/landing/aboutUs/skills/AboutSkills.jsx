@@ -42,7 +42,7 @@ const AboutSkills = () => {
                     icon={licenseIcon} 
                     title="دریافت گواهینامه" 
                     desc="دریافت گواهینامه نشان‌دهنده توانایی و تخصص فرد در یک حوزه خاص است."
-                    bgcolor="--color-done"
+                    bgcolor="--color-done2"
                 />
             </div>
         </div>

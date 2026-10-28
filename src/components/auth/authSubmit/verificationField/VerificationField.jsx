@@ -24,7 +24,7 @@ const VerificationField = ({verificationField}) => {
                         {...props}
                         id={`otp-${index}`}
                         name={`otp-${name}`}
-                        className='rounded-xl bg-[#eee] mx-auto text-center'
+                        className='rounded-xl bg-(--color-squareFooter) mx-auto text-center shadow'
                     />}
                     inputStyle={{
                         width: "65px",

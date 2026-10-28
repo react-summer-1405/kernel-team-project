@@ -16,7 +16,7 @@ const CourseSearchFilter = ({handleSearchValue}) => {
                 onChange={(e) => handleSearchValue(e.target.value)}
                 placeholder=" جست جو کنید ... "
                 className="
-                    bg-(--color-squareFooter) dark:bg-(--color-squareFooter2) 
+                    bg-(--color-squareFooter) dark:bg-(--color-squareFooter2) dark:text-(--bg-NightMode)
                     w-full md:h-12 h-8 rounded-2xl indent-5 mt-2 md:text-[15px] text-[12px]
                 "
             />
