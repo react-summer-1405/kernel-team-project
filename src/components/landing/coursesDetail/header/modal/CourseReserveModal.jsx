@@ -21,13 +21,11 @@ const CourseReserveModal = ({showModal , setShowModal}) => {
             dir="rtl"
         >
             
-            {/* message */}
             <div className="py-2 px-4 w-full bg-(--color-done2) rounded-4xl text-nowrap text-white text-[15px] flex items-center gap-1">
                 دوره با موفقیت به لیست رزرو های شما اضافه شد
                 <img src={checkIcon} className="h-5" />
             </div>
 
-            {/* icon */}
             <div className="w-full h-fit flex items-start justify-center gap-3">
 
                 <div className="mt-7 flex items-center">
@@ -55,7 +53,6 @@ const CourseReserveModal = ({showModal , setShowModal}) => {
                 </div>
             </div>
 
-            {/* note */}
             <p className="text-(--color-body)">
                 بعد از تایید ادمین مربوط دوره شما به
                 <Link to={"/panel/myCourses"} className="mx-1 text-nowrap text-(--color-heading) underline">
@@ -64,13 +61,12 @@ const CourseReserveModal = ({showModal , setShowModal}) => {
                 اضافه خواهد شد
             </p>
 
-            {/* buttons */}
             <div className="flex items-center justify-between w-full">
 
                 <button 
                     onClick={() => {
                         setShowModal(false)
-                        navigate("/panel/myReserve")
+                        navigate("/panel/myReserveCourses")
                     }}
                     className="
                         py-2 px-10 rounded-4xl 
