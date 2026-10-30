@@ -32,14 +32,16 @@ const UsersPicturePack = ({picture}) => {
 
     useEffect(() => {
         if (isPending) toast("در حال بار گذاری")
-        else if (isSuccess) toast.success("عکس پروفابل شما با موفقیت تغییر کرد")
+        else if (isSuccess) toast.success("عکس پروفایل شما با موفقیت تغییر کرد")
         else if (isError) toast.error("مشکلی پیش آمده" + error.message)
     }, [isPending , isError , error , isSuccess])
 
     return (
         <div className="w-60 h-60 bg-(--color-primary2) rounded-2xl flex items-center justify-center relative">
 
-            <img src={picture?.puctureAddress} className="w-[95%] rounded-2xl" />
+            <div className="w-[95%] h-[95%] rounded-2xl overflow-hidden">
+                <img src={picture?.puctureAddress} className="h-full mx-auto" />
+            </div>
 
             <div className="absolute top-1.5 right-1.5 flex items-center gap-2">
 

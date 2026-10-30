@@ -8,8 +8,11 @@ import { editProfileInfo } from "../../../../services/api/put-data/editProfile"
 import { Fragment, useEffect } from "react"
 import toast from "react-hot-toast"
 import * as Yup from "yup"
+import { useNavigate } from "react-router-dom"
 
 const PanelEditUserLinks = () => {
+
+    const navigate = useNavigate()
 
     const userInfo = useSelector((state) => state.profileInfo?.userInfo)
 
@@ -31,15 +34,19 @@ const PanelEditUserLinks = () => {
         formData.append("TelegramLink" , value?.myTelegram)
         formData.append("LinkdinProfile" , value?.myLinkedin)
         formData.append("BirthDay" , userInfo?.birthDay)
+        formData.append("Gender" , userInfo?.gender)
 
         mutate(formData)
     }
 
     useEffect(() => {
         if (isPending) toast("در حال بار گذاری")
-        else if (isSuccess) toast.success("اطلاعات شما با موفقیت بروز شد")
+        else if (isSuccess) {
+            toast.success("اطلاعات شما با موفقیت بروز شد")
+            navigate("/panel/dashboard")
+        }
         else if (isError) toast.error("مشکلی پیش آمده" + error.message)
-    }, [isPending , isError , error , isSuccess])
+    }, [isPending , isError , error , isSuccess , navigate])
 
     const validationSchema = Yup.object({
         myTelegram: Yup.string().url("لینک وارد شده معتبر نیست").min(3,"یکم به خودت زحمت بده"),

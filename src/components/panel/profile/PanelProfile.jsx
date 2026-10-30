@@ -4,6 +4,7 @@ import { ProfileUserInfo } from "./userInfo/ProfileUserInfo"
 import { ProfileNavigates } from "./navigates/ProfileNavigates"
 import { useSelector } from "react-redux"
 import userIcon from "../../../assets/icons/panel/user-circle-svgrepo-com.svg"
+import { Fragment } from "react"
 
 const PanelProfile = () => {
 
@@ -22,11 +23,14 @@ const PanelProfile = () => {
                         flex justify-center items-center
                     "
                 >
-                    <img 
-                        src={userInfo?.currentPictureAddress == null ? userIcon :
-                        userInfo?.currentPictureAddress} 
-                        className="w-full h-full rounded-full" 
-                    />
+                    <div className="w-full h-full rounded-full overflow-hidden">
+                        <img 
+                            src={userInfo?.currentPictureAddress == null ? userIcon :
+                            userInfo?.currentPictureAddress} 
+                            className="h-full mx-auto" 
+                        />
+                    </div>
+                    
                     <Link 
                         to={"/panel/profile/profilePicture"} 
                         className="
@@ -55,8 +59,10 @@ const PanelProfile = () => {
                     <div className="w-[94%] mx-auto flex items-center gap-6 md:gap-15 overflow-x-auto [scrollbar-width:none]">
                         <ProfileNavigates navTo={"/panel/profile/editProfile"} note={"اطلاعات شخصی"}/>
                         <ProfileNavigates navTo={"/panel/profile/profilePicture"} note={"عکس پروفایل"}/>
-                        <ProfileNavigates navTo={"/panel/profile/profileLocation"} note={"آدرس سکونت"}/>
-                        <ProfileNavigates navTo={"/panel/profile/profileLinks"} note={"لینک ها"}/>
+                        {userInfo?.birthDay && <Fragment>
+                            <ProfileNavigates navTo={"/panel/profile/profileLocation"} note={"آدرس سکونت"}/>
+                            <ProfileNavigates navTo={"/panel/profile/profileLinks"} note={"لینک ها"}/>
+                        </Fragment>}
                     </div>
                 </div>
 

@@ -31,7 +31,7 @@ const PanelEditLocation = () => {
         if (isPending) toast("در حال بار گذاری")
         else if (isSuccess) {
             toast.success("لوکیشن شما با موفقیت بروز شد")
-            navigate("/panel/dashboard")
+            navigate("/panel/profile/profileLinks")
         }
         else if (isError) toast.error("مشکلی پیش آمده" + error.message)
     }, [isPending , isError , error , isSuccess , navigate])
@@ -44,6 +44,7 @@ const PanelEditLocation = () => {
         formData.append("Latitude" , location?.lat)
         formData.append("Longitude" , location?.lng)
         formData.append("BirthDay" , userInfo?.birthDay)
+        formData.append("Gender" , userInfo?.gender)
 
         mutate(formData)
     }

@@ -44,10 +44,13 @@ const PanelLeft = () => {
                         {/* profile picture */}
                         <Link to={"/panel/profile"} className="w-15 h-15 rounded-full bg-(--color-primary) relative">
 
-                            <img 
-                                src={data?.currentPictureAddress == null ? userIcon :
-                                data?.currentPictureAddress} className="w-full h-full rounded-full" 
-                            />
+                            <div className="w-full h-full rounded-full overflow-hidden">
+                                <img 
+                                    src={data?.currentPictureAddress == null ? userIcon :
+                                    data?.currentPictureAddress} 
+                                    className="h-full mx-auto" 
+                                />
+                            </div>
 
                             <div 
                                 className="
