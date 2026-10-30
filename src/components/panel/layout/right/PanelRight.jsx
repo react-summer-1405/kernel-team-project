@@ -38,7 +38,7 @@ const PanelRight = () => {
                 <PanelNavigates navigateTo={"/panel/myReserveCourses"} note={"رزرو من"} icon={myReserveIcon}/>
                 <PanelNavigates navigateTo={"/panel/myFavCourses"} note={"علاقه‌مندی دوره"} icon={myCourseFavIcon}/>
                 <PanelNavigates navigateTo={"/panel/myFavNews"} note={"علاقه‌مندی مقالات"} icon={myNewsFavIcon}/>
-                <PanelNavigates navigateTo={"/panel/profile"} note={"پروفایل"} icon={profileIcon}/>
+                <PanelNavigates navigateTo={"/panel/profile/editProfile"} note={"پروفایل"} icon={profileIcon}/>
             </div>
 
             <div className="w-[85%] mt-8 flex flex-col gap-2">

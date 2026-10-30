@@ -1,31 +1,57 @@
-import starCircleIcon from "../../../../assets/icons/newsDetail/star-circle-stroke-rounded 1.svg"
-
-// const sentence =
-    // "ری اکت (React) یک کتابخانه جاوا اسکریپتی برای ساخت رابط کاربری بوده که برای ایجاد برنامه‌های تحت وب با استفاده از کامپوننت‌ها، قابل استفاده است. "
-
-// const paragraphs = [sentence.repeat(6), sentence.repeat(12)]
+import { useEffect } from "react"
+import ReactAwesomeStars from "react-awesome-stars-rating"
+import toast from "react-hot-toast"
+import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { addNewsRate } from "../../../../services/api/post-data/AddRate"
 
 export const NewsDetailContent = ({newsData}) => {
-    // const {
-    //     describe,
-    // } = newsData
+
+    const queryClient = useQueryClient()
+
+    const rateMutation = useMutation({
+        mutationFn: addNewsRate,
+        onSuccess: () => {
+            toast.success("امتیاز شما با موفقیت ثبت شد")
+            queryClient.invalidateQueries({ queryKey: ["coursesList"] })
+        },
+        onError: (error) => {
+            toast.error("مشکلی پیش آمده " + error.message)
+        },
+    })
+
+    useEffect(() => {
+        if (rateMutation.isPending) toast("در حال ثبت امتیاز شما")
+    }, [rateMutation])
+
+    const handleRating = (value) => {
+        const data = {
+            NewsId: newsData?.id,
+            RateNumber: value,
+        }
+
+        rateMutation.mutate(data)
+    }
+
     return (
         <article dir="rtl" className="flex flex-col gap-6 text-sm leading-7 w-full lg:w-167">
-            {/* {newsData?.describe?.((text, index) => (
-                <p key={index}>{text}</p>
-            ))} */}
 
             <p> {newsData?.describe} </p>
 
             {/* امتیاز */}
             <div dir='rtl' className="flex items-center gap-2">
-                <div className="flex gap-1 text-yellow-400 text-lg">
-                    <img src={starCircleIcon} alt='دایره امتیاز' className='w-5 h-5'/>
-                    <span>☆</span>
-                    <span>☆</span>
-                    <span>☆</span>
-                    <span>☆</span>
-                    <span>☆</span>
+                <div className="flex flex-row items-center gap-1">
+                    <ReactAwesomeStars
+                        count={5}
+                        value={newsData?.currentUserRateNumber == null ? 0 : newsData?.currentUserRateNumber}
+                        onChange={(value) => handleRating(value)}
+                        readOnly={newsData?.currentUserRateNumber != null && true}
+                        size={24}
+                        isHalf={true}
+                        emptyIcon={<i className="far fa-star"></i>}
+                        halfIcon={<i className="fa fa-star-half-alt"></i>}
+                        filledIcon={<i className="fa fa-star"></i>}
+                        activeColor="#ffd700"
+                    />
                 </div>
                 <span>امتیاز بدید</span>
             </div>

@@ -1,12 +1,18 @@
-import { useParams } from "react-router-dom"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import toast from "react-hot-toast"
 import { addFavoriteNews } from "../../../../services/api/post-data/AddFavoriteNews"
 import calenderIcon from "../../../../assets/icons/newsdetail/calendar-03-stroke-rounded 1.svg"
 import viewIcon from "../../../../assets/icons/newsdetail/view-stroke-rounded (1) 1.svg"
-import saveIcon from "../../../../assets/icons/newsdetail/bookmark-add-02-stroke-rounded 1.svg"
-import likeIcon from "../../../../assets/icons/newsdetail/thumbs-up-stroke-rounded 2.svg"
-import dislikeIcon from "../../../../assets/icons/newsdetail/thumbs-down-stroke-rounded 1.svg"
+import likeIcon from "../../../../assets/icons/newsdetail/like-svgrepo-com(3).svg"
+import likeIconActive from "../../../../assets/icons/newsdetail/like-svgrepo-comActive.svg"
+import dislikeIcon from "../../../../assets/icons/newsdetail/dislike-svgrepo-com(1).svg"
+import dislikeIconActive from "../../../../assets/icons/newsdetail/dislike-svgrepo-comActive.svg"
+import saveIcon from "../../../../assets/icons/newsdetail/save-add-svgrepo-com.svg"
+import saveIconActive from "../../../../assets/icons/newsdetail/save-add-svgrepo-comActive.svg"
+import { useEffect } from "react"
+import { deleteFavoriteNews } from "../../../../services/api/delete-data/DeleteFavoriteNews"
+import { deleteLikeNews } from "../../../../services/api/delete-data/DeleteNewsLike"
+import { addDislikeNews, addLikeNews } from "../../../../services/api/post-data/AddNewsLike"
 
 const toastStyle = {
     direction: "rtl",
@@ -19,9 +25,10 @@ const toastStyle = {
 
 export const NewsDetailHeader = ({newsData}) => {
 
-    const { id } = useParams()
     const queryClient = useQueryClient()
 
+
+    // favorite
     const favoriteMutation = useMutation({
         mutationFn: addFavoriteNews,
         onSuccess: (res) => {
@@ -37,6 +44,105 @@ export const NewsDetailHeader = ({newsData}) => {
             toast.error("مشکلی پیش آمده " + error.message)
         },
     })
+
+    const deleteFavoriteMutation = useMutation({
+        mutationFn: deleteFavoriteNews,
+        onSuccess: () => {
+            toast.success("این دوره از لیست علاقه مندی های شما حذف شد")
+            queryClient.invalidateQueries({ queryKey: ["coursesList"] })
+        },
+        onError: (error) => {
+            toast.error("مشکلی پیش آمده " + error.message)
+        },
+    })
+
+    useEffect(() => {
+        if (favoriteMutation.isPending || deleteFavoriteMutation.isPending) toast("در حال بار گذاری")
+    }, [favoriteMutation , deleteFavoriteMutation])
+
+    const handleFavorite = () => {
+        if (newsData?.currentUserFavoriteId != null) {
+            deleteFavoriteMutation.mutate(newsData?.currentUserFavoriteId)
+        } else {
+            favoriteMutation.mutate(newsData?.id)
+        }
+    }
+
+    // like
+    const addLikeMutation = useMutation({
+        mutationFn: addLikeNews,
+        onSuccess: (res) => {
+            if (!res.success) {
+                toast.error(res.message)
+                return
+            }
+            toast("دوره را پسندیدی", { icon: "👍", style: toastStyle })
+            queryClient.invalidateQueries({ queryKey: ["coursesList"] })
+        },
+        onError: (error) => {
+            toast.error("مشکلی پیش آمده " + error.message)
+        },
+    })
+
+    const deleteLikeMutation = useMutation({
+        mutationFn: deleteLikeNews,
+        onSuccess: () => {
+            toast.success("لایک شما حذف شد")
+            queryClient.invalidateQueries({ queryKey: ["coursesList"] })
+        },
+        onError: (error) => {
+            toast.error("مشکلی پیش آمده " + error.message)
+        },
+    })
+
+    useEffect(() => {
+        if (addLikeMutation.isPending || deleteLikeMutation.isPending) toast("در حال بار گذاری")
+    }, [addLikeMutation , deleteLikeMutation])
+
+    const handleLike = () => {
+        if (newsData?.currentUserIsLike) {
+            deleteLikeMutation.mutate(newsData?.likeId)
+        } else {
+            addLikeMutation.mutate(newsData?.id)
+        }
+    }
+
+
+    // dislike
+    const addDislikeMutation = useMutation({
+        mutationFn: addDislikeNews,
+        onSuccess: () => {
+            toast("نظرت ثبت شد", {
+                icon: "👎",
+                style: { ...toastStyle, background: "#8a3b3b" },
+            })
+            queryClient.invalidateQueries({ queryKey: ["coursesList"] })
+        },
+        onError: (error) => {
+            toast.error("مشکلی پیش آمده " + error.message)
+        },
+    })
+
+    // const deleteDisLikeMutation = useMutation({
+    //     mutationFn: deleteCourseDisLike,
+    //     onSuccess: () => {
+    //         toast.success("لایک شما حذف شد")
+    //         queryClient.invalidateQueries({ queryKey: ["coursesList"] })
+    //     },
+    //     onError: (error) => {
+    //         toast.error("مشکلی پیش آمده " + error.message)
+    //     },
+    // })
+
+    useEffect(() => {
+        if (addDislikeMutation.isPending) toast("در حال بار گذاری")
+    }, [addDislikeMutation])
+
+    const handleDisLike = () => {
+        if (!newsData?.currentUserIsDissLike) {
+            addDislikeMutation.mutate(newsData?.id)
+        }
+    }
 
     const handleDate = (date) => {
         return new Intl.DateTimeFormat("fa-IR" , {
@@ -83,40 +189,61 @@ export const NewsDetailHeader = ({newsData}) => {
 
                 <div className="flex shrink-0 gap-1.5 sm:gap-2">
 
+                    {/* favorite */}
                     <button 
-                        title={newsData?.inUsersFavoriteCount} 
-                        onClick={() => favoriteMutation.mutate(id)}
+                        title="ذخیره" 
+                        onClick={handleFavorite}
                         disabled={favoriteMutation.isPending}
-                        className="
+                        className={`
                             w-9 h-9 sm:w-10 sm:h-10 
-                            rounded-full border border-gray-200 
+                            rounded-full border-3 border-gray-200 
                             flex items-center justify-center 
-                            bg-[#a7a7a7]
-                        "
+                            dark:bg-(--color-body) cursor-pointer
+                        `}
                     >
-                        <img src={saveIcon} alt="ذخیره" className="w-5 h-5 m-auto"/>
+                        <img 
+                            src={newsData?.currentUserFavoriteId != null ? saveIconActive : saveIcon} 
+                            alt="ذخیره" 
+                            className="w-5 h-5"
+                        />
                     </button>
 
-                    <button title={`لایک: ${newsData?.currentLikeCount ?? 0}`} 
-                        className="
+                    {/* like */}
+                    <button 
+                        title={`لایک: ${newsData?.likeCount ?? 0}`}
+                        onClick={handleLike}
+                        disabled={addLikeMutation.isPending}
+                        className={`
                             w-9 h-9 sm:w-10 sm:h-10 
-                            rounded-full border border-gray-200 
+                            rounded-full border-3 border-gray-200 
                             flex items-center justify-center 
-                            bg-[#a7a7a7]
-                        "
+                            dark:bg-(--color-body) cursor-pointer
+                        `}
                     >
-                        <img src={likeIcon} alt="لایک" className="w-5 h-5 m-auto"/>
+                        <img 
+                            src={newsData?.currentUserIsLike ? likeIconActive : likeIcon} 
+                            alt="لایک" 
+                            className="w-5 h-5"
+                        />
                     </button>
 
-                    <button title={`دیسلایک: ${newsData?.currentDissLikeCount ?? 0}`}
-                        className="
+                    {/* dislike */}
+                    <button 
+                        title={`دیسلایک: ${newsData?.dissLikeCount ?? 0}`}
+                        onClick={handleDisLike}
+                        disabled={addDislikeMutation.isPending}
+                        className={`
                             w-9 h-9 sm:w-10 sm:h-10 
-                            rounded-full border border-gray-200 
+                            rounded-full border-3 border-gray-200 
                             flex items-center justify-center 
-                            bg-[#a7a7a7]
-                        "
+                            dark:bg-(--color-body) cursor-pointer
+                        `}
                     >
-                        <img src={dislikeIcon} alt="دیسلایک" className="w-5 h-5 m-auto"/>
+                        <img 
+                            src={newsData?.currentUserIsDissLike ? dislikeIconActive : dislikeIcon} 
+                            alt="دیسلایک"
+                            className="w-5 h-5"
+                        />
                     </button>
                 </div>
             </div>

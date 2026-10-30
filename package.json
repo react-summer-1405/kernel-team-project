@@ -13,6 +13,7 @@
     "@gsap/react": "^2.1.2",
     "@material-tailwind/react": "^2.1.10",
     "@reduxjs/toolkit": "^2.13.0",
+    "@smastrom/react-rating": "^1.5.0",
     "@tailwindcss/vite": "^4.3.3",
     "@tanstack/react-query": "^5.104.3",
     "axios": "^1.20.0",
@@ -20,6 +21,7 @@
     "gsap": "^3.15.0",
     "multi-range-slider-react": "^2.0.7",
     "react": "^19.2.8",
+    "react-awesome-stars-rating": "^1.4.2",
     "react-circular-progressbar": "^2.2.0",
     "react-dom": "^19.2.8",
     "react-hot-toast": "^2.6.1",
@@ -30,6 +32,7 @@
     "react-persian-range-picker": "^1.1.2",
     "react-redux": "^9.3.0",
     "react-router-dom": "^7.18.4",
+    "react-simple-star-rating": "^5.1.7",
     "tailwindcss": "^4.3.3",
     "yup": "^1.7.1"
   },

@@ -1,4 +1,3 @@
-import { useParams } from "react-router-dom"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import toast from "react-hot-toast"
 import { addCourseLike, addCourseDissLike } from "../../../../services/api/post-data/CourseLikeDislike"
@@ -6,11 +5,16 @@ import { addCourseReserve } from "../../../../services/api/post-data/AddCourseRe
 import { addCourseFavorite } from "../../../../services/api/post-data/AddCourseFavorite"
 import calenderIcon from "../../../../assets/icons/newsdetail/calendar-03-stroke-rounded 1.svg"
 import viewIcon from "../../../../assets/icons/newsdetail/view-stroke-rounded (1) 1.svg"
-import saveIcon from "../../../../assets/icons/newsdetail/bookmark-add-02-stroke-rounded 1.svg"
-import likeIcon from "../../../../assets/icons/newsdetail/thumbs-up-stroke-rounded 2.svg"
-import dislikeIcon from "../../../../assets/icons/newsdetail/thumbs-down-stroke-rounded 1.svg"
-import { Fragment, useState } from "react"
+import likeIcon from "../../../../assets/icons/newsdetail/like-svgrepo-com(3).svg"
+import likeIconActive from "../../../../assets/icons/newsdetail/like-svgrepo-comActive.svg"
+import dislikeIcon from "../../../../assets/icons/newsdetail/dislike-svgrepo-com(1).svg"
+import dislikeIconActive from "../../../../assets/icons/newsdetail/dislike-svgrepo-comActive.svg"
+import saveIcon from "../../../../assets/icons/newsdetail/save-add-svgrepo-com.svg"
+import saveIconActive from "../../../../assets/icons/newsdetail/save-add-svgrepo-comActive.svg"
+import courseIcon from "../../../../assets/icons/courses/course-svgrepo-com.svg"
+import { Fragment, useEffect, useState } from "react"
 import { CourseReserveModal } from "./modal/CourseReserveModal"
+import { deleteCourseDisLike, deleteCourseFavorite, deleteCourseLike } from "../../../../services/api/delete-data/DeleteCourseLike"
 
 const toastStyle = {
     direction: "rtl",
@@ -25,7 +29,6 @@ export const CoursesDetailHeader = ({coursesData}) => {
 
     const [showModal, setShowModal] = useState(false)
 
-    const { id } = useParams()
     const queryClient = useQueryClient()
 
     const reserveMutation = useMutation({
@@ -41,16 +44,14 @@ export const CoursesDetailHeader = ({coursesData}) => {
     })
 
     const handleReserve = () => {
-        reserveMutation.mutate({ courseId: id })
+        reserveMutation.mutate({ courseId: coursesData?.courseId })
     }
 
-    const likeMutation = useMutation({
+
+    // like
+    const addLikeMutation = useMutation({
         mutationFn: addCourseLike,
-        onSuccess: (res) => {
-            if (!res.success) {
-                toast.error(res.message)
-                return
-            }
+        onSuccess: () => {
             toast("دوره را پسندیدی", { icon: "👍", style: toastStyle })
             queryClient.invalidateQueries({ queryKey: ["coursesList"] })
         },
@@ -59,13 +60,34 @@ export const CoursesDetailHeader = ({coursesData}) => {
         },
     })
 
-    const dislikeMutation = useMutation({
+    const deleteLikeMutation = useMutation({
+        mutationFn: deleteCourseLike,
+        onSuccess: () => {
+            toast.success("لایک شما حذف شد")
+            queryClient.invalidateQueries({ queryKey: ["coursesList"] })
+        },
+        onError: (error) => {
+            toast.error("مشکلی پیش آمده " + error.message)
+        },
+    })
+
+    useEffect(() => {
+        if (addLikeMutation.isPending || deleteLikeMutation.isPending) toast("در حال بار گذاری")
+    }, [addLikeMutation , deleteLikeMutation])
+
+    const handleLike = () => {
+        if (coursesData?.userIsLiked) {
+            deleteLikeMutation.mutate(coursesData?.userLikedId)
+        } else {
+            addLikeMutation.mutate(coursesData?.courseId)
+        }
+    }
+
+
+    // dislike
+    const addDislikeMutation = useMutation({
         mutationFn: addCourseDissLike,
-        onSuccess: (res) => {
-            if (!res.success) {
-                toast.error(res.message)
-                return
-            }
+        onSuccess: () => {
             toast("نظرت ثبت شد", {
                 icon: "👎",
                 style: { ...toastStyle, background: "#8a3b3b" },
@@ -77,13 +99,34 @@ export const CoursesDetailHeader = ({coursesData}) => {
         },
     })
 
+    const deleteDisLikeMutation = useMutation({
+        mutationFn: deleteCourseDisLike,
+        onSuccess: () => {
+            toast.success("لایک شما حذف شد")
+            queryClient.invalidateQueries({ queryKey: ["coursesList"] })
+        },
+        onError: (error) => {
+            toast.error("مشکلی پیش آمده " + error.message)
+        },
+    })
+
+    useEffect(() => {
+        if (addDislikeMutation.isPending || deleteDisLikeMutation.isPending) toast("در حال بار گذاری")
+    }, [addDislikeMutation , deleteDisLikeMutation])
+
+    const handleDisLike = () => {
+        if (coursesData?.userIsDissLike) {
+            deleteDisLikeMutation.mutate(coursesData?.userDissLikeId)
+        } else {
+            addDislikeMutation.mutate(coursesData?.courseId)
+        }
+    }
+
+
+    // favorite
     const favoriteMutation = useMutation({
         mutationFn: addCourseFavorite,
-        onSuccess: (res) => {
-            if (!res.success) {
-                toast.error(res.message)
-                return
-            }
+        onSuccess: () => {
             toast("به علاقه‌مندی‌ها اضافه شد", { icon: "❤️", style: toastStyle })
             queryClient.invalidateQueries({ queryKey: ["coursesList"] })
             queryClient.invalidateQueries({ queryKey: ["favCourses"] })
@@ -92,6 +135,30 @@ export const CoursesDetailHeader = ({coursesData}) => {
             toast.error("مشکلی پیش آمده " + error.message)
         },
     })
+
+    const deleteFavoriteMutation = useMutation({
+        mutationFn: deleteCourseFavorite,
+        onSuccess: () => {
+            toast.success("این دوره از لیست علاقه مندی های شما حذف شد")
+            queryClient.invalidateQueries({ queryKey: ["coursesList"] })
+        },
+        onError: (error) => {
+            toast.error("مشکلی پیش آمده " + error.message)
+        },
+    })
+
+    useEffect(() => {
+        if (favoriteMutation.isPending || deleteFavoriteMutation.isPending) toast("در حال بار گذاری")
+    }, [favoriteMutation , deleteFavoriteMutation])
+
+    const handleFavorite = () => {
+        if (coursesData?.userFavorite) {
+            deleteFavoriteMutation.mutate(coursesData?.userFavoriteId)
+        } else {
+            favoriteMutation.mutate(coursesData?.courseId)
+        }
+    }
+
 
     const handleDate = (date) => {
         if (!date) return ""
@@ -114,7 +181,7 @@ export const CoursesDetailHeader = ({coursesData}) => {
 
             <section className="flex flex-col-reverse lg:flex-row gap-10">
                 <img
-                    src={coursesData?.imageAddress}
+                    src={coursesData?.imageAddress == null ? courseIcon : coursesData?.imageAddress}
                     alt={coursesData?.title}
                     className="w-full lg:w-260 h-64 lg:h-107 rounded-3xl object-cover bg-[#4FC3FF]"
                 />
@@ -167,46 +234,61 @@ export const CoursesDetailHeader = ({coursesData}) => {
 
                         <div className="flex shrink-0 gap-1.5 sm:gap-2">
 
+                            {/* favorite */}
                             <button 
                                 title="ذخیره" 
-                                onClick={() => favoriteMutation.mutate(id)}
+                                onClick={handleFavorite}
                                 disabled={favoriteMutation.isPending}
                                 className={`
                                     w-9 h-9 sm:w-10 sm:h-10 
-                                    rounded-full border border-gray-200 
+                                    rounded-full border-3 border-gray-200 
                                     flex items-center justify-center 
-                                    ${coursesData?.userFavorite ? "bg-[#1f4a69]" : "bg-[#a7a7a7]"}
+                                    dark:bg-(--color-body) cursor-pointer
                                 `}
                             >
-                                <img src={saveIcon} alt="ذخیره" className="w-5 h-5 m-auto"/>
+                                <img 
+                                    src={coursesData?.userFavorite ? saveIconActive : saveIcon} 
+                                    alt="ذخیره" 
+                                    className="w-5 h-5"
+                                />
                             </button>
 
+                            {/* like */}
                             <button 
                                 title={`لایک: ${coursesData?.likeCount ?? 0}`}
-                                onClick={() => likeMutation.mutate(id)}
-                                disabled={likeMutation.isPending}
+                                onClick={handleLike}
+                                disabled={addLikeMutation.isPending}
                                 className={`
                                     w-9 h-9 sm:w-10 sm:h-10 
-                                    rounded-full border border-gray-200 
+                                    rounded-full border-3 border-gray-200 
                                     flex items-center justify-center 
-                                    ${coursesData?.userIsLiked ? "bg-[#1f4a69]" : "bg-[#a7a7a7]"}
+                                    dark:bg-(--color-body) cursor-pointer
                                 `}
                             >
-                                <img src={likeIcon} alt="لایک" className="w-5 h-5 m-auto"/>
+                                <img 
+                                    src={coursesData?.userIsLiked ? likeIconActive : likeIcon} 
+                                    alt="لایک" 
+                                    className="w-5 h-5"
+                                />
                             </button>
 
+                            {/* dislike */}
                             <button 
                                 title={`دیسلایک: ${coursesData?.dissLikeCount ?? 0}`}
-                                onClick={() => dislikeMutation.mutate(id)}
-                                disabled={dislikeMutation.isPending}
+                                onClick={handleDisLike}
+                                disabled={addDislikeMutation.isPending}
                                 className={`
                                     w-9 h-9 sm:w-10 sm:h-10 
-                                    rounded-full border border-gray-200 
+                                    rounded-full border-3 border-gray-200 
                                     flex items-center justify-center 
-                                    ${coursesData?.userIsDissLike ? "bg-[#1f4a69]" : "bg-[#a7a7a7]"}
+                                    dark:bg-(--color-body) cursor-pointer
                                 `}
                             >
-                                <img src={dislikeIcon} alt="دیسلایک" className="w-5 h-5 m-auto"/>
+                                <img 
+                                    src={coursesData?.userIsDissLike ? dislikeIconActive : dislikeIcon} 
+                                    alt="دیسلایک"
+                                    className="w-5 h-5"
+                                />
                             </button>
                         </div>
                     </div>
