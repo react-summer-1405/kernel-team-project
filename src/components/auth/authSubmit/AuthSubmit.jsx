@@ -50,9 +50,14 @@ const AuthSubmit = ({authProps}) => {
                         w-full h-12 md:h-[14%] bg-[#3772FF] hover:bg-[#0651ff] 
                         font-bold text-sm md:text-base md:py-[2.5%] mt-6 md:mt-[5%] rounded-4xl cursor-pointer
                         text-white transition-all
+                        flex items-center justify-center gap-2
+                        disabled:opacity-70 disabled:cursor-not-allowed
                     "
                 >
-                    {buttonText}
+                    {isPending && (
+                        <span className="size-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                    )}
+                    {isPending ? "در حال انجام..." : buttonText}
                 </button>
             </Form>
         </Formik>

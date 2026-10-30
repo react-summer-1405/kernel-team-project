@@ -7,6 +7,8 @@ import mailIcon from "../../../assets/icons/auth/mail-02-stroke-rounded 1.svg"
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { useRef } from "react";
+import toast from "react-hot-toast"
+import { getErrorMessage } from "../getErrorMessage"
 const RegisterStep01 = () => {
 
 
@@ -16,7 +18,15 @@ const RegisterStep01 = () => {
     mutationFn: registerRequest,
     onSuccess: (res, variables) => {
         console.log(res);
+        if (res.success === false) {
+            toast.error(res.message || "ارسال کد تایید ناموفق بود");
+            return;
+        }
+        toast.success("کد تایید به ایمیل شما ارسال شد");
         navigate("/auth/register/step02",{ state: {gmail: variables.gmail}});
+    },
+    onError: (error) => {
+        toast.error(getErrorMessage(error, "ارسال کد تایید ناموفق بود، ایمیل را بررسی کنید"));
     },
 });
 
@@ -62,7 +72,7 @@ const RegisterStep01 = () => {
     return (
         <div ref={layoutRef}>
         <div className="w-[88%] md:w-[100%] max-w-xl h-auto md:h-[85%]">
-            <h1 className='text-3xl md:text-4xl font-bold mb-2 text-[#272727] whitespace-nowrap'>
+            <h1 className='text-2xl md:text-4xl font-bold mb-2 text-[#272727] md:whitespace-nowrap'>
                 به آکادمی بحر خوش اومدی!😍
             </h1>
 

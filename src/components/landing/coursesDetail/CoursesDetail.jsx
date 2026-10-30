@@ -14,7 +14,7 @@ const CoursesDetail = () => {
     const {id}= useParams()
 
     const params = {
-        Id: id ? id : undefined,
+        CourseId: id ? id : undefined,
     }
     const {data , isPending , isError} = useQuery({
             queryKey:["coursesList" , params ],

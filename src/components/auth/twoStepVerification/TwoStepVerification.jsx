@@ -59,7 +59,6 @@ const TwoStepVerification = ({authProps}) => {
                 </p>
                 }
                 {authProps.phoneField && <NormalField fieldDetails={authProps.phoneField}/>}
-                {/* verification field */}
                 <VerificationField verificationField={verificationField}/>
 
                 <button
@@ -69,12 +68,16 @@ const TwoStepVerification = ({authProps}) => {
                         w-full h-[14%] bg-[#3772FF] hover:bg-[#0651ff] 
                         font-bold py-[2.5%] mt-[5%] rounded-4xl cursor-pointer
                         text-white transition-all
+                        flex items-center justify-center gap-2
+                        disabled:opacity-70 disabled:cursor-not-allowed
                     "
                 >
-                    {buttonText}
+                    {isPending && (
+                        <span className="size-5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                    )}
+                    {isPending ? "در حال انجام..." : buttonText}
                 </button>
 
-                {/* under bottom */}
                 <div className="flex items-center mt-[4%]">
                         {/* the timer */}
                         <div
@@ -91,7 +94,6 @@ const TwoStepVerification = ({authProps}) => {
                         </div>
                         <div className='mr-[2%] text-[#3772FF] underline font-bold cursor-pointer'>ارسال مجدد کد</div>
 
-                    {/* link to... */}
                     {linkTo && <Link
                         to={linkTo}
                         className='

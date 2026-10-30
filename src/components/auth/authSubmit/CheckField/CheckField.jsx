@@ -8,13 +8,13 @@ const CheckField = () => {
     const { values } = useFormikContext()
 
     return (
-        <div className='flex items-center my-[2%]'>
+        <div className='flex flex-wrap items-center gap-2 my-3 md:my-[2%]'>
             <Field 
                 type="checkbox" 
                 id='rememberMe' 
                 name='rememberMe' 
                 className="
-                    w-5 h-5 appearance-none cursor-pointer
+                    w-5 h-5 shrink-0 appearance-none cursor-pointer
                     rounded-md border border-[#ccc] bg-(--color-squareFooter)
                     checked:border-blue-600 checked:bg-blue-600
                     "
@@ -24,7 +24,7 @@ const CheckField = () => {
                     backgroundPosition:"center"
                 }}
                 />
-            <label className='text-sm font-bold text-[#272727] p-[1%]'>
+            <label htmlFor='rememberMe' className='text-xs sm:text-sm font-bold text-[#272727] cursor-pointer'>
                 مرا به خاطر بسپار
             </label>
 
@@ -32,12 +32,12 @@ const CheckField = () => {
                 to={"/auth/forgetPassword"}
                 className='
                     flex justify-center items-center gap-2 
-                    mr-auto px-[3%] py-[1.5%] bg-[#3772FF3B] hover:bg-[#0b44c852]
+                    mr-auto px-3 py-1.5 md:px-[3%] md:py-[1.5%] bg-[#3772FF3B] hover:bg-[#0b44c852]
                     rounded-3xl cursor-pointer transition-all
                 '
             >
-                <img src={forgetPassIcon} alt="" />
-                <span className="text-sm md:text-md text-[#3772FF] mr-auto font-bold text-center">
+                <img src={forgetPassIcon} alt="" className="w-4 md:w-auto" />
+                <span className="text-xs sm:text-sm md:text-md text-[#3772FF] mr-auto font-bold text-center">
                     {"فراموشی رمزعبور"}
                 </span>
             </Link>

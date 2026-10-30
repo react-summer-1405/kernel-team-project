@@ -8,6 +8,8 @@ import backIcon from "../../../assets/icons/auth/arrow-move-up-left-stroke-round
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { useRef } from "react";
+import toast from "react-hot-toast"
+import { getErrorMessage } from "../getErrorMessage"
 
 const RegisterStep02 = () => {
 
@@ -26,13 +28,20 @@ const RegisterStep02 = () => {
             mutationFn: verifyMessageRequest,
             onSuccess: (res, variables) => {
                 console.log(res);
-                
+                if (res.success === false) {
+                    toast.error(res.message || "کد تایید اشتباه است");
+                    return;
+                }
+                toast.success("ایمیل شما تایید شد");
                 navigate("/auth/register/step03", {
                     state: {
                         gmail: gmail,
                         PhoneNumber: variables.PhoneNumber,
                     },
                 });
+            },
+            onError: (error) => {
+                toast.error(getErrorMessage(error, "کد تایید اشتباه است یا منقضی شده"));
             },
         });
 
@@ -84,11 +93,11 @@ const RegisterStep02 = () => {
     return (
         <div ref={layoutRef}>
         <div className="w-[88%] md:w-[100%] max-w-xl h-auto md:h-[85%]">
-            <h1 className='text-3xl md:text-4xl font-bold mb-2 text-[#272727] whitespace-nowrap'>
+            <h1 className='text-2xl md:text-4xl font-bold mb-2 text-[#272727] md:whitespace-nowrap'>
                 به آکادمی بحر خوش اومدی! 😍 
             </h1>
 
-            <p className='text-[#787878] text-ms my-4 md:my-6 py-1 md:py-2 whitespace-nowrap'>
+            <p className='text-[#787878] text-sm md:text-lg my-4 md:my-6 p-0 md:p-2'>
                     لطفا کد ارسال شده به ایمیل  را وارد کنید
             </p>
 

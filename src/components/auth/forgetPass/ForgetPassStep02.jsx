@@ -8,6 +8,8 @@ import mailIcon from "../../../assets/icons/auth/mail-02-stroke-rounded 1.svg"
 import passIcon from "../../../assets/icons/auth/lock-password-stroke-rounded 1.svg"
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import toast from "react-hot-toast"
+import { getErrorMessage } from "../getErrorMessage"
 const ForgetPassStep02 = () => {
 
 
@@ -19,10 +21,15 @@ const ForgetPassStep02 = () => {
             mutationFn: ResetPasswordRequest,
             onSuccess: (res) => {
                 console.log(res);
+                if (res.success === false) {
+                    toast.error(res.message || "تغییر رمز عبور ناموفق بود");
+                    return;
+                }
+                toast.success("رمز عبور با موفقیت تغییر کرد");
                 navigate("/auth");
             },
             onError: (error) => {
-                console.log(error.response?.data || error.message);
+                toast.error(getErrorMessage(error, "تغییر رمز عبور ناموفق بود، کد را بررسی کنید"));
             },
     });
 
@@ -114,15 +121,15 @@ useGSAP(() => {
     return (
         <div ref={layoutRef}>
         <div className="w-[88%] md:w-[100%] max-w-xl h-auto md:h-[85%]">
-            <h1 className='text-3xl md:text-4xl font-bold mb-2 text-[#272727] whitespace-nowrap'>
+            <h1 className='text-2xl md:text-4xl font-bold mb-2 text-[#272727] md:whitespace-nowrap'>
                 رمز عبور جدید🔐
             </h1>
-            <div className="text-nowrap">
-            <p className='text-[#787878] text-base md:text-lg my-4 md:my-6 p-1 md:p-2'>
-                اگر رمزعبور خود را فراموش کرده‌اید ایمیل خود را وارد کنید
-                <br/>
-                تا لینک صفحه تغییر رمزعبور برای شما ارسال شود
-            </p>
+            <div className="md:text-nowrap">
+                <p className='text-[#787878] text-sm md:text-lg my-4 md:my-6 p-0 md:p-2'>
+                    اگر رمزعبور خود را فراموش کرده‌اید ایمیل خود را وارد کنید
+                    <br/>
+                    تا لینک صفحه تغییر رمزعبور برای شما ارسال شود
+                </p>
             </div>
             
             <AuthSubmit authProps={authProps}/>

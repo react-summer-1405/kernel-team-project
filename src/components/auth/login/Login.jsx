@@ -9,19 +9,31 @@ import mailIcon from "../../../assets/icons/auth/mail-02-stroke-rounded 1.svg"
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { setItem } from "../../../hooks/local-storage";
+import toast from "react-hot-toast"
+import { getErrorMessage } from "../getErrorMessage"
 const Login = () => {
     const navigate = useNavigate();
     const { mutate, isPending } = useMutation({
     mutationFn: loginRequest,
         onSuccess: (res, variables) => {
+        if (res.success === false) {
+            toast.error(res.message || "ایمیل یا رمز عبور اشتباه است");
+            return;
+        }
+
         if (variables.rememberMe) {
             setItem("token", res.token);
+            toast.success("با موفقیت وارد شدید");
             navigate("/");
         } else {
+            toast.success("کد تایید برای شما ارسال شد");
             navigate("/auth/loginVerification", {
                 state: { phoneOrGmail: variables.phoneOrGmail },
             });
         };
+    },
+    onError: (error) => {
+        toast.error(getErrorMessage(error, "ورود ناموفق بود، ایمیل یا رمز عبور را بررسی کنید"));
     },
 });
 

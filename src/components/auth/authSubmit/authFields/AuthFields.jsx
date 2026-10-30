@@ -18,7 +18,7 @@ const AuthFields = ({field}) => {
                 "
                 style= {{
                     backgroundImage: `url("${field.icon}")`,
-                    backgroundSize: "4%",
+                    backgroundSize: "18px",
                     backgroundPosition: "96.5% center",
                     backgroundRepeat: "no-repeat"
                 }}

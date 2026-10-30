@@ -1,4 +1,4 @@
-import defaultTeacher from "../../../../../assets/pictures/teacher/BG.png"
+import defaultTeacher from "../../../../../assets/icons/panel/user-circle-svgrepo-com.svg"
 import instagramIcon from "../../../../../assets/icons/teacher/8.svg"
 import linkedinIcon from "../../../../../assets/icons/teacher/LinkedIn Icon.svg"
 import twitterIcon from "../../../../../assets/icons/teacher/Twitter Logo.svg"

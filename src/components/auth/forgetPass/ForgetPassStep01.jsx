@@ -7,6 +7,8 @@ import mailIcon from "../../../assets/icons/auth/mail-02-stroke-rounded 1.svg"
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { useRef } from "react";
+import toast from "react-hot-toast"
+import { getErrorMessage } from "../getErrorMessage"
 const ForgetPassStep01 = () => {
 
     const layoutRef = useRef(null);
@@ -25,12 +27,17 @@ const ForgetPassStep01 = () => {
     mutationFn: forgetPasswordRequest,
         onSuccess: (res, variables) => {
             console.log(res);
+            if (res.success === false) {
+                toast.error(res.message || "ارسال لینک ناموفق بود");
+                return;
+            }
+            toast.success("کد بازیابی رمز عبور به ایمیل شما ارسال شد");
             navigate("/auth/forgetPassword/step02", {
                 state: { email: variables.email },
             });
         },
             onError: (error) => {
-                console.log(error.response?.data || error.message);
+                toast.error(getErrorMessage(error, "ارسال لینک ناموفق بود، ایمیل را بررسی کنید"));
             },
 });
 
@@ -66,11 +73,11 @@ const ForgetPassStep01 = () => {
     return (
         <div ref={layoutRef}>
         <div className="w-[88%] md:w-[80%] max-w-xl h-auto md:h-[85%]">
-            <h1 className='text-3xl md:text-4xl font-bold mb-2 text-[#272727] whitespace-nowrap'>
+            <h1 className='text-2xl md:text-4xl font-bold mb-2 text-[#272727] md:whitespace-nowrap'>
                 فراموشی رمزعبور؟🔐
             </h1>
 
-            <p className='text-[#787878] text-base md:text-lg my-4 md:my-6 p-1 md:p-2 text-nowrap'>
+            <p className='text-[#787878] text-sm md:text-lg my-4 md:my-6 p-0 md:p-2 md:text-nowrap'>
                 اگر رمزعبور خود را فراموش کرده‌اید ایمیل خود را وارد کنید
                 <br />
                 تا لینک صفحه تغییر رمزعبور برای شما ارسال شود
@@ -79,7 +86,7 @@ const ForgetPassStep01 = () => {
 
             
             <AuthSubmit authProps={authProps}/>
-            <div className='p-4 m-auto text-sm md:text-lg font-bold flex flex-wrap gap-2 justify-center text-[#272727] text-nowrap'>
+            <div className='p-4 m-auto text-sm md:text-lg font-bold flex flex-wrap gap-2 justify-center text-[#272727] md:text-nowrap'>
                 <h2 className='text-center'>
                     رمز عبور خود را فراموش نکردید؟
                     <Link to='/auth' className="underline text-nowrap">

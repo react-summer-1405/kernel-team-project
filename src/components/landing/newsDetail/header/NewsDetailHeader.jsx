@@ -2,6 +2,7 @@ import { useParams } from "react-router-dom"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import toast from "react-hot-toast"
 import { addFavoriteNews } from "../../../../services/api/post-data/AddFavoriteNews"
+import defaultImage from "../../../../assets/pictures/home/react-js-1.webp"
 import calenderIcon from "../../../../assets/icons/newsdetail/calendar-03-stroke-rounded 1.svg"
 import viewIcon from "../../../../assets/icons/newsdetail/view-stroke-rounded (1) 1.svg"
 import saveIcon from "../../../../assets/icons/newsdetail/bookmark-add-02-stroke-rounded 1.svg"
@@ -50,7 +51,17 @@ export const NewsDetailHeader = ({newsData}) => {
 
     return (
         <section className="flex flex-col-reverse lg:flex-row gap-10">
-            <div className="w-full lg:w-260 h-64 lg:h-107 rounded-3xl bg-[#4FC3FF]" />
+            <div className="w-full lg:w-260 h-64 lg:h-107 rounded-3xl bg-[#4FC3FF] overflow-hidden">
+                <img
+                    src={newsData?.currentImageAddress || defaultImage}
+                    alt={newsData?.title}
+                    onError={(e) => {
+                        e.target.onerror = null
+                        e.target.src = defaultImage
+                    }}
+                    className="w-full h-full object-cover"
+                />
+            </div>
 
             <div dir="rtl" className="w-full lg:w-160 border-4 border-gray-200 rounded-3xl p-5 flex flex-col gap-4">
                 <h1 className="text-3xl leading-10 ">

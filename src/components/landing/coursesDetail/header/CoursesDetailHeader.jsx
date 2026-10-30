@@ -4,6 +4,7 @@ import toast from "react-hot-toast"
 import { addCourseLike, addCourseDissLike } from "../../../../services/api/post-data/CourseLikeDislike"
 import { addCourseReserve } from "../../../../services/api/post-data/AddCourseReserve"
 import { addCourseFavorite } from "../../../../services/api/post-data/AddCourseFavorite"
+import defaultImage from "../../../../assets/pictures/home/images (1).jpg"
 import calenderIcon from "../../../../assets/icons/newsdetail/calendar-03-stroke-rounded 1.svg"
 import viewIcon from "../../../../assets/icons/newsdetail/view-stroke-rounded (1) 1.svg"
 import saveIcon from "../../../../assets/icons/newsdetail/bookmark-add-02-stroke-rounded 1.svg"
@@ -113,11 +114,17 @@ export const CoursesDetailHeader = ({coursesData}) => {
             <CourseReserveModal showModal={showModal} setShowModal={setShowModal}/>
 
             <section className="flex flex-col-reverse lg:flex-row gap-10">
-                <img
-                    src={coursesData?.imageAddress}
-                    alt={coursesData?.title}
-                    className="w-full lg:w-260 h-64 lg:h-107 rounded-3xl object-cover bg-[#4FC3FF]"
-                />
+                <div className="w-full lg:w-260 h-64 lg:h-107 rounded-3xl bg-[#4FC3FF] overflow-hidden">
+                    <img
+                        src={coursesData?.imageAddress || defaultImage}
+                        alt={coursesData?.title}
+                        onError={(e) => {
+                            e.target.onerror = null
+                            e.target.src = defaultImage
+                        }}
+                        className="w-full h-full object-cover"
+                    />
+                </div>
 
                 <div dir="rtl" className="w-160 border-4 border-gray-200 rounded-3xl p-5  flex flex-col gap-4">
                     <h1 className="text-3xl leading-10 ">

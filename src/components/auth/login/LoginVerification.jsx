@@ -6,6 +6,8 @@ import { TwoStepVerification } from "../twoStepVerification/TwoStepVerification"
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { useRef } from "react";
+import toast from "react-hot-toast"
+import { getErrorMessage } from "../getErrorMessage"
 const LoginVerification = () => {
 
     const navigate = useNavigate();
@@ -16,9 +18,14 @@ const LoginVerification = () => {
     mutationFn: loginVerifyRequest,
     onSuccess: (res) => {
         console.log(res);
+        if (res.success === false) {
+            toast.error(res.message || "کد تایید اشتباه است");
+            return;
+        }
+        toast.success("کد تایید با موفقیت ثبت شد");
     },
     onError: (error) => {
-        console.log(error.response?.data || error.message);
+        toast.error(getErrorMessage(error, "کد تایید اشتباه است یا منقضی شده"));
     },
 });
 
