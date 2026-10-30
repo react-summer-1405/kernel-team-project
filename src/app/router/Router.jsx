@@ -28,6 +28,8 @@ import { AboutUsPage } from "../../pages/aboutUs/AboutUsPage"
 import { ContactUsPage } from "../../pages/contactUs/ContactUsPage"
 import { MyCoursePage } from "../../pages/panel/MyCourse/MyCoursePage"
 import { MyReserveCoursesPage } from "../../pages/panel/myReserveCourses/myReserveCoursesPage"
+import { TeachersPage } from "../../pages/teachers/TeachersPage"
+import { TeacherDetailPage } from "../../pages/teacherDetail/TeacherDetailPage"
 
 const router = createBrowserRouter([
     {
@@ -39,6 +41,8 @@ const router = createBrowserRouter([
             {path: "/courses/:id" , element: <CoursesDetailPage />},
             {path: "/news" , element: <NewsPage />},
             {path: "/news/:id" , element: <NewsDetailPage />},
+            {path: "/teachers" , element: <TeachersPage />},
+            {path: "/teachers/:id" , element: <TeacherDetailPage />},
             {path: "/courses/:id" , element: <CoursesDetailPage />},
             {path: "/aboutUs" , element: <AboutUsPage />},
             {path: "/contactUs" , element: <ContactUsPage />},
