@@ -15,7 +15,7 @@ const CheckField = () => {
                 name='rememberMe' 
                 className="
                     w-5 h-5 appearance-none cursor-pointer
-                    rounded-md border border-[#ccc] bg-[#eee] 
+                    rounded-md border border-[#ccc] bg-(--color-squareFooter)
                     checked:border-blue-600 checked:bg-blue-600
                     "
                 style={{

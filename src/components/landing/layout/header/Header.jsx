@@ -1,21 +1,9 @@
 import academyLogo from "../../../../assets/icons/authLayout/authLogo.svg"
 import { HeaderNavigates } from "./headerNavigates/HeaderNavigates"
-import { useEffect, useState } from "react"
 import { HeaderHumber } from "./humberMenu/HeaderHumber"
 import { AuthAndDark } from "./authAndDark/AuthAndDark"
 
 const Header = () => {
-
-    const [isDark, setIsDark] = useState(() => {
-        return localStorage.getItem("theme") === "dark"
-    })
-
-    useEffect(() => {
-        document.documentElement.classList.toggle("dark" , isDark)
-
-        localStorage.setItem("theme" , isDark ? "dark" : "light")
-    }, [isDark])
-    
 
     return (
         <div className="lg:w-[95%] md:w-[97%] w-full h-fit lg:mx-auto py-[1%] flex justify-between items-center relative" dir="rtl">
@@ -48,10 +36,10 @@ const Header = () => {
             </div>
 
             {/* auth and dark mode */}
-            <AuthAndDark isDark={isDark} setIsDark={setIsDark} parentStyle={"lg:flex hidden items-center gap-5"}/>
+            <AuthAndDark parentStyle={"lg:flex hidden items-center gap-5"}/>
 
             {/* humber menu */}
-            <HeaderHumber isDark={isDark} setIsDark={setIsDark} academyLogo={academyLogo}/>
+            <HeaderHumber academyLogo={academyLogo}/>
         </div>
     )
 }
