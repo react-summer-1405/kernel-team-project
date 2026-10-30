@@ -1,22 +1,25 @@
 import { useState } from "react"
+import { useQuery } from "@tanstack/react-query"
 import { PanelSearchFilter } from "../common/searchFilter/PanelSearchFilter"
 import { PanelDateFilter } from "../common/dateFilter/PanelDateFilter"
 import { PanelFilterBox } from "../common/filterBox/PanelFilterBox"
 import { ListsPagination } from "../../common/pagination/ListsPagination"
 import { myReserveGrid } from "../common/listGrid/listGrid"
 import { PanelMyReserveRow } from "./PanelMyReserveRow"
+import { getCourseReserve } from "../../../services/api/get-data/GetCourseReserve"
+import { Loading } from "../../common/loading/Loading"
 
 const PanelMyReserve = () => {
 
-    const [reserveList] = useState([
-        {id:1, title:"ری اکت جی‌اس", teachers:"محسن اسفندیاری", date:"25 اردیبهشت 1403", cost:1800000, status:"approved"},
-        {id:2, title:"ری‌اکت جی‌اس", teachers:"محسن اسفندیاری", date:"25 اردیبهشت 1403", cost:1800000, status:"rejected"},
-        {id:3, title:"ری‌اکت جی‌اس", teachers:"محسن اسفندیاری", date:"25 اردیبهشت 1403", cost:1800000, status:"pending"},
-        {id:4, title:"ری‌اکت جی‌اس", teachers:"محسن اسفندیاری", date:"25 اردیبهشت 1403", cost:1800000, status:"approved"},
-        {id:5, title:"ری‌اکت جی‌اس", teachers:"محسن اسفندیاری", date:"25 اردیبهشت 1403", cost:1800000, status:"rejected"},
-        {id:6, title:"ری‌اکت جی‌اس", teachers:"محسن اسفندیاری", date:"25 اردیبهشت 1403", cost:1800000, status:"pending"},
-        {id:7, title:"ری‌اکت جی‌اس", teachers:"محسن اسفندیاری", date:"25 اردیبهشت 1403", cost:1800000, status:"approved"},
-    ])
+    const { data, isPending, isError } = useQuery({
+        queryKey: ["courseReserve"],
+        queryFn: getCourseReserve,
+    })
+
+    const reserveList = (data ?? []).map((item) => ({
+        ...item,
+        status: item.accept ? "approved" : "pending",
+    }))
 
     const [statusFilter, setStatusFilter] = useState(null)
 
@@ -87,10 +90,10 @@ const PanelMyReserve = () => {
 
                         <button
                             type="button"
-                            onClick={() => handleStatusFilter("rejected")}
-                            className={chipClass(statusFilter === "rejected")}
+                            onClick={() => handleStatusFilter("pending")}
+                            className={chipClass(statusFilter === "pending")}
                         >
-                            تایید نشده
+                            در انتظار ادمین
                         </button>
 
                         <div className="w-px h-6 bg-(--color-body3)"></div>
@@ -105,10 +108,8 @@ const PanelMyReserve = () => {
                     </div>
                 </PanelFilterBox>
 
-                {/* white card */}
                 <div className="w-full bg-white dark:bg-gray-900 rounded-2xl p-3 lg:p-4 mt-5">
 
-                    {/* list guide (desktop only) */}
                     <div
                         className={`
                                 hidden
@@ -127,14 +128,18 @@ const PanelMyReserve = () => {
                         <div></div>
                     </div>
 
-                    {/* list */}
                     <div className="flex flex-col gap-3 lg:gap-2 lg:mt-4">
-                        {currentReserves?.map((item) => (
-                            <PanelMyReserveRow key={item.id} reserve={item}/>
-                        ))}
+                        {isPending ? (
+                            <Loading />
+                        ) : isError ? (
+                            <p className="text-3xl text-(--color-danger) mx-auto my-20 w-fit">مشکلی پیش آمده است</p>
+                        ) : (
+                            currentReserves.map((item) => (
+                                <PanelMyReserveRow key={item.id} reserve={item} />
+                            ))
+                        )}
                     </div>
 
-                    {/* pagination */}
                     <div className="flex justify-center">
                         <ListsPagination key={statusFilter} pageCount={pageCount} handlePageClick={handlePageClick} />
                     </div>

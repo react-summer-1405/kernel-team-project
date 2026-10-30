@@ -1,21 +1,22 @@
 import { useState } from "react"
+import { useQuery } from "@tanstack/react-query"
 import { PanelSearchFilter } from "../common/searchFilter/PanelSearchFilter"
 import { PanelDateFilter } from "../common/dateFilter/PanelDateFilter"
 import { PanelFilterBox } from "../common/filterBox/PanelFilterBox"
 import { ListsPagination } from "../../common/pagination/ListsPagination"
 import { PanelFavNewsRow } from "./PanelFavNewsRow"
 import { favNewsGrid } from "../common/listGrid/listGrid"
+import { getMyFavoriteNews } from "../../../services/api/get-data/GetMyFavoriteNews"
+import { Loading } from "../../common/loading/Loading"
 
 const PanelFavNews = () => {
 
-    const [newsList] = useState([
-        {id:1, title:"ری‌اکت جی‌اس", about:"آموزش صد کتابخانه پرطرفدار...", publisher:"مهدی اصغری", date:"25 اردیبهشت 1403"},
-        {id:2, title:"ری‌اکت جی‌اس", about:"آموزش صد کتابخانه پرطرفدار...", publisher:"مهدی اصغری", date:"25 اردیبهشت 1403"},
-        {id:3, title:"ری‌اکت جی‌اس", about:"آموزش صد کتابخانه پرطرفدار...", publisher:"مهدی اصغری", date:"25 اردیبهشت 1403"},
-        {id:4, title:"ری‌اکت جی‌اس", about:"آموزش صد کتابخانه پرطرفدار...", publisher:"مهدی اصغری", date:"25 اردیبهشت 1403"},
-        {id:5, title:"ری‌اکت جی‌اس", about:"آموزش صد کتابخانه پرطرفدار...", publisher:"مهدی اصغری", date:"25 اردیبهشت 1403"},
-        {id:6, title:"ری‌اکت جی‌اس", about:"آموزش صد کتابخانه پرطرفدار...", publisher:"مهدی اصغری", date:"25 اردیبهشت 1403"},
-    ])
+    const { data, isPending, isError } = useQuery({
+        queryKey: ["favNews"],
+        queryFn: getMyFavoriteNews,
+    })
+
+    const newsList = data?.myFavoriteNews ?? []
 
     const perPage = 5
     const [pageNumber, setPageNumber] = useState(0)
@@ -50,10 +51,8 @@ const PanelFavNews = () => {
                     </div>
                 </PanelFilterBox>
 
-                {/* white card */}
                 <div className="w-full bg-white dark:bg-gray-900 rounded-2xl p-3 lg:p-4 mt-5">
 
-                    {/* list guide (desktop only) */}
                     <div
                         className={`
                             hidden
@@ -71,14 +70,18 @@ const PanelFavNews = () => {
                         <div></div>
                     </div>
 
-                    {/* list */}
                     <div className="flex flex-col gap-3 lg:gap-2 lg:mt-4">
-                        {currentNews?.map((item) => (
-                            <PanelFavNewsRow key={item.id} news={item}/>
-                        ))}
+                        {isPending ? (
+                            <Loading />
+                        ) : isError ? (
+                            <p className="text-3xl text-(--color-danger) mx-auto my-20 w-fit">مشکلی پیش آمده است</p>
+                        ) : (
+                            currentNews.map((item) => (
+                                <PanelFavNewsRow key={item.id} news={item}/>
+                            ))
+                        )}
                     </div>
 
-                    {/* pagination */}
                     <div className="flex justify-center">
                         <ListsPagination pageCount={pageCount} handlePageClick={handlePageClick} />
                     </div>

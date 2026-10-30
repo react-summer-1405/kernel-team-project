@@ -1,12 +1,42 @@
+import { useParams } from "react-router-dom"
+import { useMutation, useQueryClient } from "@tanstack/react-query"
+import toast from "react-hot-toast"
+import { addFavoriteNews } from "../../../../services/api/post-data/AddFavoriteNews"
 import calenderIcon from "../../../../assets/icons/newsdetail/calendar-03-stroke-rounded 1.svg"
 import viewIcon from "../../../../assets/icons/newsdetail/view-stroke-rounded (1) 1.svg"
 import saveIcon from "../../../../assets/icons/newsdetail/bookmark-add-02-stroke-rounded 1.svg"
 import likeIcon from "../../../../assets/icons/newsdetail/thumbs-up-stroke-rounded 2.svg"
 import dislikeIcon from "../../../../assets/icons/newsdetail/thumbs-down-stroke-rounded 1.svg"
 
-
+const toastStyle = {
+    direction: "rtl",
+    borderRadius: "16px",
+    background: "#1f4a69",
+    color: "#fff",
+    padding: "12px 20px",
+    fontSize: "15px",
+}
 
 export const NewsDetailHeader = ({newsData}) => {
+
+    const { id } = useParams()
+    const queryClient = useQueryClient()
+
+    const favoriteMutation = useMutation({
+        mutationFn: addFavoriteNews,
+        onSuccess: (res) => {
+            if (!res.success) {
+                toast.error(res.message)
+                return
+            }
+            toast("به علاقه‌مندی‌ها اضافه شد", { icon: "❤️", style: toastStyle })
+            queryClient.invalidateQueries({ queryKey: ["coursesList"] })
+            queryClient.invalidateQueries({ queryKey: ["favNews"] })
+        },
+        onError: (error) => {
+            toast.error("مشکلی پیش آمده " + error.message)
+        },
+    })
 
     const handleDate = (date) => {
         return new Intl.DateTimeFormat("fa-IR" , {
@@ -18,17 +48,10 @@ export const NewsDetailHeader = ({newsData}) => {
         }).format(new Date(date))
     }
 
-    // const {
-    //     title,
-        
-    // } = newsData
-    
     return (
         <section className="flex flex-col-reverse lg:flex-row gap-10">
-            {/* عکس خبر */}
             <div className="w-full lg:w-260 h-64 lg:h-107 rounded-3xl bg-[#4FC3FF]" />
 
-            {/* کارت اطلاعات */}
             <div dir="rtl" className="w-full lg:w-160 border-4 border-gray-200 rounded-3xl p-5 flex flex-col gap-4">
                 <h1 className="text-3xl leading-10 ">
                     {newsData?.title}
@@ -59,38 +82,40 @@ export const NewsDetailHeader = ({newsData}) => {
             </div>
 
                 <div className="flex shrink-0 gap-1.5 sm:gap-2">
+
                     <button 
                         title={newsData?.inUsersFavoriteCount} 
-                        className={`
+                        onClick={() => favoriteMutation.mutate(id)}
+                        disabled={favoriteMutation.isPending}
+                        className="
                             w-9 h-9 sm:w-10 sm:h-10 
                             rounded-full border border-gray-200 
                             flex items-center justify-center 
-                            ${newsData?.isCurrentUserFavorite ? "bg-[#1f4a69]" : "bg-[#a7a7a7]"}
-                        `}
+                            bg-[#a7a7a7]
+                        "
                     >
                         <img src={saveIcon} alt="ذخیره" className="w-5 h-5 m-auto"/>
-                        
                     </button>
 
-                    <button title={newsData?.currentLikeCount} 
-                    className={`
+                    <button title={`لایک: ${newsData?.currentLikeCount ?? 0}`} 
+                        className="
                             w-9 h-9 sm:w-10 sm:h-10 
                             rounded-full border border-gray-200 
                             flex items-center justify-center 
-                            ${newsData?.currentLikeCount ? "bg-[#1f4a69]" : "bg-[#a7a7a7]"}
-                        `}
-                    
+                            bg-[#a7a7a7]
+                        "
                     >
                         <img src={likeIcon} alt="لایک" className="w-5 h-5 m-auto"/>
-                        
                     </button>
-                    <button title={newsData?.currentDissLikeCount}
-                    className={`
+
+                    <button title={`دیسلایک: ${newsData?.currentDissLikeCount ?? 0}`}
+                        className="
                             w-9 h-9 sm:w-10 sm:h-10 
                             rounded-full border border-gray-200 
                             flex items-center justify-center 
-                            ${newsData?.currentDissLikeCount ? "bg-[#1f4a69]" : "bg-[#a7a7a7]"}
-                        `}>
+                            bg-[#a7a7a7]
+                        "
+                    >
                         <img src={dislikeIcon} alt="دیسلایک" className="w-5 h-5 m-auto"/>
                     </button>
                 </div>

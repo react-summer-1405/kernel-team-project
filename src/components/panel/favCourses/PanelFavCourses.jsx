@@ -1,22 +1,22 @@
 import { useState } from "react"
+import { useQuery } from "@tanstack/react-query"
 import { PanelSearchFilter } from "../common/searchFilter/PanelSearchFilter"
 import { PanelDateFilter } from "../common/dateFilter/PanelDateFilter"
 import { PanelFilterBox } from "../common/filterBox/PanelFilterBox"
 import { ListsPagination } from "../../common/pagination/ListsPagination"
 import { favCoursesGrid } from "../common/listGrid/listGrid"
 import { PanelFavCourseRow } from "../../panel/favCourses/PanelFavCourseRow"
+import { Loading } from "../../common/loading/Loading"
+import { getMyFavoriteCourses } from "../../../services/api/get-data/GetMyFavoriteCourses"
 
 const PanelFavCourses = () => {
 
-    const [courseList] = useState([
-        {id:1, title:"ری‌اکت جی‌اس", teachers:"محسن اسفندیاری،...", date:"25 اردیبهشت 1403", cost:1800000},
-        {id:2, title:"ری‌اکت جی‌اس", teachers:"محسن اسفندیاری،...", date:"25 اردیبهشت 1403", cost:1800000},
-        {id:3, title:"ری‌اکت جی‌اس", teachers:"محسن اسفندیاری،...", date:"25 اردیبهشت 1403", cost:1800000},
-        {id:4, title:"ری‌اکت جی‌اس", teachers:"محسن اسفندیاری،...", date:"25 اردیبهشت 1403", cost:1800000},
-        {id:5, title:"ری‌اکت جی‌اس", teachers:"محسن اسفندیاری،...", date:"25 اردیبهشت 1403", cost:1800000},
-        {id:6, title:"ری‌اکت جی‌اس", teachers:"محسن اسفندیاری،...", date:"25 اردیبهشت 1403", cost:1800000},
-        {id:7, title:"ری‌اکت جی‌اس", teachers:"محسن اسفندیاری،...", date:"25 اردیبهشت 1403", cost:1800000},
-    ])
+    const { data, isPending, isError } = useQuery({
+        queryKey: ["favCourses"],
+        queryFn: getMyFavoriteCourses,
+    })
+
+    const courseList = data?.favoriteCourseDto ?? []
 
     const perPage = 5
     const [pageNumber, setPageNumber] = useState(0)
@@ -51,10 +51,8 @@ const PanelFavCourses = () => {
                     </div>
                 </PanelFilterBox>
 
-                {/* white card */}
                 <div className="w-full bg-white dark:bg-gray-900 rounded-2xl p-3 lg:p-4 mt-5">
 
-                    {/* list guide (desktop only) */}
                     <div
                         className={`
                             hidden
@@ -72,14 +70,20 @@ const PanelFavCourses = () => {
                         <div></div>
                     </div>
 
-                    {/* list */}
                     <div className="flex flex-col gap-3 lg:gap-2 lg:mt-4">
-                        {currentCourses?.map((item) => (
-                            <PanelFavCourseRow key={item.id} course={item}/>
-                        ))}
+                        {isPending ? (
+                            <Loading />
+                        ) : isError ? (
+                            <p className="text-3xl text-(--color-danger) mx-auto my-20 w-fit">مشکلی پیش آمده است</p>
+                        ) : currentCourses.length === 0 ? (
+                            <p className="text-lg text-(--color-body) mx-auto my-20 w-fit">هنوز دوره‌ای به علاقه‌مندی‌ها اضافه نکرده‌اید</p>
+                        ) : (
+                            currentCourses.map((item) => (
+                                <PanelFavCourseRow key={item.id} course={item}/>
+                            ))
+                        )}
                     </div>
 
-                    {/* pagination */}
                     <div className="flex justify-center">
                         <ListsPagination pageCount={pageCount} handlePageClick={handlePageClick} />
                     </div>
