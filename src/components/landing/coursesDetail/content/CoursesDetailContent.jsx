@@ -12,7 +12,7 @@ export const CoursesDetailContent = ({coursesData}) => {
         mutationFn: addCourseRate,
         onSuccess: () => {
             toast.success("امتیاز شما با موفقیت ثبت شد")
-            queryClient.invalidateQueries({ queryKey: ["coursesList"] })
+            queryClient.invalidateQueries({ queryKey: ["coursesDetail"] })
         },
         onError: (error) => {
             toast.error("مشکلی پیش آمده " + error.message)

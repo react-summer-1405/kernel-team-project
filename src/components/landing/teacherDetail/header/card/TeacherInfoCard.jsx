@@ -1,8 +1,8 @@
-import defaultTeacher from "../../../../../assets/pictures/teacher/BG.png"
 import instagramIcon from "../../../../../assets/icons/teacher/8.svg"
 import linkedinIcon from "../../../../../assets/icons/teacher/LinkedIn Icon.svg"
 import twitterIcon from "../../../../../assets/icons/teacher/Twitter Logo.svg"
 import facebookIcon from "../../../../../assets/icons/teacher/facebook-logo 1.svg"
+import teacherIcon from "../../../../../assets/pictures/home/teacher-svgrepo-com.svg"
 
 const TeacherInfoCard = ({teacherInfo}) => {
 
@@ -36,7 +36,7 @@ const TeacherInfoCard = ({teacherInfo}) => {
         <div className="w-90 shrink-0 flex flex-col items-center gap-5 p-6 rounded-3xl shadow-lg bg-(--color-background) dark:bg-(--color-body2)">
 
             <img 
-                src={pictureAddress ? pictureAddress : defaultTeacher} 
+                src={pictureAddress ? pictureAddress : teacherIcon} 
                 className="w-38 h-38 rounded-full object-cover"
             />
 

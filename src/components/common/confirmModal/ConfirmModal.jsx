@@ -2,7 +2,10 @@
 const ConfirmModal = (props) => {
 
     const {
-        exitBlocker ,
+        exitBlocker = undefined ,
+        showModal = undefined ,
+        handleConfirm ,
+        handleCancel ,
         icon , 
         question , 
         note , 
@@ -14,7 +17,7 @@ const ConfirmModal = (props) => {
             className={`
                 fixed left-1/2 
                 -translate-x-1/2 translate-y-1/2
-                ${exitBlocker.state === "blocked" ? "bottom-1/2" : "-bottom-1/2"}
+                ${exitBlocker?.state === "blocked" ? "bottom-1/2" : showModal ? "bottom-1/2" : "-bottom-1/2"}
                 w-100 h-90 transition-all duration-500
                 bg-white shadow-[0_0_30px_#777] p-9 
                 flex flex-col items-center justify-between 
@@ -40,7 +43,7 @@ const ConfirmModal = (props) => {
             <div className="flex items-center justify-between text-2xl w-full">
 
                 <button 
-                    onClick={() => exitBlocker.proceed()}
+                    onClick={handleConfirm}
                     className="
                         py-4 px-6 rounded-4xl 
                         bg-(--color-danger) hover:bg-(--color-danger2) 
@@ -53,7 +56,7 @@ const ConfirmModal = (props) => {
                 </button>
 
                 <button 
-                    onClick={() => exitBlocker.reset()}
+                    onClick={handleCancel}
                     className="
                         py-4 px-6 rounded-4xl 
                         bg-(--color-background3) hover:bg-(--color-body3) 
