@@ -36,7 +36,7 @@ export const CoursesDetailHeader = ({coursesData}) => {
         onSuccess: () => {
             setShowModal(true)
             queryClient.invalidateQueries({ queryKey: ["courseReserve"] })
-            queryClient.invalidateQueries({ queryKey: ["coursesList"] })
+            queryClient.invalidateQueries({ queryKey: ["coursesDetail"] })
         },
         onError: (error) => {
             toast.error("مشکلی پیش آمده " + error.message)
@@ -53,7 +53,7 @@ export const CoursesDetailHeader = ({coursesData}) => {
         mutationFn: addCourseLike,
         onSuccess: () => {
             toast("دوره را پسندیدی", { icon: "👍", style: toastStyle })
-            queryClient.invalidateQueries({ queryKey: ["coursesList"] })
+            queryClient.invalidateQueries({ queryKey: ["coursesDetail"] })
         },
         onError: (error) => {
             toast.error("مشکلی پیش آمده " + error.message)
@@ -64,7 +64,7 @@ export const CoursesDetailHeader = ({coursesData}) => {
         mutationFn: deleteCourseLike,
         onSuccess: () => {
             toast.success("لایک شما حذف شد")
-            queryClient.invalidateQueries({ queryKey: ["coursesList"] })
+            queryClient.invalidateQueries({ queryKey: ["coursesDetail"] })
         },
         onError: (error) => {
             toast.error("مشکلی پیش آمده " + error.message)
@@ -92,7 +92,7 @@ export const CoursesDetailHeader = ({coursesData}) => {
                 icon: "👎",
                 style: { ...toastStyle, background: "#8a3b3b" },
             })
-            queryClient.invalidateQueries({ queryKey: ["coursesList"] })
+            queryClient.invalidateQueries({ queryKey: ["coursesDetail"] })
         },
         onError: (error) => {
             toast.error("مشکلی پیش آمده " + error.message)
@@ -103,7 +103,7 @@ export const CoursesDetailHeader = ({coursesData}) => {
         mutationFn: deleteCourseDisLike,
         onSuccess: () => {
             toast.success("لایک شما حذف شد")
-            queryClient.invalidateQueries({ queryKey: ["coursesList"] })
+            queryClient.invalidateQueries({ queryKey: ["coursesDetail"] })
         },
         onError: (error) => {
             toast.error("مشکلی پیش آمده " + error.message)
@@ -128,7 +128,7 @@ export const CoursesDetailHeader = ({coursesData}) => {
         mutationFn: addCourseFavorite,
         onSuccess: () => {
             toast("به علاقه‌مندی‌ها اضافه شد", { icon: "❤️", style: toastStyle })
-            queryClient.invalidateQueries({ queryKey: ["coursesList"] })
+            queryClient.invalidateQueries({ queryKey: ["coursesDetail"] })
             queryClient.invalidateQueries({ queryKey: ["favCourses"] })
         },
         onError: (error) => {
@@ -140,7 +140,7 @@ export const CoursesDetailHeader = ({coursesData}) => {
         mutationFn: deleteCourseFavorite,
         onSuccess: () => {
             toast.success("این دوره از لیست علاقه مندی های شما حذف شد")
-            queryClient.invalidateQueries({ queryKey: ["coursesList"] })
+            queryClient.invalidateQueries({ queryKey: ["coursesDetail"] })
         },
         onError: (error) => {
             toast.error("مشکلی پیش آمده " + error.message)

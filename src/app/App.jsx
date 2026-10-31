@@ -1,10 +1,14 @@
 import { RouterProvider } from 'react-router-dom';
 import '../assets/Styles/App.css'
-import router from './router/Router';
+import { getItem } from '../hooks/local-storage';
+import { privateRouter, publicRouter } from './router/Router';
 
 const App = () => {
+
+  const token = getItem("token");
+
   return (
-    <RouterProvider router={router}/>
+    <RouterProvider router={token ? privateRouter : publicRouter}/>
   )
 }
 
