@@ -4,10 +4,23 @@ import NewsDetailContent from './content/NewsDetailContent'
 import NewsDetailHeader from './header/NewsDetailHeader'
 import { useQuery } from '@tanstack/react-query'
 import { getNewsDetailPage } from '../../../services/api/get-data/GetNews'
-import { Fragment, useEffect } from 'react'
+import { Fragment, useEffect, useRef } from 'react'
 import toast from 'react-hot-toast'
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
 
 const NewsDetail = () => {
+
+    const layoutRef = useRef(null);
+
+    useGSAP(() => {
+    gsap.from(layoutRef.current, {
+    opacity: 0,
+    y: 30,
+    duration: 0.8,
+    ease: "power2.out",
+    });
+}, { scope: layoutRef });
 
     const {id}= useParams()
 
@@ -30,7 +43,7 @@ return (
         
         {isPending ?
         <div className='mx-auto my-10 w-50 h-50 rounded-full border-b-2 border-dotted animate-spin'></div> :
-        <Fragment>
+        <Fragment ref={layoutRef}>
             {/* header */}
             <NewsDetailHeader newsData={data?.detailsNewsDto}/>
 

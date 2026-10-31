@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { useQuery } from "@tanstack/react-query"
 import { PanelSearchFilter } from "../common/searchFilter/PanelSearchFilter"
 import { PanelDateFilter } from "../common/dateFilter/PanelDateFilter"
@@ -8,8 +8,21 @@ import { PanelFavNewsRow } from "./PanelFavNewsRow"
 import { favNewsGrid } from "../common/listGrid/listGrid"
 import { getMyFavoriteNews } from "../../../services/api/get-data/GetMyFavoriteNews"
 import { Loading } from "../../common/loading/Loading"
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
 
 const PanelFavNews = () => {
+
+    const layoutRef = useRef(null);
+
+    useGSAP(() => {
+    gsap.from(layoutRef.current, {
+    opacity: 0,
+    y: 30,
+    duration: 0.8,
+    ease: "power2.out",
+    });
+}, { scope: layoutRef });
 
     const { data, isPending, isError } = useQuery({
         queryKey: ["favNews"],
@@ -37,7 +50,7 @@ const PanelFavNews = () => {
     }
 
     return (
-        <div className="w-full h-fit py-4 mt-5 flex flex-col gap-5">
+        <div ref={layoutRef} className="w-full h-fit py-4 mt-5 flex flex-col gap-5">
 
             <div className="w-full lg:p-4">
 

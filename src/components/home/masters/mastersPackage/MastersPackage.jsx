@@ -2,6 +2,7 @@ import { Link } from "react-router-dom"
 import teacherIcon from "../../../../assets/pictures/home/teacher-svgrepo-com.svg"
 
 const MastersPackage = ({mastersInfo , medal , style}) => {
+
     return (
         <div className={`w-70 h-60 border-4 border-[#E4E4E4] rounded-4xl flex flex-col items-center ${style}`}>
 

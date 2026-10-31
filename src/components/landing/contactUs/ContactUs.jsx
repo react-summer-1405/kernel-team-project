@@ -1,17 +1,30 @@
-import { Fragment, useState } from "react"
+import { Fragment, useRef, useState } from "react"
 import { ContactUsHeader } from "./header/ContactUsHeader"
 import locationIcon from "../../../assets/icons/contactUs/SVG.svg"
 import phoneIcon from "../../../assets/icons/contactUs/SVG(1).svg"
 import mailIcon from "../../../assets/icons/contactUs/SVG(2).svg"
 import { ContactUsSubmitMessage } from "./submitMessage/ContactUsSubmitMessage"
 import { LocationPicker } from "../../common/locationPicker/LocationPicker"
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
 
 const ContactUs = () => {
+
+    const layoutRef = useRef(null);
+
+    useGSAP(() => {
+    gsap.from(layoutRef.current, {
+    opacity: 0,
+    y: 30,
+    duration: 0.8,
+    ease: "power2.out",
+    });
+}, { scope: layoutRef });
 
     const [coordinates] = useState([36.597748 , 53.064316])
 
     return (
-        <Fragment>
+        <Fragment ref={layoutRef}>
 
             <ContactUsHeader />
 

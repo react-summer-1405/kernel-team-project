@@ -182,7 +182,7 @@ export const CoursesDetailHeader = ({coursesData}) => {
                                     w-9 h-9 sm:w-10 sm:h-10 
                                     rounded-full border border-gray-200 
                                     flex items-center justify-center 
-                                    ${coursesData?.userFavorite ? "bg-[#1f4a69]" : "bg-[#a7a7a7]"}
+                                    
                                 `}
                             >
                                 <img src={saveIcon} alt="ذخیره" className="w-5 h-5 m-auto"/>
@@ -196,7 +196,7 @@ export const CoursesDetailHeader = ({coursesData}) => {
                                     w-9 h-9 sm:w-10 sm:h-10 
                                     rounded-full border border-gray-200 
                                     flex items-center justify-center 
-                                    ${coursesData?.userIsLiked ? "bg-[#1f4a69]" : "bg-[#a7a7a7]"}
+                                    
                                 `}
                             >
                                 <img src={likeIcon} alt="لایک" className="w-5 h-5 m-auto"/>
@@ -210,7 +210,7 @@ export const CoursesDetailHeader = ({coursesData}) => {
                                     w-9 h-9 sm:w-10 sm:h-10 
                                     rounded-full border border-gray-200 
                                     flex items-center justify-center 
-                                    ${coursesData?.userIsDissLike ? "bg-[#1f4a69]" : "bg-[#a7a7a7]"}
+                                    
                                 `}
                             >
                                 <img src={dislikeIcon} alt="دیسلایک" className="w-5 h-5 m-auto"/>

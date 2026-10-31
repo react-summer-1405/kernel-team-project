@@ -3,8 +3,23 @@ import { useQuery } from "@tanstack/react-query"
 import { getTeacherDetails } from "../../../services/api/get-data/GetTeacherDetails"
 import { TeacherDetailHeader } from "./header/TeacherDetailHeader"
 import { TeacherDetailCourses } from "./courses/TeacherDetailCourses"
+import { useRef } from "react"
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+
 
 const TeacherDetail = () => {
+
+    const layoutRef = useRef(null);
+
+    useGSAP(() => {
+    gsap.from(layoutRef.current, {
+    opacity: 0,
+    y: 30,
+    duration: 0.8,
+    ease: "power2.out",
+    });
+}, { scope: layoutRef });
 
     const {id} = useParams()
 
@@ -32,7 +47,7 @@ const TeacherDetail = () => {
     }
 
     return (
-        <div>
+        <div ref={layoutRef}>
 
             {/* header */}
             <TeacherDetailHeader teacherInfo={teacherInfo}/>

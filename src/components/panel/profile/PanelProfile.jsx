@@ -4,13 +4,27 @@ import { ProfileUserInfo } from "./userInfo/ProfileUserInfo"
 import { ProfileNavigates } from "./navigates/ProfileNavigates"
 import { useSelector } from "react-redux"
 import userIcon from "../../../assets/icons/panel/user-circle-svgrepo-com.svg"
+import { useRef } from "react"
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
 
 const PanelProfile = () => {
+
+    const layoutRef = useRef(null);
+
+    useGSAP(() => {
+    gsap.from(layoutRef.current, {
+    opacity: 0,
+    y: 30,
+    duration: 0.8,
+    ease: "power2.out",
+    });
+}, { scope: layoutRef });
 
     const userInfo = useSelector((state) => state.profileInfo?.userInfo)
 
     return (
-        <div className="pt-30 bg-(--color-primary) w-full h-fit rounded-2xl mt-5 shadow-lg overflow-hidden">
+        <div ref={layoutRef} className="pt-30 bg-(--color-primary) w-full h-fit rounded-2xl mt-5 shadow-lg overflow-hidden">
             <div className="w-full py-4 bg-white dark:bg-gray-800 flex flex-col gap-5">
                 
                 {/* profile pic */}

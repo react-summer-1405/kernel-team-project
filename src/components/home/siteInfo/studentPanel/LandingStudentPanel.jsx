@@ -7,7 +7,7 @@ const LandingStudentPanel = () => {
     return (
         <div 
             onClick={() => navigate("/panel/dashboard")}
-            className="w-150 h-82 border-2 border-[#E4E4E4] rounded-4xl relative overflow-hidden cursor-pointer"
+            className="w-120 h-82 border-2 border-[#E4E4E4] rounded-4xl relative overflow-hidden cursor-pointer"
         >
 
             <div className="w-[90%] mx-auto mt-5">

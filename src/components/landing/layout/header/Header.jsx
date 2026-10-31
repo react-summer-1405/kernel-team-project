@@ -15,7 +15,7 @@ const Header = () => {
 
                 {/* note */}
                 <div className="text-[#3772FF] text-lg font-bold hidden lg:block">
-                    آکادمی کدنویسی بحر 
+                    آکادمی کدنویسی دکتر بحر 
                 </div>
             </div>
 
