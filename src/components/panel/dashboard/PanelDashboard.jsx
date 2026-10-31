@@ -15,7 +15,9 @@ const PanelDashboard = () => {
             <PanelDashboardUpperPart userFName={userIInfo?.fName}  gender={userIInfo?.gender}/>
 
             {/* comment date and process */}
-            {userIInfo && <PanelDashboardMiddlePart profileCompletionPercentage={userIInfo?.profileCompletionPercentage}/>}
+            {userIInfo?.profileCompletionPercentage && 
+                <PanelDashboardMiddlePart profileCompletionPercentage={userIInfo?.profileCompletionPercentage}/>
+            }
 
             {/* courses list */}
             <PanelDashboardBottomPart />

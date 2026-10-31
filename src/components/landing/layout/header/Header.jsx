@@ -5,6 +5,8 @@ import { AuthAndDark } from "./authAndDark/AuthAndDark"
 
 const Header = () => {
 
+    
+
     return (
         <div className="lg:w-[95%] md:w-[97%] w-full h-fit lg:mx-auto py-[1%] flex justify-between items-center relative" dir="rtl">
             {/* logo */}

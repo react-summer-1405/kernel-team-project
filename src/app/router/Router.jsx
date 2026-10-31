@@ -31,7 +31,8 @@ import { MyReserveCoursesPage } from "../../pages/panel/myReserveCourses/myReser
 import { TeachersPage } from "../../pages/teachers/TeachersPage"
 import { TeacherDetailPage } from "../../pages/teacherDetail/TeacherDetailPage"
 
-const router = createBrowserRouter([
+// public
+export const publicRouter = createBrowserRouter([
     {
         path: "/",
         element: <LandingLayoutPage />,
@@ -43,7 +44,6 @@ const router = createBrowserRouter([
             {path: "/news/:id" , element: <NewsDetailPage />},
             {path: "/teachers" , element: <TeachersPage />},
             {path: "/teachers/:id" , element: <TeacherDetailPage />},
-            {path: "/courses/:id" , element: <CoursesDetailPage />},
             {path: "/aboutUs" , element: <AboutUsPage />},
             {path: "/contactUs" , element: <ContactUsPage />},
         ]
@@ -59,6 +59,27 @@ const router = createBrowserRouter([
             { path: "/auth/register/step03", element: <RegisterStep03Page /> },
             { path: "/auth/forgetPassword", element: <ForgetPassStep01page /> },
             { path: "/auth/forgetPassword/step02", element: <ForgetPassStep02page /> },
+        ]
+    },
+    {path:"*" , element:<NotFoundPage />}
+])
+
+
+// private
+export const privateRouter = createBrowserRouter([
+    {
+        path: "/",
+        element: <LandingLayoutPage />,
+        children: [
+            {path: "/" , element: <HomePage />},
+            {path: "/courses" , element: <CoursesPage />},
+            {path: "/courses/:id" , element: <CoursesDetailPage />},
+            {path: "/news" , element: <NewsPage />},
+            {path: "/news/:id" , element: <NewsDetailPage />},
+            {path: "/teachers" , element: <TeachersPage />},
+            {path: "/teachers/:id" , element: <TeacherDetailPage />},
+            {path: "/aboutUs" , element: <AboutUsPage />},
+            {path: "/contactUs" , element: <ContactUsPage />},
         ]
     },
     {
@@ -85,5 +106,3 @@ const router = createBrowserRouter([
     },
     {path:"*" , element:<NotFoundPage />}
 ])
-
-export default router
