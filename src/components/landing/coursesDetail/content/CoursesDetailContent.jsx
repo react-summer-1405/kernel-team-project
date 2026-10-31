@@ -17,7 +17,6 @@ export const CoursesDetailContent = ({coursesData}) => {
 
             <p> {coursesData?.describe} </p>
 
-            {/* امتیاز */}
             <div dir='rtl' className="flex items-center gap-2">
                 <div className="flex gap-1 text-yellow-400 text-lg">
                     <img src={starCircleIcon} alt='دایره امتیاز' className='w-5 h-5'/>

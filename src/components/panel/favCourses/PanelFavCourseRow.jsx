@@ -8,8 +8,7 @@ import { favCoursesGrid } from "../common/listGrid/listGrid"
 import { addCourseReserve } from "../../../services/api/post-data/AddCourseReserve"
 import { deleteCourseFavorite } from "../../../services/api/delete-data/DeleteCourseFavorite"
 
-const iconBtn = "w-9 h-9 lg:w-10 lg:h-10 shrink-0 rounded-full hover:bg-(--color-background3) flex items-center justify-center cursor-pointer transition-colors"
-
+const iconBtn = "w-9 h-9 lg:w-10 lg:h-10 shrink-0 rounded-full flex items-center justify-center cursor-pointer"
 const PanelFavCourseRow = ({course}) => {
 
     const {

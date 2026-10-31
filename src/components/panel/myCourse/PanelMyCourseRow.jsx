@@ -2,8 +2,7 @@ import viewIcon from "../../../assets/icons/panel/FavCourse-FavNews/view-stroke-
 import moneyIcon from "../../../assets/icons/panel/FavCourse-FavNews/money-add-02-stroke-rounded (1) 2.svg"
 import { gridCols } from "./myCourseGrid"
 
-const iconBtn = "w-9 h-9 lg:w-10 lg:h-10 shrink-0 rounded-full hover:bg-(--color-background3) flex items-center justify-center cursor-pointer transition-colors"
-
+const iconBtn = "w-9 h-9 lg:w-10 lg:h-10 shrink-0 rounded-full flex items-center justify-center cursor-pointer"
 const PanelMyCourseRow = ({course}) => {
 
     const {

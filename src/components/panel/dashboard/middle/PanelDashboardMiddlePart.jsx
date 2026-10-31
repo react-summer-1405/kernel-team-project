@@ -3,13 +3,29 @@ import persian from "react-date-object/calendars/persian"
 import persian_fa from "react-date-object/locales/persian_fa"
 import arrowIcon from "../../../../assets/icons/panel/dashboard/arrow-left-01-stroke-rounded 1.svg"
 import { buildStyles, CircularProgressbar } from "react-circular-progressbar"
-import { useState } from "react"
 import { Link } from "react-router-dom"
 import editIcon from "../../../../assets/icons/panel/dashboard/pencil-edit-01-stroke-rounded 2.svg"
-
+import { useEffect, useState } from "react"
 const PanelDashboardMiddlePart = ({profileCompletionPercentage}) => {
 
-    const [progress] = useState(profileCompletionPercentage)
+const progress = profileCompletionPercentage
+const [animatedValue, setAnimatedValue] = useState(0)
+
+useEffect(() => {
+    const duration = 2500
+    const startTime = performance.now()
+    let frameId
+
+    const step = (now) => {
+        const t = Math.min((now - startTime) / duration, 1) 
+        const eased = 1 - Math.pow(1 - t, 3)
+        setAnimatedValue(Math.round(eased * progress))
+        if (t < 1) frameId = requestAnimationFrame(step)
+    }
+
+    frameId = requestAnimationFrame(step)
+    return () => cancelAnimationFrame(frameId)
+    }, [progress])
 
     return (
         <div className="w-full flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 lg:gap-6">
@@ -65,13 +81,16 @@ const PanelDashboardMiddlePart = ({profileCompletionPercentage}) => {
                 </div>
 
                 {/* Percent */}
-                <CircularProgressbar 
+                <CircularProgressbar
                     styles={buildStyles({
+                        pathTransition: "none",
                         pathColor: progress == 100 ? "#3772FF" : progress > 79 ? "#DE59FF" : "#FFC619",
                         trailColor: "#F0F0F0",
                         textColor: progress == 100 ? "#3772FF" : progress > 79 ? "#DE59FF" : "#FFC619",
                     })}
-                    className="w-35 h-35 text-2xl" value={progress} text={`${progress}%`} 
+                    className="w-35 h-35 text-2xl"
+                    value={animatedValue}
+                    text={`${animatedValue}%`}
                 />
 
                 {/* Note */}

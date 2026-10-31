@@ -5,8 +5,7 @@ import reserveIcon from "../../../assets/icons/panel/FavCourse-FavNews/book-down
 import { favNewsGrid } from "../common/listGrid/listGrid"
 import { deleteFavoriteNews } from "../../../services/api/delete-data/DeleteFavoriteNews"
 
-const iconBtn = "w-9 h-9 lg:w-10 lg:h-10 shrink-0 rounded-full hover:bg-(--color-background3) flex items-center justify-center cursor-pointer transition-colors"
-
+const iconBtn = "w-9 h-9 lg:w-10 lg:h-10 shrink-0 rounded-full flex items-center justify-center cursor-pointer"
 const PanelFavNewsRow = ({news}) => {
 
     const {
