@@ -15,14 +15,13 @@ const NewsDetail = () => {
         Id: id ? id : undefined,
     }
     const {data , isPending , isError} = useQuery({
-            queryKey:["coursesList" , params ],
-            queryFn: () => getNewsDetailPage(params),
+        queryKey:["coursesList" , params ],
+        queryFn: () => getNewsDetailPage(params),
     })
 
     useEffect(() => {
         if (isError) return toast.error("خطایی رخ داده است")
-        console.log(data , isPending , isError )
-    }, [isPending , isError , data ,])
+    }, [isError])
     
 
 return (
@@ -38,7 +37,7 @@ return (
             <NewsDetailContent newsData={data?.detailsNewsDto}/>
 
             {/* comment */}
-            <NewsDetailComments newsData={data?.commentDtos}/>
+            <NewsDetailComments newsData={data?.detailsNewsDto}/>
         </Fragment>
         
         } 

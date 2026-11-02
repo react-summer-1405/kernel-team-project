@@ -7,3 +7,7 @@ export const addLikeNews = (NewsId) => {
 export const addDislikeNews = (NewsId) => {
     return instance.post(`/News/NewsDissLike/${NewsId}`)
 }
+
+export const addCommentLikeNews = (like , CommentId) => {
+    return instance.post(`/News/CommentLike/${CommentId}`, null, { params: { LikeType: like } })
+}

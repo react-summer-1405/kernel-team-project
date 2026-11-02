@@ -20,3 +20,7 @@ export const deleteCourseFavorite = (favoriteId) => {
 
     return instance.delete("/Course/DeleteCourseFavorite", { data: formData })
 }
+
+export const deleteCourseCommentLike = (commentId) => {
+    return instance.delete("/Course/DeleteCourseCommentLike", { params: { CourseCommandId: commentId } })
+}

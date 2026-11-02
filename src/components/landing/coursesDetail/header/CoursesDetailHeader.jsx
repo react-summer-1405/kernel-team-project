@@ -199,12 +199,12 @@ export const CoursesDetailHeader = ({coursesData}) => {
                     <div className="flex flex-col gap-2 text-sm ">
                         <div className="flex items-center gap-2 py-2">
                             <img src={calenderIcon} alt=' ناریخ شروع' className='w-5 h-5 bg-[#a7a7a7] rounded-2xl'/>
-                            <span>{handleDate(coursesData?.startTime)}</span>
+                            <span>{coursesData?.startTime && handleDate(coursesData?.startTime)}</span>
                         </div>
 
                         <div className="flex items-center gap-2 py-2">
                             <img src={calenderIcon} alt='ناریخ پایان' className='w-5 h-5 bg-[#a7a7a7] rounded-2xl'/>
-                            <span>{handleDate(coursesData?.endTime)}</span>
+                            <span>{coursesData?.endTime && handleDate(coursesData?.endTime)}</span>
                         </div>
 
                         <div className="flex items-center gap-2 py-2">

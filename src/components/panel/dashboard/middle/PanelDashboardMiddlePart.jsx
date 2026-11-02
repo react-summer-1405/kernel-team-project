@@ -3,41 +3,105 @@ import persian from "react-date-object/calendars/persian"
 import persian_fa from "react-date-object/locales/persian_fa"
 import arrowIcon from "../../../../assets/icons/panel/dashboard/arrow-left-01-stroke-rounded 1.svg"
 import { buildStyles, CircularProgressbar } from "react-circular-progressbar"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
 import editIcon from "../../../../assets/icons/panel/dashboard/pencil-edit-01-stroke-rounded 2.svg"
+import { useQuery } from "@tanstack/react-query"
+import { getMyCourseComments } from "../../../../services/api/get-data/CoursesDetail"
+import { getMyNewsComments } from "../../../../services/api/get-data/GetNews"
+import { CommentCard } from "../../../landing/coursesDetail/comments/CommentCard"
+import { NewsCommentCard } from "../../../landing/newsDetail/comments/NewsCommentCard"
 
 const PanelDashboardMiddlePart = ({profileCompletionPercentage}) => {
 
     const [progress] = useState(profileCompletionPercentage)
 
+    const [isFullScreen, setIsFullScreen] = useState(false)
+
+    const myCoursesComments = useQuery({
+        queryFn: getMyCourseComments,
+        queryKey: ["coursesList"]
+    })
+
+    useEffect(() => {
+        console.log(myCoursesComments?.data)
+    }, [myCoursesComments])
+
+
+    const myNewsComments = useQuery({
+        queryFn: getMyNewsComments,
+        queryKey: ["newsList"]
+    })
+
+    useEffect(() => {
+        console.log(myCoursesComments?.data)
+    }, [myCoursesComments])
+
     return (
         <div className="w-full flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 lg:gap-6">
             
             {/* comment */}
-            <div className="order-2 lg:order-1 w-full lg:w-150 min-h-40 lg:h-76 pb-3 lg:pb-0 bg-white dark:bg-gray-900 shadow rounded-2xl overflow-hidden">
+            <div 
+                className={`
+                    order-2 lg:order-1 w-full p-4
+                    pb-3 lg:pb-0 bg-white dark:bg-gray-900 
+                    shadow rounded-2xl overflow-hidden
+                    ${isFullScreen ? "absolute z-60 min-h-full h-fit top-0 right-0 lg:p-10" : "lg:w-150 min-h-40 lg:h-76 "}
+                `}
+            >
 
                 {/* top */}
                 <div className="text-lg flex items-center justify-between w-19/20 mx-auto mt-2">
                     نظرات‌ شما
-                    <div className="text-[15px] text-(--color-primary) cursor-pointer flex items-center">
-                        مشاهده همه 
-                        <img src={arrowIcon} className="h-5" />
+                    <div 
+                        onClick={() => setIsFullScreen(!isFullScreen)}
+                        className={`
+                            text-[15px]
+                            cursor-pointer flex items-center
+                            ${isFullScreen ? "text-(--color-danger)" : "text-(--color-primary)"}
+                        `}
+                    >
+                        {isFullScreen ? "بستن" : "مشاهده همه"}
+                        {!isFullScreen && <img src={arrowIcon} className="h-5" />}
                     </div>
                 </div>
 
                 {/* content */}
-                <div className="flex justify-between items-center gap-1 w-19/20 mx-auto">
+                <div 
+                    className={`
+                        flex justify-between items-start gap-1 
+                        w-19/20 mx-auto p-4
+                        ${isFullScreen ? "pointer-events-auto" : "pointer-events-none"}
+                    `}
+                >
                     {/* right */}
                     <div className="w-1/2 h-fit">
                         <p className="text-(--color-body)"> دوره ها </p>
-                    </div>
+                        {myCoursesComments?.isPending ? 
+                            <div className="w-8 h-8 rounded-full border-b-2 animate-spin">
 
-                    <span className="h-[85%] w-1 bg-(--color-Footer)"></span>
+                            </div> :
+                            <div className="relative flex flex-col gap-4">
+                                {myCoursesComments?.data?.myCommentsDtos?.map((comment) => (
+                                    <CommentCard isFullScreen={isFullScreen} {...comment}/>
+                                ))}
+                            </div>
+                        }
+                    </div>
 
                     {/* left */}
                     <div className="w-1/2 h-fit">
                         <p className="text-(--color-body)"> اخبار و مقالات </p>
+                        {myCoursesComments?.isPending ? 
+                            <div className="w-8 h-8 rounded-full border-b-2 animate-spin">
+
+                            </div> :
+                            <div className="relative flex flex-col gap-4">
+                                {myNewsComments?.data?.myNewsCommetDtos?.map((comment) => (
+                                    <NewsCommentCard isFullScreen={isFullScreen} {...comment}/>
+                                ))}
+                            </div>
+                        }
                     </div>
                 </div>
             </div>

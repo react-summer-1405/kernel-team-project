@@ -6,19 +6,24 @@ import { getProfileInfo } from "../../../../../services/api/get-data/GetProfileI
 import { useEffect } from "react";
 import toast from "react-hot-toast";
 import userIcon from "../../../../../assets/icons/panel/user-circle-svgrepo-com.svg"
+import { useDispatch } from "react-redux";
+import { setUserInfo } from "../../../../../hooks/redux/ProfileInfoSlice";
 
 const AuthAndDark = ({parentStyle}) => {
 
+    const dispatch = useDispatch()
+
     const token = getItem("token");
 
-    const {data , isPending , isError} = useQuery({
+    const {data , isPending , isError , } = useQuery({
         queryKey:["profileInfo"],
         queryFn:getProfileInfo,
     })
 
     useEffect(() => {
         if (isError) toast.error("خطایی در دریافت اطلاعات رخ داده است")
-    }, [isError , data])
+        if (data?.id) dispatch(setUserInfo(data))
+    }, [isError , data , dispatch])
 
     return (
         <div className={parentStyle}>
