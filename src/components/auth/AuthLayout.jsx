@@ -12,12 +12,22 @@ const AuthLayout = () => {
         !nextLocation.pathname.startsWith("/auth")
     )
 
+    const handleConfirm = () => {
+        exitBlocker.proceed()
+    }
+
+    const handleCancel = () => {
+        exitBlocker.reset()
+    }
+
     return (
         <div className="w-full min-h-screen flex flex-col md:min-h-0 md:h-fit md:flex-row md:justify-end md:items-center md:py-[5%]" dir="rtl">
 
             {/* modal */}
             <ConfirmModal 
                 exitBlocker={exitBlocker}
+                handleConfirm={handleConfirm}
+                handleCancel={handleCancel}
                 icon={modalIcon} 
                 question={"آیا از خروج خود مطمئن هستید؟"} 
                 note={"در صورت خروج از سایت اطلاعات وارد شده در این صفحه ذخیره نمیشود"} 

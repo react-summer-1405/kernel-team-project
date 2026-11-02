@@ -1,4 +1,4 @@
-import { Field } from "formik"
+import { ErrorMessage, Field } from "formik"
 import { useState } from "react"
 import eyeLight from "../../../../assets/icons/auth/view-stroke-rounded 1.svg"
 
@@ -21,6 +21,7 @@ const PanelPassField = ({fieldId , label , fieldName , holder}) => {
                 src={eyeLight}
                 className='w-[5%] absolute left-[3%] top-[55%] cursor-pointer'
             />
+            <ErrorMessage name={fieldName} className='text-red-600' component={"span"}/>
         </div>
     )
 }

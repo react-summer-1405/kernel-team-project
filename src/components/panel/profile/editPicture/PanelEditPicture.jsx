@@ -1,19 +1,30 @@
 import { UsersPicturePack } from "./UsersPicturePack"
-import handPic from "../../../../assets/pictures/panel/Hand.svg"
-import FrogPic from "../../../../assets/pictures/panel/Froge – 02.svg"
-import LadyPic from "../../../../assets/pictures/panel/Lady.svg"
-import duckPic from "../../../../assets/pictures/panel/Smeed – 02.svg"
+// import handPic from "../../../../assets/pictures/panel/Hand.svg"
+// import FrogPic from "../../../../assets/pictures/panel/Froge – 02.svg"
+// import LadyPic from "../../../../assets/pictures/panel/Lady.svg"
+// import duckPic from "../../../../assets/pictures/panel/Smeed – 02.svg"
 import imageAddOcon from "../../../../assets/icons/panel/image-add-02-stroke-rounded 1.svg"
-import { useState } from "react"
+// import { useState } from "react"
+import { useSelector } from "react-redux"
+import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { useEffect } from "react"
+import toast from "react-hot-toast"
+import { addProfileImage } from "../../../../services/api/post-data/AddProfileImage"
 
 const PanelEditPicture = () => {
 
-    const [userPictures , setUserPictures] = useState([
-        {id:1 , imgSrc:handPic , isSet:true},
-        {id:2 , imgSrc:FrogPic , isSet:false},
-        {id:3 , imgSrc:LadyPic , isSet:false},
-        {id:4 , imgSrc:duckPic , isSet:false},
-    ])
+    const userInfo = useSelector((state) => state.profileInfo?.userInfo)
+
+    const queryClient = useQueryClient()
+
+    const {mutate , isPending , isError , error , isSuccess} = useMutation({
+        mutationFn: addProfileImage,
+        onSuccess: () => {
+            queryClient.invalidateQueries({
+                queryKey:["profileInfo"]
+            })
+        }
+    })
 
     const handlePicture = (e) => {
 
@@ -21,18 +32,22 @@ const PanelEditPicture = () => {
 
         if (!file) return
 
-        const setNewImage = {
-            id: Date.now() , 
-            imgSrc: URL.createObjectURL(file) , 
-            isSet: false ,
-        }
+        const formData = new FormData()
 
-        setUserPictures((prev) => [...prev , setNewImage])
+        formData.append("formFile" , file)
+
+        mutate(formData)
     }
+
+    useEffect(() => {
+        if (isPending) toast("در حال بار گذاری")
+        else if (isSuccess) toast.success("عکس شما با موفقیت اضافه شد")
+        else if (isError) toast.error("مشکلی پیش آمده" + error.message)
+    }, [isPending , isError , error , isSuccess])
 
     return (
         <div className="w-full h-fit flex flex-wrap items-center gap-5">
-            {userPictures?.map((item) => (
+            {userInfo?.userPicture?.map((item) => (
                 <UsersPicturePack key={item?.id} picture={item}/>
             ))}
 

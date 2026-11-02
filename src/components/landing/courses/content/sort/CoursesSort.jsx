@@ -94,7 +94,16 @@ const CoursesSort = ({coursesStyleType , setCoursesStyleType}) => {
             </button>}
 
             {/* search */}
-            <div className="keep-visible md:hidden flex items-center w-fit h-8 rounded-lg -mt-2">
+            <div 
+                className={`
+                    keep-visible md:hidden 
+                    flex items-center 
+                    w-fit h-8 rounded-lg -mt-2 
+                    dark:text-(--color-body) 
+                    ${searchIsActive && "shadow"} 
+                    transition-shadow duration-400
+                `}
+            >
                 <input 
                     type="search" 
                     name="searchQuery" 
@@ -102,14 +111,22 @@ const CoursesSort = ({coursesStyleType , setCoursesStyleType}) => {
                     onChange={(e) => dispatch(setSearchValue(e.target.value))}
                     placeholder=" جست جو کنید ... "
                     className={`
-                        bg-(--color-background2) dark:bg-(--color-squareFooter2) transition-all
-                        ${searchIsActive ? "w-full" : "w-0"} md:h-12 h-full rounded-r-lg indent-5 md:text-[15px] text-[12px]
+                        bg-white dark:bg-(--color-squareFooter2) 
+                        transition-all duration-400
+                        ${searchIsActive ? "w-full" : "w-0"} 
+                        md:h-12 h-full rounded-r-lg 
+                        indent-5 md:text-[15px] text-[12px]
                     `}
                 />
                 <img 
                     onClick={() => setSearchIsActive(!searchIsActive)}
                     src={searchIconLight} 
-                    className={`h-full px-0.5 py-1 ${searchIsActive ? "shadow-[-2px_0_1px_#efefef]" : "shadow-none"} rounded-l-lg cursor-pointer`}
+                    className={`
+                            h-full px-1 py-1 
+                            ${searchIsActive ? "bg-(--color-primary)" : "bg-transparent"} 
+                            rounded-l-lg cursor-pointer
+                            transition-colors duration-400
+                        `}
                 />
             </div>
         </div>

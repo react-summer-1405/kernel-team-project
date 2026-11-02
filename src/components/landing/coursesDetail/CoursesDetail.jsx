@@ -23,8 +23,8 @@ const CoursesDetail = () => {
 
     useEffect(() => {
         if (isError) return toast.error("خطایی رخ داده است")
-        console.log(data , isPending , isError )
-    }, [isPending , isError , data ,])
+        console.log(data , isPending , isError)
+    }, [isPending , isError , data])
     
 
 return (

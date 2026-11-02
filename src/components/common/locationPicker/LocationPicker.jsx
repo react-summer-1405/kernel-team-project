@@ -28,9 +28,9 @@ const MapController = ({position}) => {
     return null
 }
 
-const LocationPicker = ({setLocation = undefined , isAbsolute = false}) => {
+const LocationPicker = ({setLocation = undefined , isAbsolute = false , coordinates , userInfo = undefined}) => {
 
-    const [position, setPosition] = useState([35.6892 , 51.389])
+    const [position, setPosition] = useState(coordinates)
 
     const [selected, setSelected] = useState(null)
 
@@ -103,6 +103,8 @@ const LocationPicker = ({setLocation = undefined , isAbsolute = false}) => {
                 {selected && <Marker position={selected}/>}
 
                 {isAbsolute && <Marker position={position}/>}
+
+                {userInfo?.latitude && <Marker position={position}/>}
             </MapContainer>
         </div>
     )

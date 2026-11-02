@@ -1,4 +1,4 @@
-import { Fragment } from "react"
+import { Fragment, useState } from "react"
 import { ContactUsHeader } from "./header/ContactUsHeader"
 import locationIcon from "../../../assets/icons/contactUs/SVG.svg"
 import phoneIcon from "../../../assets/icons/contactUs/SVG(1).svg"
@@ -7,6 +7,9 @@ import { ContactUsSubmitMessage } from "./submitMessage/ContactUsSubmitMessage"
 import { LocationPicker } from "../../common/locationPicker/LocationPicker"
 
 const ContactUs = () => {
+
+    const [coordinates] = useState([36.597748 , 53.064316])
+
     return (
         <Fragment>
 
@@ -51,7 +54,7 @@ const ContactUs = () => {
 
             {/* map */}
             <div className="p-10 mx-auto xl:w-380 w-full">
-                <LocationPicker isAbsolute={true}/>
+                <LocationPicker isAbsolute={true} coordinates={coordinates}/>
             </div>
         </Fragment>
     )

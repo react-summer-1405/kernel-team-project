@@ -3,7 +3,7 @@ import arrowIcon from "../../../../assets/icons/home/arrow-up-left-01-stroke-rou
 
 const LandingAboutSiteInfo = ({landingReport , isPending}) => {
     return (
-        <div className="w-78 h-82 border-4 border-[#E4E4E4] rounded-4xl relative flex flex-col justify-between">
+        <div className="w-78 h-82 border-2 border-[#E4E4E4] rounded-4xl relative flex flex-col justify-between">
 
             <h1 className="text-2xl w-[46%] mt-3 mr-5">
                 درباره ما بیشتر بخوانید

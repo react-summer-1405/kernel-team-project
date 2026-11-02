@@ -1,13 +1,26 @@
 import { useNavigate } from "react-router-dom"
 import panelPic from "../../../../assets/pictures/home/Frame.svg"
+import { getItem } from "../../../../hooks/local-storage/Index";
+import toast from "react-hot-toast";
 const LandingStudentPanel = () => {
 
     const navigate = useNavigate()
 
+    const token = getItem("token");
+
+    const handlePanel = () => {
+        if (token) {
+            navigate("/panel/dashboard")
+        }
+        else {
+            toast("برای دسترسی به این پخش ابتدا لاگین کنید")
+        }
+    }
+
     return (
         <div 
-            onClick={() => navigate("/panel/dashboard")}
-            className="w-150 h-82 border-4 border-[#E4E4E4] rounded-4xl relative overflow-hidden cursor-pointer"
+            onClick={handlePanel}
+            className="w-150 h-82 border-2 border-[#E4E4E4] rounded-4xl relative overflow-hidden cursor-pointer"
         >
 
             <div className="w-[90%] mx-auto mt-5">

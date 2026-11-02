@@ -37,7 +37,7 @@ const MastersPackage = ({mastersInfo , medal , style}) => {
             </span>
 
             <Link 
-                to={mastersInfo?.linkdinProfileLink} 
+                to={`/teachers/${mastersInfo?.teacherId}`}
                 className="
                     w-[90%] h-7 mt-2.5 
                     flex justify-center items-center 

@@ -13,14 +13,14 @@ const PanelSecurityCheckField = () => {
             <Field 
                 type="checkbox" 
                 id='activeVerification' 
-                name='twoStepVerification' 
+                name='twoStepAuth' 
                 className="
                     w-5 h-5 appearance-none cursor-pointer
                     rounded-md border border-[#ccc] bg-[#eee] 
                     checked:border-blue-600 checked:bg-blue-600
                     "
                 style={{
-                    backgroundImage:values.twoStepVerification && `url("${checkIcon}")`,
+                    backgroundImage:values.twoStepAuth && `url("${checkIcon}")`,
                     backgroundSize:"cover",
                     backgroundPosition:"center"
                 }}

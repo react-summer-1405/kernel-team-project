@@ -26,19 +26,26 @@ import { PanelFavNewsPage } from "../../pages/panel/myFavNews/PanelFavNewsPage"
 import { PanelSecurityPage } from "../../pages/panel/security/PanelSecurityPage"
 import { AboutUsPage } from "../../pages/aboutUs/AboutUsPage"
 import { ContactUsPage } from "../../pages/contactUs/ContactUsPage"
+import { MyCoursePage } from "../../pages/panel/MyCourse/MyCoursePage"
+import { MyReserveCoursesPage } from "../../pages/panel/myReserveCourses/myReserveCoursesPage"
+import { TeachersPage } from "../../pages/teachers/TeachersPage"
+import { TeacherDetailPage } from "../../pages/teacherDetail/TeacherDetailPage"
 
-const router = createBrowserRouter([
+// public
+export const publicRouter = createBrowserRouter([
     {
         path: "/",
         element: <LandingLayoutPage />,
         children: [
             {path: "/" , element: <HomePage />},
             {path: "/courses" , element: <CoursesPage />},
+            {path: "/courses/:id" , element: <CoursesDetailPage />},
             {path: "/news" , element: <NewsPage />},
             {path: "/news/:id" , element: <NewsDetailPage />},
+            {path: "/teachers" , element: <TeachersPage />},
+            {path: "/teachers/:id" , element: <TeacherDetailPage />},
             {path: "/aboutUs" , element: <AboutUsPage />},
             {path: "/contactUs" , element: <ContactUsPage />},
-            {path: "/courses/:id" , element: <CoursesDetailPage />},
         ]
     },
     {
@@ -54,6 +61,27 @@ const router = createBrowserRouter([
             { path: "/auth/forgetPassword/step02", element: <ForgetPassStep02page /> },
         ]
     },
+    {path:"*" , element:<NotFoundPage />}
+])
+
+
+// private
+export const privateRouter = createBrowserRouter([
+    {
+        path: "/",
+        element: <LandingLayoutPage />,
+        children: [
+            {path: "/" , element: <HomePage />},
+            {path: "/courses" , element: <CoursesPage />},
+            {path: "/courses/:id" , element: <CoursesDetailPage />},
+            {path: "/news" , element: <NewsPage />},
+            {path: "/news/:id" , element: <NewsDetailPage />},
+            {path: "/teachers" , element: <TeachersPage />},
+            {path: "/teachers/:id" , element: <TeacherDetailPage />},
+            {path: "/aboutUs" , element: <AboutUsPage />},
+            {path: "/contactUs" , element: <ContactUsPage />},
+        ]
+    },
     {
         path: "/panel",
         element: <PanelLayoutPage />,
@@ -61,6 +89,8 @@ const router = createBrowserRouter([
             { path: "/panel/dashboard", element: <PanelDashboardPage /> },
             { path: "/panel/myFavCourses", element: <PanelFavCoursesPage /> },
             { path: "/panel/myFavNews", element: <PanelFavNewsPage /> },
+            { path: "/panel/myCourses", element: <MyCoursePage /> },
+            { path: "/panel/myReserveCourses", element: <MyReserveCoursesPage /> },
             { 
                 path: "/panel/profile", 
                 element: <PanelProfilePage />,
@@ -76,5 +106,3 @@ const router = createBrowserRouter([
     },
     {path:"*" , element:<NotFoundPage />}
 ])
-
-export default router

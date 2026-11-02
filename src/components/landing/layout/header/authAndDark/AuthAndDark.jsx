@@ -1,7 +1,30 @@
 import { Link } from "react-router-dom"
 import { DarkModeBtn } from "./DarkModeBtn"
+import { getItem } from "../../../../../hooks/local-storage/Index";
+import { useQuery } from "@tanstack/react-query";
+import { getProfileInfo } from "../../../../../services/api/get-data/GetProfileInfo";
+import { useEffect } from "react";
+import toast from "react-hot-toast";
+import userIcon from "../../../../../assets/icons/panel/user-circle-svgrepo-com.svg"
+import { useDispatch } from "react-redux";
+import { setUserInfo } from "../../../../../hooks/redux/ProfileInfoSlice";
 
 const AuthAndDark = ({parentStyle}) => {
+
+    const dispatch = useDispatch()
+
+    const token = getItem("token");
+
+    const {data , isPending , isError , } = useQuery({
+        queryKey:["profileInfo"],
+        queryFn:getProfileInfo,
+    })
+
+    useEffect(() => {
+        if (isError) toast.error("خطایی در دریافت اطلاعات رخ داده است")
+        if (data?.id) dispatch(setUserInfo(data))
+    }, [isError , data , dispatch])
+
     return (
         <div className={parentStyle}>
 
@@ -9,8 +32,22 @@ const AuthAndDark = ({parentStyle}) => {
             <DarkModeBtn />
 
             {/* link to auth */}
-            <Link to={"/auth"} className="bg-[#3772FF] hover:bg-[#0651ff] transition-colors py-3 px-5 text-[#FEFDFF] rounded-4xl">
-                ورود یا ثبت نام
+            <Link 
+                to={token ? "/panel/dashboard" : "/auth"} 
+                className={`
+                    bg-(--color-primary) hover:bg-(--color-PartCard) 
+                    transition-colors ${token ? "w-12 h-12 overflow-hidden rounded-full" : "py-3 px-5 rounded-4xl" }
+                    shadow-[0px_0px_2px_#ccc] hover:shadow-[0px_0px_6px_#aaa]
+                    dark:shadow-[0px_0px_2px_#eee] dark:hover:shadow-[0px_0px_6px_#fff] 
+                    text-[#FEFDFF] flex justify-center items-center
+                `}
+            >
+                {!token ? 
+                    "ورود یا ثبت نام" :
+                    isPending ? 
+                    <div className="w-5 h-5 rounded-full border-b-2 animate-spin"></div> : 
+                    <img src={data?.currentPictureAddress == null ? userIcon : data?.currentPictureAddress} className="h-full" />
+                }
             </Link>
         </div>
     )

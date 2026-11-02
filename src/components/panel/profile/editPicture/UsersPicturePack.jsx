@@ -1,17 +1,47 @@
 import optionsIcon from "../../../../assets/icons/panel/more-vertical-circle-01-stroke-rounded 1.svg"
 import tikIcon from "../../../../assets/icons/panel/tick-03-stroke-rounded 1.svg"
-import deleteIcon from "../../../../assets/icons/panel/delete-02-stroke-rounded 1.svg"
 import checkmarkIcon from "../../../../assets/icons/panel/checkmark-circle-02-stroke-rounded 1.svg"
-import { useState } from "react"
+import { useEffect, useState } from "react"
+import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { selectProfileImage } from "../../../../services/api/post-data/AddProfileImage"
+import toast from "react-hot-toast"
+import { PanelDeleteProfilePic } from "./PanelDeleteProfilePic"
 
 const UsersPicturePack = ({picture}) => {
 
     const [optionsModal, setOptionsModal] = useState(false)
 
-    return (
-        <div className="w-60 h-60 bg-(--color-primary2) rounded-2xl flex items-end justify-center relative">
+    const queryClient = useQueryClient()
 
-            <img src={picture?.imgSrc} className="w-[70%]" />
+    const {mutate , isPending , isError , error , isSuccess} = useMutation({
+        mutationFn: selectProfileImage,
+        onSuccess: () => {
+            queryClient.invalidateQueries({
+                queryKey:["profileInfo"]
+            })
+        }
+    })
+
+    const handleImgSelect = () => {
+        const formData = new FormData()
+
+        formData.append("ImageId" , picture?.id)
+
+        mutate(formData)
+    }
+
+    useEffect(() => {
+        if (isPending) toast("در حال بار گذاری")
+        else if (isSuccess) toast.success("عکس پروفایل شما با موفقیت تغییر کرد")
+        else if (isError) toast.error("مشکلی پیش آمده" + error.message)
+    }, [isPending , isError , error , isSuccess])
+
+    return (
+        <div className="w-60 h-60 bg-(--color-primary2) rounded-2xl flex items-center justify-center relative">
+
+            <div className="w-[95%] h-[95%] rounded-2xl overflow-hidden">
+                <img src={picture?.puctureAddress} className="h-full mx-auto" />
+            </div>
 
             <div className="absolute top-1.5 right-1.5 flex items-center gap-2">
 
@@ -27,15 +57,17 @@ const UsersPicturePack = ({picture}) => {
 
                     {optionsModal && <div className="bg-white w-45 rounded-2xl absolute top-10 text-[15px] py-2 px-2 flex flex-col gap-2">
 
-                        {!picture?.isSet && <div className="pb-2 border-b border-(--color-Footer) flex gap-1 items-center cursor-pointer">
-                            <img src={checkmarkIcon} className="h-[90%]" />
-                            انتخاب عکس اصلی
-                        </div>}
+                        {!picture?.isSet && 
+                            <div 
+                                onClick={handleImgSelect}
+                                className="pb-2 border-b border-(--color-Footer) flex gap-1 items-center cursor-pointer"
+                            >
+                                <img src={checkmarkIcon} className="h-[90%]" />
+                                انتخاب عکس اصلی
+                            </div>
+                        }
 
-                        <div className="text-(--color-danger) flex gap-1 items-center cursor-pointer">
-                            <img src={deleteIcon} className="h-[90%]" />
-                            حذف عکس
-                        </div>
+                        <PanelDeleteProfilePic picId={picture?.id}/>
                     </div>}
                 </div>
 
