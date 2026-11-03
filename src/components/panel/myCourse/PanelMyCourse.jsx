@@ -60,10 +60,10 @@ const PanelMyCourse = () => {
     // payment
     const coursePaymentStepTwo = useMutation({
         mutationFn: (data) => {
-            return coursePaymentTwoStep(data?.reserveId, data?.authority)
+            return coursePaymentTwoStep(data?.reserveId, {Authority: data?.authority})
         },
         onSuccess: () => {
-            toast.success("لینک پرداخت برای شما ارسال شد")
+            toast.success("پرداخت انجام شد")
             queryClient.invalidateQueries({ queryKey: ["courseReserve" , "coursesList"] })
             sessionStorage.removeItem("reserveId")
         },
