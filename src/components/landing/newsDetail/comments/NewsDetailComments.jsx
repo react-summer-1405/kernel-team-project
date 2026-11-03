@@ -26,12 +26,12 @@ export const NewsDetailComments = ({newsData}) => {
 
     const newsComments = useQuery({
         queryFn: () => getNewsComments(params),
-        queryKey: ["newsList" , params],
+        queryKey: ["coursesList" , params],
     })
 
     useEffect(() => {
         if (newsComments.isError) return toast.error("خطایی رخ داده است" + newsComments.error.message)
-        // console.log(newsComments.data , newsComments.isPending , newsComments.isError )
+        console.log(newsComments.data , newsComments.isPending , newsComments.isError )
     }, [newsComments])
 
     const createNewsComment = useMutation({
@@ -39,7 +39,8 @@ export const NewsDetailComments = ({newsData}) => {
         onSuccess: () => {
             toast.success("نظر شما در انتظار تایید است"),
             queryClient.invalidateQueries({
-                queryKey:["newsList"]
+                
+                queryKey:["coursesList"]
             })
         },
         onError: (error) => {
@@ -95,13 +96,7 @@ export const NewsDetailComments = ({newsData}) => {
                             userId: profileInfo?.id
                         }}
                         validationSchema={validationSchema}
-                        onSubmit={(values, { resetForm }) =>
-                            createNewsComment.mutate(values, {
-                                onSuccess: (res) => {
-                                    if (res?.success !== false) resetForm()
-                                },
-                            })
-                        }
+                        onSubmit={(values) => createNewsComment?.mutate(values)}
                     >
                         <Form className="flex flex-col gap-2">
 
