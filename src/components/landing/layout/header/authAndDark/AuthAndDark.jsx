@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom"
 import { DarkModeBtn } from "./DarkModeBtn"
-import { getItem } from "../../../../../hooks/local-storage/Index";
 import { useQuery } from "@tanstack/react-query";
 import { getProfileInfo } from "../../../../../services/api/get-data/GetProfileInfo";
 import { useEffect } from "react";
@@ -9,6 +8,7 @@ import userIcon from "../../../../../assets/icons/panel/user-circle-svgrepo-com.
 import { useDispatch } from "react-redux";
 import { setUserInfo } from "../../../../../hooks/redux/ProfileInfoSlice";
 import { getCurrentPicture } from "../../../../../hooks/profile-picture/Index";
+import { getItem } from "../../../../../hooks/local-storage";
 
 const AuthAndDark = ({parentStyle}) => {
 
@@ -22,9 +22,9 @@ const AuthAndDark = ({parentStyle}) => {
     })
 
     useEffect(() => {
-        if (isError) toast.error("خطایی در دریافت اطلاعات رخ داده است")
+        // if (isError && token) toast.error("خطایی در دریافت اطلاعات رخ داده است")
         if (data?.id) dispatch(setUserInfo(data))
-    }, [isError , data , dispatch])
+    }, [isError , data , token , dispatch])
 
     return (
         <div className={parentStyle}>
