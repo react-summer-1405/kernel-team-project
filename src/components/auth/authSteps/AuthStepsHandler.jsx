@@ -49,28 +49,28 @@ const AuthStepsHandler = () => {
     const isStepThree = steps === "/auth/register/step03"
 
 
-    // style for active and not active steps
+    // style for active and not active steps  
 
     const iconStyle = {
-        active:"w-15 h-15 bg-[#3772FF]",
-        notActive:"w-10 h-10 m-2.5 bg-[#FEFDFF]"
-    }
+    active:"w-14 h-14 md:w-15 md:h-15 bg-[#3772FF]",
+    notActive:"w-10 h-10 m-2 md:m-2.5 bg-[#FEFDFF] max-md:border max-md:border-[#E4E4E4]"
+}
 
     const textStyle = {
-        active:"font-bold text-xl text-[#272727]",
-        notActive:"text-md text-[#787878]",
-        pass:"font-bold text-lg text-[#787878]"
-    }
+    active:"font-bold text-sm md:text-xl text-[#272727]",
+    notActive:"text-xs md:text-md text-[#787878]",
+    pass:"font-bold text-sm md:text-lg text-[#787878]"
+}
 
     return (
-        <div className="w-[80%] h-[50%] mx-auto flex flex-col justify-start mt-[5%]">
+        <div className="w-[88%] md:w-[80%] h-auto md:h-[50%] mx-auto flex flex-col justify-start mt-0 md:mt-[5%]">
 
             {/* step one */}
             <AuthSteps 
                 icon={stepOneIconActive}
                 stepName={
                     isLogin ? "وارد کردن شماره همراه یا ایمیل" :
-                    isRegister ? "وارد کردن شماره همراه" :
+                    isRegister ? "وارد کردن ایمیل" :
                     isForgetPassword && "وارد کردن ایمیل"
                 }  
                 iconStyle={iconStyle.active}  
@@ -79,14 +79,20 @@ const AuthStepsHandler = () => {
 
             {/* step two */}
             <AuthSteps 
+
+            
                 icon={isStepOne ? stepTwoIcon : stepTwoIconActive}
                 stepName={
-                    isLogin ? "تایید کد ارسال شده" :
-                    isRegister ? "تایید کد ارسال شده به شماره همراه" :
+                    isLogin ? <>
+                        تایید کد ارسال شده
+                        <span className="block text-xs md:hidden">( درصورتی که دو مرحله ای فعال باشد )</span>
+                    </> :
+                    isRegister ? "تایید کد ارسال شده به ایمیل" :
                     isForgetPassword && "وارد کردن رمزعبور جدید"
                 }
                 iconStyle={isStepOne ? iconStyle.notActive : iconStyle.active}
                 textStyle={isStepOne ? textStyle.notActive : isStepTwo ? textStyle.active : isStepThree && textStyle.pass}
+                
             />
 
             {/* step three */}

@@ -17,7 +17,7 @@ const Footer = () => {
     const aboutUsGuideProps = {
         title:"ما",
         firstLinkTitle:"اساتید",
-        firstLinkTo:"/masters",
+        firstLinkTo:"/teachers",
         secondLinkTitle:"درباره ما",
         secondLinkTo:"/aboutUs",
         thirdLinkTitle:"ارتباط باما",
