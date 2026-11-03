@@ -1,5 +1,5 @@
-import { useState } from "react"
-import { useQuery } from "@tanstack/react-query"
+import { useEffect, useState } from "react"
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { PanelSearchFilter } from "../common/searchFilter/PanelSearchFilter"
 import { PanelDateFilter } from "../common/dateFilter/PanelDateFilter"
 import { PanelFilterBox } from "../common/filterBox/PanelFilterBox"
@@ -8,8 +8,21 @@ import { PanelMyCourseRow } from "./PanelMyCourseRow"
 import { gridCols } from "./myCourseGrid"
 import { getMyCourses } from "../../../services/api/get-data/GetMyCourses"
 import { Loading } from "../../common/loading/Loading"
+import { useSearchParams } from "react-router-dom"
+import { coursePaymentTwoStep } from "../../../services/api/patch-data/CoursePayment"
+import toast from "react-hot-toast"
 
 const PanelMyCourse = () => {
+
+    const [searchParams] = useSearchParams()
+
+    const authority = searchParams.get("Authority")
+
+    const status = searchParams.get("Status")
+
+    const reserveId = sessionStorage.getItem("reserveId")
+
+    const queryClient = useQueryClient()
 
     const perPage = 5
     const [pageNumber, setPageNumber] = useState(0)
@@ -43,6 +56,38 @@ const PanelMyCourse = () => {
     const handleDateValue = (dates) => {
         console.log(dates)
     }
+
+    // payment
+    const coursePaymentStepTwo = useMutation({
+        mutationFn: (data) => {
+            return coursePaymentTwoStep(data?.reserveId, data?.authority)
+        },
+        onSuccess: () => {
+            toast.success("لینک پرداخت برای شما ارسال شد")
+            queryClient.invalidateQueries({ queryKey: ["courseReserve" , "coursesList"] })
+            sessionStorage.removeItem("reserveId")
+        },
+        onError: (error) => {
+            toast.error("مشکلی پیش آمده " + error.message)
+        },
+    })
+
+    useEffect(() => {
+        if (coursePaymentStepTwo?.isPending) toast("درحال بارگذاری") 
+    }, [coursePaymentStepTwo])
+    
+
+    useEffect(() => {
+        if (authority && reserveId && status === "OK") {
+            coursePaymentStepTwo?.mutate({
+                reserveId,
+                authority
+            })
+            console.log(reserveId)
+        }
+        // console.log(authority)
+    }, [reserveId , authority , status])
+    
 
     return (
         <div className="w-full h-fit py-4 mt-5 flex flex-col gap-5">
