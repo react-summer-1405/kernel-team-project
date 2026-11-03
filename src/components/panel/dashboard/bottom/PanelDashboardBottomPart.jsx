@@ -124,7 +124,7 @@ const PanelDashboardBottomPart = () => {
             {/* list */}
             <div 
                 className={`
-                ${isFullScreen ? "h-fit" : " max-h-93"}
+                ${isFullScreen ? "h-fit" : "h-fit lg:max-h-93"}
                 max-w-full
                 rounded-2xl p-0 lg:p-4 mt-3 lg:mt-0
                 flex flex-col items-center gap-0 lg:gap-2

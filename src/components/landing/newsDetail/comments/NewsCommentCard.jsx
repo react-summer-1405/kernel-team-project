@@ -55,12 +55,12 @@ const NewsCommentCard = (props) => {
 
     const commentReplies = useQuery({
         queryFn: () => getNewsReplies(params),
-        queryKey: ["coursesList" , params]
+        queryKey: ["newsReplies", params]
     })
 
     useEffect(() => {
         if (commentReplies.isError) return toast.error("خطایی رخ داده است" + commentReplies.error.message)
-        console.log(commentReplies.data , commentReplies.isPending , commentReplies.isError )
+        // console.log(commentReplies.data , commentReplies.isPending , commentReplies.isError )
     }, [commentReplies])
 
 
@@ -136,7 +136,6 @@ const NewsCommentCard = (props) => {
     return (
         <Fragment>
             <div className={`flex flex-col gap-2 ${isReply ? "pr-15" : ""}`}>
-                {/* آواتار + اسم + تاریخ */}
                 <img 
                     src={user?.currentPictureAddress == null ? userIcon : user?.currentPictureAddress} 
                     className="w-10 h-10 rounded-full bg-gray-300" 
@@ -147,11 +146,9 @@ const NewsCommentCard = (props) => {
                     <span className="text-xs text-[#787878]">{inserDate && handleDate(inserDate)}</span>
                 </div>
 
-                {/* عنوان و متن */}
                 <h3 className="font-bold pr-18">{title}</h3>
                 <p className="text-sm pr-18">{describe}</p>
 
-                {/* دکمه‌ها */}
                 <div className={`flex ${showReply && "flex-col"} items-center gap-4 pr-18 text-xs`}>
                     <button 
                         onClick={() => setShowReply(!showReply)}
@@ -238,8 +235,8 @@ const NewsCommentCard = (props) => {
                 <div className="w-10 h-10 rounded-full border-b animate-spin"></div> : (
                 <>
                 <div className="absolute right-5 top-10 w-10 h-[calc(100%-9.5rem)] border-r-2 border-b-2 border-gray-300 rounded-br-2xl" />
-                {commentReplies?.data && commentReplies?.data.map((replies) => (
-                    <RepliesCard {...replies} isReply />
+                {commentReplies?.data && commentReplies?.data.map((replies, index) => (
+                    <RepliesCard key={replies.id ?? index} {...replies} isReply />
                 ))}
                 </>
                 

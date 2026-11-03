@@ -30,7 +30,7 @@ const TeacherDetailCourses = ({teacherId}) => {
                 <h2 className="text-3xl font-[iranYekanBold]">
                     دوره های استاد
                 </h2>
-                <img src={titleLine} className="absolute bottom-4 right-0 w-[70%]" />
+                <img src={titleLine} className="absolute top-7 right-0 w-[70%]" />
             </div>
 
             {isPending && <div className="w-30 h-30 mx-auto rounded-full border-b-6 border-dotted animate-spin"></div>}

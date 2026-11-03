@@ -1,6 +1,4 @@
-
 import { useNavigate, useLocation } from "react-router-dom"
-import { useMutation } from "@tanstack/react-query"
 import { verifyMessageRequest } from "../../../services/api/post-data/Register"
 import * as Yup from "yup"
 import { TwoStepVerification } from "../twoStepVerification/TwoStepVerification"
@@ -8,6 +6,7 @@ import backIcon from "../../../assets/icons/auth/arrow-move-up-left-stroke-round
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { useRef } from "react";
+import useAuthMutation from "../../../hooks/auth-mutation/Index"
 
 const RegisterStep02 = () => {
 
@@ -22,19 +21,18 @@ const RegisterStep02 = () => {
     const location = useLocation();
     const gmail = location.state?.gmail;
 
-    const { mutate, isPending } = useMutation({
-            mutationFn: verifyMessageRequest,
-            onSuccess: (res, variables) => {
-                console.log(res);
-                
-                navigate("/auth/register/step03", {
-                    state: {
-                        gmail: gmail,
-                        PhoneNumber: variables.PhoneNumber,
-                    },
-                });
-            },
-        });
+    const { mutate, isPending, errorMessage } = useAuthMutation({
+        mutationFn: verifyMessageRequest,
+        successMessage: "ایمیل شما تایید شد",
+        onSuccess: (res, variables) => {
+            navigate("/auth/register/step03", {
+                state: {
+                    gmail: gmail,
+                    PhoneNumber: variables.PhoneNumber,
+                },
+            });
+        },
+    });
 
     const layoutRef = useRef(null);
 
@@ -79,6 +77,7 @@ const RegisterStep02 = () => {
         PhoneNumber:values.PhoneNumber,
     }),
         isPending: isPending,
+        errorMessage: errorMessage,
     }
 
     return (

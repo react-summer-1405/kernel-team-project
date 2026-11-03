@@ -20,27 +20,29 @@ const AuthSubmit = ({authProps}) => {
         buttonText,
         onSubmit,
         isPending,
+        errorMessage,
     } = authProps
 
     return (
         <Formik
             initialValues={initialValue}
             onSubmit={ (value) => {
-                console.log(value)
                 onSubmit?.(value)
             }}
             validationSchema={validationSchema}
         >
             <Form>
-                {/* code field */}
+                {errorMessage && (
+                    <div className="w-full mb-3 px-4 py-2 rounded-2xl bg-red-50 border border-red-300 text-red-600 text-sm">
+                        {errorMessage}
+                    </div>
+                )}
+
                 {codeField && <VerificationField verificationField={codeField}/>}
-                {/* first field */}
                 {firstField && <NormalField canILook={canILook1} setCanILook={setCanILook1} fieldDetails={firstField}/>}
 
-                {/* second field */}
                 {secondField && <NormalField canILook={canILook2} setCanILook={setCanILook2} fieldDetails={secondField}/>}
 
-                {/* third field */}
                 {thirdField && <CheckField />}
 
                 <button 
@@ -50,9 +52,16 @@ const AuthSubmit = ({authProps}) => {
                         w-full h-12 md:h-[14%] bg-[#3772FF] hover:bg-[#0651ff] 
                         font-bold text-sm md:text-base md:py-[2.5%] mt-6 md:mt-[5%] rounded-4xl cursor-pointer
                         text-white transition-all
+                        flex items-center justify-center gap-2
+                        disabled:opacity-70 disabled:cursor-not-allowed
                     "
                 >
-                    {buttonText}
+                    {isPending ? (
+                        <>
+                            <span className="w-5 h-5 rounded-full border-2 border-white border-t-transparent animate-spin"></span>
+                            در حال ارسال...
+                        </>
+                    ) : buttonText}
                 </button>
             </Form>
         </Formik>

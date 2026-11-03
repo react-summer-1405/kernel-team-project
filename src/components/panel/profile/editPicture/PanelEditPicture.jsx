@@ -10,6 +10,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useEffect } from "react"
 import toast from "react-hot-toast"
 import { addProfileImage } from "../../../../services/api/post-data/AddProfileImage"
+import { getCurrentPicture } from "../../../../hooks/profile-picture/Index"
 
 const PanelEditPicture = () => {
 
@@ -48,9 +49,12 @@ const PanelEditPicture = () => {
     return (
         <div className="w-full h-fit flex flex-wrap items-center gap-5">
             {userInfo?.userPicture?.map((item) => (
-                <UsersPicturePack key={item?.id} picture={item}/>
+                <UsersPicturePack
+                    key={item?.id}
+                    picture={item}
+                    isSet={item?.puctureAddress === getCurrentPicture(userInfo)}
+                />
             ))}
-
             {/* add image */}
             <label 
                 htmlFor="selectNewImage" 

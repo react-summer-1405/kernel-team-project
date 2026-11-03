@@ -14,8 +14,8 @@ const CoursesDetail = () => {
     const {id}= useParams()
 
     const params = {
-        Id: id ? id : undefined,
-    }
+    CourseId: id ? id : undefined,
+}
     const {data , isPending , isError} = useQuery({
             queryKey:["coursesList" , params ],
             queryFn: () => getCoursesFilterPage(params),
@@ -23,7 +23,7 @@ const CoursesDetail = () => {
 
     useEffect(() => {
         if (isError) return toast.error("خطایی رخ داده است")
-        console.log(data , isPending , isError)
+        // console.log(data , isPending , isError)
     }, [isPending , isError , data])
     
 

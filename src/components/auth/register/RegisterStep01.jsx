@@ -1,24 +1,24 @@
 import { Link, useNavigate  } from "react-router-dom"
 import { AuthSubmit } from "../authSubmit/AuthSubmit"
-import { useMutation } from "@tanstack/react-query";
 import { registerRequest } from "../../../services/api/post-data/Register";
 import * as Yup from "yup"
 import mailIcon from "../../../assets/icons/auth/mail-02-stroke-rounded 1.svg"
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { useRef } from "react";
+import useAuthMutation from "../../../hooks/auth-mutation/Index";
 const RegisterStep01 = () => {
 
 
     const navigate = useNavigate();
 
-    const { mutate, isPending } = useMutation({
-    mutationFn: registerRequest,
-    onSuccess: (res, variables) => {
-        console.log(res);
-        navigate("/auth/register/step02",{ state: {gmail: variables.gmail}});
-    },
-});
+    const { mutate, isPending, errorMessage } = useAuthMutation({
+        mutationFn: registerRequest,
+        successMessage: "کد تایید به ایمیل شما ارسال شد",
+        onSuccess: (res, variables) => {
+            navigate("/auth/register/step02",{ state: {gmail: variables.gmail}});
+        },
+    });
 
     const layoutRef = useRef(null);
 
@@ -57,6 +57,7 @@ const RegisterStep01 = () => {
         buttonText:"ارسال کد تایید",
         onSubmit: mutate,
         isPending: isPending,
+        errorMessage: errorMessage,
     }
 
     return (

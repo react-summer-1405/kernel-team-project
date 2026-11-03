@@ -28,7 +28,7 @@ const PanelDeleteProfilePic = ({picId}) => {
 
     useEffect(() => {
         if (isPending) toast("در حال بار گذاری")
-        else if (isSuccess) toast.success("اطلاعات شما با موفقیت انجام شد")
+        else if (isSuccess) toast.success("عکس با موفقیت حذف شد")
         else if (isError) toast.error("مشکلی پیش آمده" + error.message)
     }, [isPending , isError , error , isSuccess])
 

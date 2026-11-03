@@ -1,26 +1,26 @@
 import * as Yup from "yup"
 import { useNavigate, useLocation } from "react-router-dom"
-import { useMutation } from "@tanstack/react-query"
+import { setItem } from "../../../hooks/local-storage"
 import { loginVerifyRequest } from "../../../services/api/post-data/Login"
 import { TwoStepVerification } from "../twoStepVerification/TwoStepVerification"
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { useRef } from "react";
+import useAuthMutation from "../../../hooks/auth-mutation/Index"
 const LoginVerification = () => {
 
     const navigate = useNavigate();
     const location = useLocation();
     const phoneOrGmail = location.state?.phoneOrGmail;
 
-    const { mutate, isPending } = useMutation({
-    mutationFn: loginVerifyRequest,
-    onSuccess: (res) => {
-        console.log(res);
-    },
-    onError: (error) => {
-        console.log(error.response?.data || error.message);
-    },
-});
+    const { mutate, isPending, errorMessage } = useAuthMutation({
+        mutationFn: loginVerifyRequest,
+        successMessage: "با موفقیت وارد شدید",
+        onSuccess: (res) => {
+            setItem("token", res.token)
+            navigate("/", { state: { skipExitBlocker: true } })
+        },
+    });
 
     const layoutRef = useRef(null);
 
@@ -56,6 +56,7 @@ const LoginVerification = () => {
             phoneOrGmail: phoneOrGmail,
             }),
             isPending: isPending,
+        errorMessage: errorMessage,
         }
 
     return (

@@ -1,13 +1,13 @@
 import { Link, useLocation, useNavigate } from "react-router-dom"
 import { AuthSubmit } from "../authSubmit/AuthSubmit"
 import { useEffect, useRef, useState } from "react"
-import { useMutation } from "@tanstack/react-query"
 import { ResetPasswordRequest } from "../../../services/api/post-data/ForgetPass"
 import * as Yup from "yup"
 import mailIcon from "../../../assets/icons/auth/mail-02-stroke-rounded 1.svg"
 import passIcon from "../../../assets/icons/auth/lock-password-stroke-rounded 1.svg"
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import useAuthMutation from "../../../hooks/auth-mutation/Index"
 const ForgetPassStep02 = () => {
 
 
@@ -15,15 +15,12 @@ const ForgetPassStep02 = () => {
     const location = useLocation();
     const gmail = location.state?.email;
 
-    const { mutate, isPending } = useMutation({
-            mutationFn: ResetPasswordRequest,
-            onSuccess: (res) => {
-                console.log(res);
-                navigate("/auth");
-            },
-            onError: (error) => {
-                console.log(error.response?.data || error.message);
-            },
+    const { mutate, isPending, errorMessage } = useAuthMutation({
+        mutationFn: ResetPasswordRequest,
+        successMessage: "رمز عبور با موفقیت تغییر کرد",
+        onSuccess: () => {
+            navigate("/auth");
+        },
     });
 
     const layoutRef = useRef(null);
@@ -109,6 +106,7 @@ useGSAP(() => {
             resetValue: values.resetValue,
         }),
         isPending: isPending,
+        errorMessage: errorMessage,
     }
 
     return (

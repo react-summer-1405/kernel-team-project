@@ -1,5 +1,4 @@
 import { Form, Formik } from "formik"
-import { useMutation } from "@tanstack/react-query"
 import { VerificationField } from "../authSubmit/verificationField/VerificationField"
 import timeIcon from "../../../assets/icons/auth/time-quarter-pass-stroke-rounded 1.svg"
 import { Link } from "react-router-dom"
@@ -17,34 +16,8 @@ const TwoStepVerification = ({authProps}) => {
         buttonText,
         onSubmit,
         isPending,
-        
+        errorMessage,
     } = authProps
-
-    const verifyMutation = useMutation({
-    mutationFn: async (value) => {
-        const response = await fetch(
-            `${import.meta.env.VITE_BASE_URL}/Sign/VerifyMessage`,
-            {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify({
-                    gmail: authProps.gmail,
-                    verifyCode: value.twoStepVerification,
-                }),
-            }
-        )
-
-        const data = await response.json()
-
-        if (!response.ok) {
-            throw new Error(data.message || "تأیید کد ناموفق بود")
-        }
-
-        return data
-    },
-})
 
     return (
         <Formik
@@ -53,11 +26,12 @@ const TwoStepVerification = ({authProps}) => {
             validationSchema={validationSchema}
         >
             <Form>
-                {verifyMutation.isError && 
-                <p className="mt-3 text-red-500">
-                    {verifyMutation.error.message}
-                </p>
-                }
+                {errorMessage && (
+                    <div className="w-full mb-3 px-4 py-2 rounded-2xl bg-red-50 border border-red-300 text-red-600 text-sm">
+                        {errorMessage}
+                    </div>
+                )}
+
                 {authProps.phoneField && <NormalField fieldDetails={authProps.phoneField}/>}
                 {/* verification field */}
                 <VerificationField verificationField={verificationField}/>
@@ -69,12 +43,18 @@ const TwoStepVerification = ({authProps}) => {
                         w-full h-[14%] bg-[#3772FF] hover:bg-[#0651ff] 
                         font-bold py-[2.5%] mt-[5%] rounded-4xl cursor-pointer
                         text-white transition-all
+                        flex items-center justify-center gap-2
+                        disabled:opacity-70 disabled:cursor-not-allowed
                     "
                 >
-                    {buttonText}
+                    {isPending ? (
+                        <>
+                            <span className="w-5 h-5 rounded-full border-2 border-white border-t-transparent animate-spin"></span>
+                            در حال ارسال...
+                        </>
+                    ) : buttonText}
                 </button>
 
-                {/* under bottom */}
                 <div className="flex items-center mt-[4%]">
                         {/* the timer */}
                         <div
@@ -91,7 +71,6 @@ const TwoStepVerification = ({authProps}) => {
                         </div>
                         <div className='mr-[2%] text-[#3772FF] underline font-bold cursor-pointer'>ارسال مجدد کد</div>
 
-                    {/* link to... */}
                     {linkTo && <Link
                         to={linkTo}
                         className='

@@ -1,5 +1,4 @@
 import { Link, useNavigate  } from "react-router-dom"
-import { useMutation } from "@tanstack/react-query"
 import { forgetPasswordRequest } from "../../../services/api/post-data/ForgetPass"
 import { AuthSubmit } from "../authSubmit/AuthSubmit"
 import * as Yup from "yup"
@@ -7,6 +6,7 @@ import mailIcon from "../../../assets/icons/auth/mail-02-stroke-rounded 1.svg"
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { useRef } from "react";
+import useAuthMutation from "../../../hooks/auth-mutation/Index"
 const ForgetPassStep01 = () => {
 
     const layoutRef = useRef(null);
@@ -21,18 +21,15 @@ const ForgetPassStep01 = () => {
 }, { scope: layoutRef });
 
     const navigate = useNavigate();
-    const { mutate, isPending } = useMutation({
-    mutationFn: forgetPasswordRequest,
+    const { mutate, isPending, errorMessage } = useAuthMutation({
+        mutationFn: forgetPasswordRequest,
+        successMessage: "کد بازیابی به ایمیل شما ارسال شد",
         onSuccess: (res, variables) => {
-            console.log(res);
             navigate("/auth/forgetPassword/step02", {
                 state: { email: variables.email },
             });
         },
-            onError: (error) => {
-                console.log(error.response?.data || error.message);
-            },
-});
+    });
 
     const firstField = {
         name:"gmail",
@@ -61,6 +58,7 @@ const ForgetPassStep01 = () => {
             baseUrl: "https://localhost:5173/resetpassword",
         }),
             isPending: isPending,
+        errorMessage: errorMessage,
     }
 
     return (

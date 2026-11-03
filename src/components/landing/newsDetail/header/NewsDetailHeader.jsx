@@ -9,6 +9,7 @@ import dislikeIcon from "../../../../assets/icons/newsdetail/dislike-svgrepo-com
 import dislikeIconActive from "../../../../assets/icons/newsdetail/dislike-svgrepo-comActive.svg"
 import saveIcon from "../../../../assets/icons/newsdetail/save-add-svgrepo-com.svg"
 import saveIconActive from "../../../../assets/icons/newsdetail/save-add-svgrepo-comActive.svg"
+import defaultNewsImage from "../../../../assets/pictures/home/images (1).jpg"
 import { useEffect } from "react"
 import { deleteFavoriteNews } from "../../../../services/api/delete-data/DeleteFavoriteNews"
 import { deleteLikeNews } from "../../../../services/api/delete-data/DeleteNewsLike"
@@ -156,7 +157,17 @@ export const NewsDetailHeader = ({newsData}) => {
 
     return (
         <section className="flex flex-col-reverse lg:flex-row gap-10">
-            <div className="w-full lg:w-260 h-64 lg:h-107 rounded-3xl bg-[#4FC3FF]" />
+            <div className="w-full lg:w-260 min-w-0 h-64 lg:h-107 rounded-3xl overflow-hidden bg-[#4FC3FF]">
+                <img
+                    src={newsData?.currentImageAddress || newsData?.currentImageAddressTumb || defaultNewsImage}
+                    alt={newsData?.title}
+                    onError={(e) => {
+                        e.currentTarget.onerror = null
+                        e.currentTarget.src = defaultNewsImage
+                    }}
+                    className="w-full h-full object-cover block"
+                />
+            </div>
 
             <div dir="rtl" className="w-full lg:w-160 border-4 border-gray-200 rounded-3xl p-5 flex flex-col gap-4">
                 <h1 className="text-3xl leading-10 ">

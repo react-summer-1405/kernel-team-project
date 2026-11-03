@@ -54,7 +54,7 @@ const CommentCard = (props) => {
 
     useEffect(() => {
         if (commentReplies.isError) return toast.error("خطایی رخ داده است" + commentReplies.error.message)
-        console.log(commentReplies.data , commentReplies.isPending , commentReplies.isError )
+        // console.log(commentReplies.data , commentReplies.isPending , commentReplies.isError )
     }, [commentReplies])
 
     
@@ -94,7 +94,7 @@ const CommentCard = (props) => {
     }
 
 
-    // like
+
     const commentLike = useMutation({
         mutationFn: (params) => addCourseCommentLike(params),
         onSuccess: () => {
@@ -126,7 +126,7 @@ const CommentCard = (props) => {
     const handleLike = () => {
         if (currentUserIsLike) {
             deleteCommentLike.mutate(id)
-            console.log("first")
+            // console.log("first")
         } else {
             commentLike.mutate(id)
         }
@@ -152,7 +152,7 @@ const CommentCard = (props) => {
     const handleDislike = () => {
         if (currentUserIsDissLike) {
             // deleteCommentLike.mutate(id)
-            console.log("first")
+            // console.log("first")
         } else {
             commentDislike.mutate(id)
         }
@@ -161,18 +161,18 @@ const CommentCard = (props) => {
     return (
         <Fragment>
             <div className={`flex flex-col gap-2 ${isReply ? "pr-15" : ""}`}>
-                {/* آواتار + اسم + تاریخ */}
+
                 <img src={!pictureAddress ? userIcon : pictureAddress} className="w-10 h-10 rounded-full bg-gray-300" />
                     <div className="flex flex-col">
                         <span className="text-sm">{author}</span>
                         <span className="text-xs text-[#787878]">{handleDate(insertDate)}</span>
                     </div>
 
-                {/* عنوان و متن */}
+
                 <h3 className="font-bold pr-18">{title}</h3>
                 <p className="text-sm pr-18">{describe}</p>
 
-                {/* دکمه‌ها */}
+
                 <div className={`flex ${showReply && "flex-col"} items-center gap-4 pr-18 text-xs`}>
                     <button 
                         onClick={() => setShowReply(!showReply)}
@@ -182,7 +182,7 @@ const CommentCard = (props) => {
                         {showReply ? "بستن" : "جواب دادن"}
                     </button>
 
-                    {/* add comment */}
+
                     <div className={`w-full ${showReply ? "block h-fit" : "hidden h-0"} py-5 bg-gray-100 p-3 rounded-2xl shadow transition-all`}>
                         <Formik
                             initialValues={{
@@ -194,7 +194,6 @@ const CommentCard = (props) => {
                         >
                             <Form className="flex flex-col gap-2">
 
-                                {/* title */}
                                 <Field 
                                     name="title" 
                                     placeholder="عنوان نظر را وارد کنید" 
@@ -202,7 +201,6 @@ const CommentCard = (props) => {
                                 />
                                 <ErrorMessage name="title" className='text-red-600' component={"span"}/>
 
-                                {/* describe */}
                                 <Field 
                                     name="describe" 
                                     placeholder=" نظر خود را بنویسید"

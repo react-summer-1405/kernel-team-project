@@ -46,7 +46,7 @@ const PanelCoursesPackage = ({course}) => {
                 {/* price (desktop only) */}
                 <div className="hidden lg:flex w-50 truncate text-xl font-semibold items-end justify-end" dir="ltr">
                     <p className="text-[15px]"> تومان </p>
-                    {cost}
+                    {cost?.toLocaleString() ?? "-"}
                 </div>
 
                 <Link 

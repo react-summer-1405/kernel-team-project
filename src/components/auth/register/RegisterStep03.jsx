@@ -1,13 +1,13 @@
 import { useLocation, useNavigate } from "react-router-dom"
 import { AuthSubmit } from "../authSubmit/AuthSubmit"
 import { useEffect, useRef, useState } from "react"
-import { useMutation } from "@tanstack/react-query"
 import { register } from "../../../services/api/post-data/Register"
 import * as Yup from "yup"
 import passIcon from "../../../assets/icons/auth/lock-password-stroke-rounded 1.svg"
 import mailIcon from "../../../assets/icons/auth/mail-02-stroke-rounded 1.svg"
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import useAuthMutation from "../../../hooks/auth-mutation/Index"
 
 
 const RegisterStep03 = () => {
@@ -32,14 +32,11 @@ const RegisterStep03 = () => {
     const PhoneNumber = location.state?.PhoneNumber || "";
     console.log(gmail,PhoneNumber,("اطلاعات منتقل شده :"));
 
-    const { mutate, isPending } = useMutation({
+    const { mutate, isPending, errorMessage } = useAuthMutation({
         mutationFn: register,
-        onSuccess: (res) => {
-            console.log(res);
+        successMessage: "ثبت نام با موفقیت انجام شد، حالا وارد شوید",
+        onSuccess: () => {
             navigate("/auth");
-        },
-        onError: (error) => {
-            console.log(error.response?.data || error.message);
         },
     });
 
@@ -100,6 +97,7 @@ const RegisterStep03 = () => {
             });
         },
         isPending: isPending,
+        errorMessage: errorMessage,
     }
 
     return (

@@ -8,6 +8,7 @@ import toast from "react-hot-toast";
 import userIcon from "../../../../../assets/icons/panel/user-circle-svgrepo-com.svg"
 import { useDispatch } from "react-redux";
 import { setUserInfo } from "../../../../../hooks/redux/ProfileInfoSlice";
+import { getCurrentPicture } from "../../../../../hooks/profile-picture/Index";
 
 const AuthAndDark = ({parentStyle}) => {
 
@@ -46,7 +47,7 @@ const AuthAndDark = ({parentStyle}) => {
                     "ورود یا ثبت نام" :
                     isPending ? 
                     <div className="w-5 h-5 rounded-full border-b-2 animate-spin"></div> : 
-                    <img src={data?.currentPictureAddress == null ? userIcon : data?.currentPictureAddress} className="h-full" />
+                    <img src={getCurrentPicture(data) ?? userIcon} className="h-full" />
                 }
             </Link>
         </div>

@@ -6,6 +6,7 @@ import { PanelFilterBox } from "../common/filterBox/PanelFilterBox"
 import { ListsPagination } from "../../common/pagination/ListsPagination"
 import { myReserveGrid } from "../common/listGrid/listGrid"
 import { PanelMyReserveRow } from "./PanelMyReserveRow"
+import { getCoursesList } from "../../../services/api/get-data/CoursesList"
 import { getCourseReserve } from "../../../services/api/get-data/GetCourseReserve"
 import { Loading } from "../../common/loading/Loading"
 
@@ -16,10 +17,21 @@ const PanelMyReserve = () => {
         queryFn: getCourseReserve,
     })
 
-    const reserveList = (data ?? []).map((item) => ({
-        ...item,
-        status: item.accept ? "approved" : "pending",
-    }))
+    const coursesList = useQuery({
+    queryKey: ["reserveCoursesCost"],
+    queryFn: () => getCoursesList({ RowsOfPage: 1000 }),
+})
+
+const reserveList = (data ?? []).map((item) => ({
+    ...item,
+    cost: item.cost ?? coursesList.data?.courseFilterDtos?.find((course) => course.courseId === item.courseId)?.cost,
+    status: item.accept ? "approved" : "pending",
+}))
+
+    // const reserveList = (data ?? []).map((item) => ({
+    //     ...item,
+    //     status: item.accept ? "approved" : "pending",
+    // }))
 
     const [statusFilter, setStatusFilter] = useState(null)
 
@@ -76,7 +88,6 @@ const PanelMyReserve = () => {
                         <PanelDateFilter label="تاریخ برگزاری" handleDateValue={handleDateValue} />
                     </div>
 
-                    {/* status filter */}
                     <div className="lg:h-12 flex flex-wrap items-center gap-3">
                         <span className="text-(--color-body)">ترتیب</span>
 
@@ -96,15 +107,19 @@ const PanelMyReserve = () => {
                             در انتظار ادمین
                         </button>
 
-                        <div className="w-px h-6 bg-(--color-body3)"></div>
+                        {statusFilter && (
+                            <>
+                                <div className="w-px h-6 bg-(--color-body3)"></div>
 
-                        <button
-                            type="button"
-                            onClick={handleClearFilter}
-                            className="h-9 px-4 rounded-full text-sm border-2 border-red-400 text-red-500 cursor-pointer"
-                        >
-                            ✕ حذف
-                        </button>
+                                <button
+                                    type="button"
+                                    onClick={handleClearFilter}
+                                    className="h-9 px-4 rounded-full text-sm border-2 border-red-400 text-red-500 cursor-pointer"
+                                >
+                                    ✕ حذف
+                                </button>
+                            </>
+                        )}
                     </div>
                 </PanelFilterBox>
 

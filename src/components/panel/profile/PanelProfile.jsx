@@ -5,6 +5,8 @@ import { ProfileNavigates } from "./navigates/ProfileNavigates"
 import { useSelector } from "react-redux"
 import userIcon from "../../../assets/icons/panel/user-circle-svgrepo-com.svg"
 import { Fragment } from "react"
+import { getCurrentPicture } from "../../../hooks/profile-picture/Index"
+
 
 const PanelProfile = () => {
 
@@ -25,8 +27,7 @@ const PanelProfile = () => {
                 >
                     <div className="w-full h-full rounded-full overflow-hidden">
                         <img 
-                            src={userInfo?.currentPictureAddress == null ? userIcon :
-                            userInfo?.currentPictureAddress} 
+                            src={getCurrentPicture(userInfo) ?? userIcon}
                             className="h-full mx-auto" 
                         />
                     </div>

@@ -15,7 +15,7 @@ const onError = (error) => {
     removeItem("token");
     }
     if (error.response?.status >= 404 && error.response?.status < 500) {
-    alert("Client Error:", error.response.status);
+    console.error("Client Error:", error.response.status, error.config?.url);
     }
     return Promise.reject(error);
 };

@@ -9,7 +9,8 @@ const AuthLayout = () => {
 
     const exitBlocker = useBlocker(({currentLocation , nextLocation}) => 
         currentLocation.pathname.startsWith("/auth") && 
-        !nextLocation.pathname.startsWith("/auth")
+        !nextLocation.pathname.startsWith("/auth") &&
+        !nextLocation.state?.skipExitBlocker
     )
 
     const handleConfirm = () => {
@@ -23,7 +24,6 @@ const AuthLayout = () => {
     return (
         <div className="w-full min-h-screen flex flex-col md:min-h-0 md:h-fit md:flex-row md:justify-end md:items-center md:py-[5%]" dir="rtl">
 
-            {/* modal */}
             <ConfirmModal 
                 exitBlocker={exitBlocker}
                 handleConfirm={handleConfirm}
@@ -34,10 +34,8 @@ const AuthLayout = () => {
                 buttonsNote={"خروج از سایت"}
             />
 
-            {/* logo (mobile) */}
             <img className="order-1 w-8 self-start ms-6 mt-8 md:hidden" src={authLayoutLogo}/>
 
-            {/* panel: mobile = زیر فرم، desktop = پنل خاکستری */}
             <div className="order-3 w-full pt-8 pb-10 md:order-0 md:w-[42%] md:h-full md:fixed md:right-0 md:top-0 md:bg-[#E4E4E4] md:p-0">
 
                 {/* logo (desktop) */}
@@ -48,7 +46,6 @@ const AuthLayout = () => {
 
                 <AuthStepsHandler />
 
-                {/* feedback (desktop) */}
                 <img
                     src={feedbackImage}
                     alt="نظرات کاربران"
@@ -56,7 +53,6 @@ const AuthLayout = () => {
                 />
             </div>
 
-            {/* form */}
             <div className="order-2 w-full pt-6 flex justify-center items-center md:order-none md:w-[58%] md:h-full md:pt-0 max-md:[&>div]:w-full max-md:[&>div]:flex max-md:[&>div]:justify-center">
                 <Outlet />
             </div>

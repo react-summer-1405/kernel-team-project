@@ -11,7 +11,7 @@ import dislikeIcon from "../../../../assets/icons/newsdetail/dislike-svgrepo-com
 import dislikeIconActive from "../../../../assets/icons/newsdetail/dislike-svgrepo-comActive.svg"
 import saveIcon from "../../../../assets/icons/newsdetail/save-add-svgrepo-com.svg"
 import saveIconActive from "../../../../assets/icons/newsdetail/save-add-svgrepo-comActive.svg"
-import courseIcon from "../../../../assets/icons/courses/course-svgrepo-com.svg"
+import defaultCourseImage from "../../../../assets/pictures/home/images.jpg"
 import { Fragment, useEffect, useState } from "react"
 import { CourseReserveModal } from "./modal/CourseReserveModal"
 import { deleteCourseDisLike, deleteCourseFavorite, deleteCourseLike } from "../../../../services/api/delete-data/DeleteCourseLike"
@@ -180,11 +180,17 @@ export const CoursesDetailHeader = ({coursesData}) => {
             <CourseReserveModal showModal={showModal} setShowModal={setShowModal}/>
 
             <section className="flex flex-col-reverse lg:flex-row gap-10">
-                <img
-                    src={coursesData?.imageAddress == null ? courseIcon : coursesData?.imageAddress}
-                    alt={coursesData?.title}
-                    className="w-full lg:w-260 h-64 lg:h-107 rounded-3xl object-cover bg-[#4FC3FF]"
-                />
+                <div className="w-full lg:w-260 min-w-0 h-64 lg:h-107 rounded-3xl overflow-hidden bg-[#4FC3FF]">
+                    <img
+                        src={coursesData?.imageAddress || defaultCourseImage}
+                        alt={coursesData?.title}
+                        onError={(e) => {
+                            e.currentTarget.onerror = null
+                            e.currentTarget.src = defaultCourseImage
+                        }}
+                        className="w-full h-full object-cover block"
+                    />
+                </div>
 
                 <div dir="rtl" className="w-160 border-4 border-gray-200 rounded-3xl p-5  flex flex-col gap-4">
                     <h1 className="text-3xl leading-10 ">

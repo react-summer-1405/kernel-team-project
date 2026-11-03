@@ -11,6 +11,7 @@ import { getProfileInfo } from "../../../../services/api/get-data/GetProfileInfo
 import { useEffect } from "react"
 import { useDispatch } from "react-redux"
 import { setUserInfo } from "../../../../hooks/redux/ProfileInfoSlice"
+import { getCurrentPicture } from "../../../../hooks/profile-picture/Index"
 
 const PanelLeft = () => {
 
@@ -35,19 +36,15 @@ const PanelLeft = () => {
                 {/* right */}
                 <div className="flex items-center gap-3">
 
-                    {/* logo (mobile) */}
                     <img src={academyLogo} className="w-9 lg:hidden" />
 
-                    {/* profile (desktop) */}
                     <div className="hidden lg:flex items-center gap-3">
 
-                        {/* profile picture */}
                         <Link to={"/panel/profile"} className="w-15 h-15 rounded-full bg-(--color-primary) relative">
 
                             <div className="w-full h-full rounded-full overflow-hidden">
                                 <img 
-                                    src={data?.currentPictureAddress == null ? userIcon :
-                                    data?.currentPictureAddress} 
+                                    src={getCurrentPicture(data) ?? userIcon}
                                     className="h-full mx-auto" 
                                 />
                             </div>
@@ -64,7 +61,6 @@ const PanelLeft = () => {
                             </div>
                         </Link>
 
-                        {/* user name */}
                         <div className="text-xl text-center">
                             {data?.fName} {data?.lName}
                             <div className="text-[15px] text-(--color-body)">

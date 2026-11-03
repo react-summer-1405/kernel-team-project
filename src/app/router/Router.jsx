@@ -1,4 +1,5 @@
-import { createBrowserRouter } from "react-router-dom"
+import { createBrowserRouter, Navigate, Outlet, useLocation } from "react-router-dom"
+import { getItem } from "../../hooks/local-storage"
 import { LoginPage } from "../../pages/auth/login/LoginPage"
 import { HomePage } from "../../pages/home/HomePage"
 import { AuthLayoutPage } from "../../pages/auth/AuthLayoutPage"
@@ -31,8 +32,17 @@ import { MyReserveCoursesPage } from "../../pages/panel/myReserveCourses/myReser
 import { TeachersPage } from "../../pages/teachers/TeachersPage"
 import { TeacherDetailPage } from "../../pages/teacherDetail/TeacherDetailPage"
 
-// public
-export const publicRouter = createBrowserRouter([
+const PrivateRoute = () => {
+    useLocation()
+    return getItem("token") ? <Outlet /> : <Navigate to="/auth" replace />
+}
+
+const PublicOnlyRoute = () => {
+    useLocation()
+    return getItem("token") ? <Navigate to="/" replace /> : <Outlet />
+}
+
+export const router = createBrowserRouter([
     {
         path: "/",
         element: <LandingLayoutPage />,
@@ -49,59 +59,48 @@ export const publicRouter = createBrowserRouter([
         ]
     },
     {
-        path: "/auth",
-        element: <AuthLayoutPage />,
+        element: <PublicOnlyRoute />,
         children: [
-            { path: "/auth", element: <LoginPage /> },
-            { path: "/auth/loginVerification", element: <LoginVerification /> },
-            { path: "/auth/register", element: <RegisterStep01Page /> },
-            { path: "/auth/register/step02", element: <RegisterStep02Page /> },
-            { path: "/auth/register/step03", element: <RegisterStep03Page /> },
-            { path: "/auth/forgetPassword", element: <ForgetPassStep01page /> },
-            { path: "/auth/forgetPassword/step02", element: <ForgetPassStep02page /> },
-        ]
-    },
-    {path:"*" , element:<NotFoundPage />}
-])
-
-
-// private
-export const privateRouter = createBrowserRouter([
-    {
-        path: "/",
-        element: <LandingLayoutPage />,
-        children: [
-            {path: "/" , element: <HomePage />},
-            {path: "/courses" , element: <CoursesPage />},
-            {path: "/courses/:id" , element: <CoursesDetailPage />},
-            {path: "/news" , element: <NewsPage />},
-            {path: "/news/:id" , element: <NewsDetailPage />},
-            {path: "/teachers" , element: <TeachersPage />},
-            {path: "/teachers/:id" , element: <TeacherDetailPage />},
-            {path: "/aboutUs" , element: <AboutUsPage />},
-            {path: "/contactUs" , element: <ContactUsPage />},
-        ]
-    },
-    {
-        path: "/panel",
-        element: <PanelLayoutPage />,
-        children:[
-            { path: "/panel/dashboard", element: <PanelDashboardPage /> },
-            { path: "/panel/myFavCourses", element: <PanelFavCoursesPage /> },
-            { path: "/panel/myFavNews", element: <PanelFavNewsPage /> },
-            { path: "/panel/myCourses", element: <MyCoursePage /> },
-            { path: "/panel/myReserveCourses", element: <MyReserveCoursesPage /> },
-            { 
-                path: "/panel/profile", 
-                element: <PanelProfilePage />,
-                children:[
-                    {path: "/panel/profile/editProfile", element: <PanelEditProfile />},
-                    {path: "/panel/profile/profilePicture", element: <PanelEditPicture />},
-                    {path: "/panel/profile/profileLocation", element: <PanelEditLocation />},
-                    {path: "/panel/profile/profileLinks", element: <PanelEditUserLinks />},
-                ] 
+            {
+                path: "/auth",
+                element: <AuthLayoutPage />,
+                children: [
+                    { path: "/auth", element: <LoginPage /> },
+                    { path: "/auth/loginVerification", element: <LoginVerification /> },
+                    { path: "/auth/register", element: <RegisterStep01Page /> },
+                    { path: "/auth/register/step02", element: <RegisterStep02Page /> },
+                    { path: "/auth/register/step03", element: <RegisterStep03Page /> },
+                    { path: "/auth/forgetPassword", element: <ForgetPassStep01page /> },
+                    { path: "/auth/forgetPassword/step02", element: <ForgetPassStep02page /> },
+                ]
             },
-            { path: "/panel/security", element: <PanelSecurityPage /> },
+        ]
+    },
+    {
+        element: <PrivateRoute />,
+        children: [
+            {
+                path: "/panel",
+                element: <PanelLayoutPage />,
+                children:[
+                    { path: "/panel/dashboard", element: <PanelDashboardPage /> },
+                    { path: "/panel/myFavCourses", element: <PanelFavCoursesPage /> },
+                    { path: "/panel/myFavNews", element: <PanelFavNewsPage /> },
+                    { path: "/panel/myCourses", element: <MyCoursePage /> },
+                    { path: "/panel/myReserveCourses", element: <MyReserveCoursesPage /> },
+                    {
+                        path: "/panel/profile",
+                        element: <PanelProfilePage />,
+                        children:[
+                            {path: "/panel/profile/editProfile", element: <PanelEditProfile />},
+                            {path: "/panel/profile/profilePicture", element: <PanelEditPicture />},
+                            {path: "/panel/profile/profileLocation", element: <PanelEditLocation />},
+                            {path: "/panel/profile/profileLinks", element: <PanelEditUserLinks />},
+                        ]
+                    },
+                    { path: "/panel/security", element: <PanelSecurityPage /> },
+                ]
+            },
         ]
     },
     {path:"*" , element:<NotFoundPage />}
