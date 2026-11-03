@@ -3,7 +3,7 @@ import { DarkModeBtn } from "./DarkModeBtn"
 import { useQuery } from "@tanstack/react-query";
 import { getProfileInfo } from "../../../../../services/api/get-data/GetProfileInfo";
 import { useEffect } from "react";
-import toast from "react-hot-toast";
+// import toast from "react-hot-toast";
 import userIcon from "../../../../../assets/icons/panel/user-circle-svgrepo-com.svg"
 import { useDispatch } from "react-redux";
 import { setUserInfo } from "../../../../../hooks/redux/ProfileInfoSlice";
