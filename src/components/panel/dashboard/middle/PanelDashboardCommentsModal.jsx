@@ -4,9 +4,11 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { ErrorMessage, Field, Form, Formik } from "formik"
 import * as Yup from "yup"
 import toast from "react-hot-toast"
-import { PanelDashboardCommentCard } from "./PanelDashboardCommentCard"
+// import { PanelDashboardCommentCard } from "./PanelDashboardCommentCard"
 import { addCourseReply, addNewsReply } from "../../../../services/api/post-data/AddComment"
 import closeIcon from "../../../../assets/icons/panel/FavCourse-FavNews/cancel-01-stroke-rounded 1.svg"
+import { CommentCard } from "../../../landing/coursesDetail/comments/CommentCard"
+import { NewsCommentCard } from "../../../landing/newsDetail/comments/NewsCommentCard"
 
 const PanelDashboardCommentsModal = (props) => {
 
@@ -152,7 +154,9 @@ const PanelDashboardCommentsModal = (props) => {
                         <div className="w-8 h-8 mx-auto rounded-full border-b-2 animate-spin"></div> :
                         comments?.map((comment) => (
                             <div key={comment.id} className="flex flex-col gap-2 pb-4 border-b border-(--color-Footer)">
-                                <PanelDashboardCommentCard comment={comment} type={activeTab}/>
+                                {activeTab == "course" ? <CommentCard {...comment} comment={comment} type={activeTab}  isDashboard={true}/> :
+                                    <NewsCommentCard {...comment} comment={comment} type={activeTab} isDashboard={true}/>
+                                }
 
                                 <button 
                                     onClick={() => setReplyTo(comment)}
@@ -162,7 +166,7 @@ const PanelDashboardCommentsModal = (props) => {
                                     "
                                     type="button"
                                 >
-                                    جواب دادن
+                                جواب دادن
                                 </button>
                             </div>
                         ))

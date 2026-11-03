@@ -29,7 +29,6 @@ const RepliesCard = (props) => {
     return (
         <div className={`flex flex-col gap-2 pr-15`}>
 
-            {/* آواتار + اسم + تاریخ */}
             <img 
                 src={!pictureAddress ? userIcon : pictureAddress} 
                 className="w-10 h-10 rounded-full bg-gray-300" 
@@ -42,11 +41,9 @@ const RepliesCard = (props) => {
                 </span>
             </div>
 
-            {/* عنوان و متن */}
             <h3 className="font-bold pr-18">{title}</h3>
             <p className="text-sm pr-18">{describe}</p>
 
-            {/* دکمه‌ها */}
             <div className="flex items-center gap-4 pr-18 text-xs ">
 
                 {/* like */}

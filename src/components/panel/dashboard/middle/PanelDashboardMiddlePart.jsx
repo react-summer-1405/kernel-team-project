@@ -6,9 +6,11 @@ import { useEffect, useState } from "react"
 import { useQuery } from "@tanstack/react-query"
 import { getMyCourseComments } from "../../../../services/api/get-data/CoursesDetail"
 import { getMyNewsComments } from "../../../../services/api/get-data/GetNews"
-import { PanelDashboardCommentCard } from "./PanelDashboardCommentCard"
+// import { PanelDashboardCommentCard } from "./PanelDashboardCommentCard"
 import { PanelDashboardCommentsModal } from "./PanelDashboardCommentsModal"
 import { PanelDashboardProgress } from "./PanelDashboardProgress"
+import { CommentCard } from "../../../landing/coursesDetail/comments/CommentCard"
+import { NewsCommentCard } from "../../../landing/newsDetail/comments/NewsCommentCard"
 
 const PanelDashboardMiddlePart = ({profileCompletionPercentage}) => {
 
@@ -30,8 +32,8 @@ const PanelDashboardMiddlePart = ({profileCompletionPercentage}) => {
     })
 
     useEffect(() => {
-        console.log(myCoursesComments?.data)
-    }, [myCoursesComments])
+        console.log(myNewsComments?.data)
+    }, [myNewsComments])
 
     return (
         <div className="w-full flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 lg:gap-6">
@@ -81,7 +83,7 @@ const PanelDashboardMiddlePart = ({profileCompletionPercentage}) => {
                             <div className="flex flex-col gap-4">
                                 {myCoursesComments?.data?.myCommentsDtos?.map((comment , index) => (
                                     <div key={comment.id} className={index >= 2 ? "hidden lg:block" : ""}>
-                                        <PanelDashboardCommentCard comment={comment} type="course"/>
+                                        <CommentCard {...comment} comment={comment} type="course" isDashboard={true}/>
                                     </div>
                                 ))}
                             </div>
@@ -98,7 +100,7 @@ const PanelDashboardMiddlePart = ({profileCompletionPercentage}) => {
                             <div className="flex flex-col gap-4">
                                 {myNewsComments?.data?.myNewsCommetDtos?.map((comment , index) => (
                                     <div key={comment.id} className={index >= 2 ? "hidden lg:block" : ""}>
-                                        <PanelDashboardCommentCard comment={comment} type="news"/>
+                                        <NewsCommentCard {...comment} comment={comment} type="news" isDashboard={true}/>
                                     </div>
                                 ))}
                             </div>

@@ -42,7 +42,8 @@ const NewsCommentCard = (props) => {
         currentUserIsLike,
         currentUserLikeId,
         newsId,
-        userId
+        userId,
+        isDashboard
     } = props
 
     const params = {
@@ -55,7 +56,7 @@ const NewsCommentCard = (props) => {
 
     const commentReplies = useQuery({
         queryFn: () => getNewsReplies(params),
-        queryKey: ["newsReplies", params]
+        queryKey: ["newsList", params]
     })
 
     useEffect(() => {
@@ -70,7 +71,7 @@ const NewsCommentCard = (props) => {
         onSuccess: () => {
             toast.success("نظر شما ثبت شد"),
             queryClient.invalidateQueries({
-                queryKey:["coursesList"]
+                queryKey:["newsList"]
             })
         },
         onError: (error) => {
@@ -82,7 +83,7 @@ const NewsCommentCard = (props) => {
         mutationFn: deleteCommentLikeNews,
         onSuccess: () => {
             toast.success("نظر شما حذف شد")
-            queryClient.invalidateQueries({ queryKey: ["coursesList"] })
+            queryClient.invalidateQueries({ queryKey: ["newsList"] })
         },
         onError: (error) => {
             toast.error("مشکلی پیش آمده " + error.message)
@@ -116,7 +117,7 @@ const NewsCommentCard = (props) => {
         onSuccess: () => {
             toast.success("نظر شما در انتظار تایید است"),
             queryClient.invalidateQueries({
-                queryKey:["coursesList"]
+                queryKey:["newsList"]
             })
         },
         onError: (error) => {
@@ -150,13 +151,13 @@ const NewsCommentCard = (props) => {
                 <p className="text-sm pr-18">{describe}</p>
 
                 <div className={`flex ${showReply && "flex-col"} items-center gap-4 pr-18 text-xs`}>
-                    <button 
+                    {!isDashboard && <button 
                         onClick={() => setShowReply(!showReply)}
                         className="flex items-center gap-1 bg-[#D6E0FF] text-[#3772FF] px-3 py-1 rounded-full cursor-pointer"
                     >
                         <img src={replyIcon} alt="" className="w-4 h-4 bg-[#a7a7a7] rounded-2xl" />
                         {showReply ? "بستن" : "جواب دادن"}
-                    </button>
+                    </button>}
 
                     {/* add comment */}
                     <div className={`w-full ${showReply ? "block h-fit" : "hidden h-0"} py-5 bg-gray-100 p-3 rounded-2xl shadow transition-all`}>
