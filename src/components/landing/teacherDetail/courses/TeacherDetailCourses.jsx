@@ -1,3 +1,4 @@
+import { CardsLoading } from "../../../common/loading/Loading"
 import { useEffect } from "react"
 import { useQuery } from "@tanstack/react-query"
 import toast from "react-hot-toast"
@@ -33,7 +34,7 @@ const TeacherDetailCourses = ({teacherId}) => {
                 <img src={titleLine} className="absolute top-7 right-0 w-[70%]" />
             </div>
 
-            {isPending && <div className="w-30 h-30 mx-auto rounded-full border-b-6 border-dotted animate-spin"></div>}
+            {isPending && <CardsLoading count={3} />}
 
             <div className="w-full flex flex-wrap justify-center gap-6">
                 {data?.courseFilterDtos?.map((course) => (

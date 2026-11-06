@@ -1,3 +1,4 @@
+import { PeopleLoading } from "../../common/loading/Loading"
 import { useQuery } from "@tanstack/react-query"
 import { MastersPackage } from "./mastersPackage/MastersPackage"
 import { getAllTeachers } from "../../../services/api/get-data/GetAllTeachers"
@@ -31,7 +32,7 @@ const HomeMastersList = () => {
                 </span>
             </div>
 
-            {isPending && <div className="w-30 h-30 mt-16 mx-auto rounded-full border-b-6 border-dotted animate-spin"></div>}
+            {isPending && <PeopleLoading count={3} />}
 
             <div className="flex flex-wrap justify-center items-end gap-25">
                 {data?.map((item , index) => (

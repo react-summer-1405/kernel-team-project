@@ -1,3 +1,4 @@
+import { SmallLoading } from "../../../common/loading/Loading"
 import { Calendar } from "react-multi-date-picker"
 import persian from "react-date-object/calendars/persian"
 import persian_fa from "react-date-object/locales/persian_fa"
@@ -77,9 +78,7 @@ const PanelDashboardMiddlePart = ({profileCompletionPercentage}) => {
                     <div className="w-1/2 h-fit pl-4 border-l border-gray-200 dark:border-gray-700">
                         <p className="text-sm text-(--color-body) mb-4"> دوره ها </p>
                         {myCoursesComments?.isPending ? 
-                            <div className="w-8 h-8 rounded-full border-b-2 animate-spin">
-
-                            </div> :
+                            <SmallLoading size={32} /> :
                             <div className="flex flex-col gap-4">
                                 {myCoursesComments?.data?.myCommentsDtos?.map((comment , index) => (
                                     <div key={comment.id} className={index >= 2 ? "hidden lg:block" : ""}>
@@ -94,9 +93,7 @@ const PanelDashboardMiddlePart = ({profileCompletionPercentage}) => {
                     <div className="w-1/2 h-fit pr-4">
                         <p className="text-sm text-(--color-body) mb-4"> اخبار و مقالات </p>
                         {myNewsComments?.isPending ? 
-                            <div className="w-8 h-8 rounded-full border-b-2 animate-spin">
-
-                            </div> :
+                            <SmallLoading size={32} /> :
                             <div className="flex flex-col gap-4">
                                 {myNewsComments?.data?.myNewsCommetDtos?.map((comment , index) => (
                                     <div key={comment.id} className={index >= 2 ? "hidden lg:block" : ""}>

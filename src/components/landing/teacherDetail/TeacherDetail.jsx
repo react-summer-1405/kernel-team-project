@@ -1,3 +1,4 @@
+import { Loading } from "../../common/loading/Loading"
 import { Navigate , useParams } from "react-router-dom"
 import { useQuery } from "@tanstack/react-query"
 import { getTeacherDetails } from "../../../services/api/get-data/GetTeacherDetails"
@@ -19,7 +20,7 @@ const TeacherDetail = () => {
     })
 
     if (isPending) return (
-        <div className="w-30 h-30 my-30 mx-auto rounded-full border-b-6 border-dotted animate-spin"></div>
+        <Loading />
     )
 
     if (isError || !data?.teacherId) return <Navigate to="/not-found" replace />

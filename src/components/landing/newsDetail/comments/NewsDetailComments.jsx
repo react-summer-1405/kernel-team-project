@@ -1,3 +1,4 @@
+import { Loading } from "../../../common/loading/Loading"
 import comment from "../../../../assets/icons/newsDetail/comment.svg"
 import commentMore from "../../../../assets/icons/newsDetail/comment-more 1.svg"
 // import avatar1 from "../../../../assets/icons/newsDetail/face-one.svg"
@@ -68,7 +69,7 @@ export const NewsDetailComments = ({newsData}) => {
                     نظر شما
                 </button>
 
-                {newsComments?.isPending ? <div className="w-18 h-18 rounded-full border-b-2 animate-spin mx-auto my-10"></div> :
+                {newsComments?.isPending ? <Loading hero={false} lines={4} /> :
                 <div className={`w-fit ${showMore ? "h-fit" : "max-h-150"} overflow-y-hidden transition-all flex flex-col gap-6`}>
                     {newsComments?.data?.map((comment) => (
                         <div key={comment.id} className="relative flex flex-col gap-4">

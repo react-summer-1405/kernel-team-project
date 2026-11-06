@@ -1,3 +1,4 @@
+import { SmallLoading } from "../../../common/loading/Loading"
 // import likeIcon from "../../../../assets/icons/newsDetail/thumbs-up-stroke-rounded 2.svg"
 // import dislikeIcon from "../../../../assets/icons/newsDetail/thumbs-down-stroke-rounded 1.svg"
 import replyIcon from "../../../../assets/icons/newsDetail/reply.svg"
@@ -233,7 +234,7 @@ const NewsCommentCard = (props) => {
             </div>
             {commentReplies?.data && 
                 commentReplies.isPending ? 
-                <div className="w-10 h-10 rounded-full border-b animate-spin"></div> : (
+                <SmallLoading size={40} /> : (
                 <>
                 <div className="absolute right-5 top-10 w-10 h-[calc(100%-9.5rem)] border-r-2 border-b-2 border-gray-300 rounded-br-2xl" />
                 {commentReplies?.data && commentReplies?.data.map((replies, index) => (

@@ -1,3 +1,4 @@
+import { SmallLoading } from "../../../../common/loading/Loading"
 import { Link } from "react-router-dom"
 import { DarkModeBtn } from "./DarkModeBtn"
 import { useQuery } from "@tanstack/react-query";
@@ -46,7 +47,7 @@ const AuthAndDark = ({parentStyle}) => {
                 {!token ? 
                     "ورود یا ثبت نام" :
                     isPending ? 
-                    <div className="w-5 h-5 rounded-full border-b-2 animate-spin"></div> : 
+                    <SmallLoading size={20} /> : 
                     <img src={getCurrentPicture(data) ?? userIcon} className="h-full" />
                 }
             </Link>

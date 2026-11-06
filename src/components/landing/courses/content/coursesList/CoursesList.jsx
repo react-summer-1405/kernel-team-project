@@ -1,3 +1,4 @@
+import { CardsLoading } from "../../../../common/loading/Loading"
 import { Fragment, useEffect, useState } from "react"
 import { CoursePackage } from "../../../../common/coursePackage/CoursePackage"
 import { useQuery } from "@tanstack/react-query"
@@ -57,7 +58,7 @@ const CoursesList = ({coursesStyleType}) => {
 
     return (
         <Fragment>
-            {isPending && <div className="w-30 h-30 mt-16 mx-auto rounded-full border-b-6 border-dotted animate-spin"></div>}
+            {isPending && <CardsLoading count={9} />}
             <div 
                 className={`
                     w-full h-max my-6 

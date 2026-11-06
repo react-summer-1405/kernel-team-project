@@ -1,3 +1,4 @@
+import { PeopleLoading } from "../../../common/loading/Loading"
 import { useEffect } from "react"
 import { useQuery } from "@tanstack/react-query"
 import toast from "react-hot-toast"
@@ -34,7 +35,7 @@ const TeachersContent = () => {
                 </span>
             </div>
 
-            {isPending && <div className="w-30 h-30 mx-auto rounded-full border-b-6 border-dotted animate-spin"></div>}
+            {isPending && <PeopleLoading count={8} />}
 
             <div className="w-full flex flex-wrap justify-center gap-x-8 gap-y-12">
                 {data?.map((teacher) => (

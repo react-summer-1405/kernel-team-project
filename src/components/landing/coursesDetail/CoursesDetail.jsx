@@ -1,3 +1,4 @@
+import { Loading } from "../../common/loading/Loading"
 import { useParams } from 'react-router-dom'
 import { useQuery } from '@tanstack/react-query'
 import { Fragment, useEffect } from 'react'
@@ -31,7 +32,7 @@ return (
     <div className='max-w-6xl mx-auto px-4 py-8 flex flex-col gap-10 [&_*]:max-w-full'>
         
         {isPending ?
-        <div className='mx-auto my-10 w-50 h-50 rounded-full border-b-2 border-dotted animate-spin'></div> :
+        <Loading /> :
         <Fragment>
             {/* header */}
             <CoursesDetailHeader coursesData={data}/>
