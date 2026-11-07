@@ -95,7 +95,7 @@ const CommentCard = (props) => {
     }
 
 
-
+    // like and dislike
     const commentLike = useMutation({
         mutationFn: (params) => addCourseCommentLike(params),
         onSuccess: () => {
@@ -153,7 +153,6 @@ const CommentCard = (props) => {
     const handleDislike = () => {
         if (currentUserIsDissLike) {
             // deleteCommentLike.mutate(id)
-            // console.log("first")
         } else {
             commentDislike.mutate(id)
         }
@@ -257,7 +256,7 @@ const CommentCard = (props) => {
                 <>
                 <div className="absolute right-5 top-10 w-10 h-[calc(100%-9.5rem)] border-r-2 border-b-2 border-gray-300 rounded-br-2xl" />
                 {commentReplies?.data && commentReplies?.data.map((replies) => (
-                    <RepliesCard {...replies} isReply />
+                    <RepliesCard {...replies} isReply isCourse />
                 ))}
                 </>
             )}

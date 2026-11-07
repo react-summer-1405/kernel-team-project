@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState } from "react"
+import { Fragment, useEffect, useMemo, useState } from "react"
 import { useQuery } from "@tanstack/react-query"
 import toast from "react-hot-toast"
 import { useDispatch, useSelector } from "react-redux"
@@ -17,19 +17,19 @@ const NewsList = ({coursesStyleType}) => {
 
     const courseFilter = useSelector((state) => state.courseFilter)
 
-    const courseSort = useSelector((state) => state.courseSort?.sortType)
+    const newsSort = useSelector((state) => state.courseSort?.sortType)
 
     const params = {
         RowsOfPage : RowsOfPage? RowsOfPage : undefined,
         // SortingCol : SortingCol? SortingCol : undefined,
-        SortType : courseSort? courseSort: undefined,
-        Query : courseFilter.searchValue? courseFilter.searchValue: undefined,
-        PageNumber : pageNumber? pageNumber: undefined,
-        // NewsCategoryId : NewsCategoryId? NewsCategoryId: undefined,
+        // SortType : courseSort? courseSort: undefined,
+        Query : courseFilter?.searchValue ? courseFilter?.searchValue: undefined,
+        PageNumber : pageNumber ? pageNumber: undefined,
+        NewsCategoryId : courseFilter?.categoryValue ? courseFilter?.categoryValue: undefined,
     }
 
     const {data , isPending , isError} = useQuery({
-        queryKey:["coursesList" , params],
+        queryKey:["newsList" , params],
         queryFn: () => getNewsFilterPage(params),
     })
 
@@ -42,6 +42,22 @@ const NewsList = ({coursesStyleType}) => {
     useEffect(() => {
         dispatch(setTotalPages(Math.ceil(data?.totalCount / RowsOfPage)))
     }, [pageNumber , RowsOfPage , data , dispatch])
+
+
+    const handleSort = useMemo(() => {
+        const list = data?.news ?? []
+
+        if (newsSort === "") return list
+
+        return [...list].sort((newsA , newsB) => {
+            if (newsSort === "newsRate") {
+                return newsB.newsRate?.avg - newsA.newsRate?.avg
+            }
+            else if (newsSort !== "") {
+                return newsB[newsSort] - newsA[newsSort]
+            }
+        })
+    }, [data?.news , newsSort])
     
 
     return (
@@ -55,7 +71,7 @@ const NewsList = ({coursesStyleType}) => {
                     justify-center items-center
                 `}
             >
-                {data?.news?.map((news) => (
+                {handleSort?.map((news) => (
                     <NewsPackage key={news?.id} newsDetail={news} coursesStyleType={coursesStyleType}/>
                 ))}
             </div>

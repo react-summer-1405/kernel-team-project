@@ -18,10 +18,6 @@ export const CoursesDetailComments = ({coursesData}) => {
 
     const queryClient = useQueryClient()
 
-    useEffect(() => {
-        // console.log(coursesData?.courseId);
-    },[coursesData])
-
     const courseComments = useQuery({
         queryFn: () => getCoursesComments(coursesData?.courseId),
         queryKey: ["coursesList" , coursesData?.courseId],
@@ -29,25 +25,24 @@ export const CoursesDetailComments = ({coursesData}) => {
 
     useEffect(() => {
         if (courseComments.isError) return toast.error("خطایی رخ داده است" + courseComments.error.message)
-        // console.log(courseComments.data , courseComments.isPending , courseComments.isError )
     }, [courseComments])
 
     const createCourseComment = useMutation({
-    mutationFn: addCourseComment,
-    onSuccess: (res) => {
-        if (res?.success === false) {
-            toast.error(res?.message || "ثبت نظر انجام نشد")
-            return
-        }
-        toast.success(res?.message || "نظر شما در انتظار تایید است")
-        queryClient.invalidateQueries({
-            queryKey: ["coursesList", coursesData?.courseId],
-        })
-    },
-    onError: (error) => {
-        toast.error("مشکلی پیش آمده " + error.message)
-    },
-})
+        mutationFn: addCourseComment,
+        onSuccess: (res) => {
+            if (res?.success === false) {
+                toast.error(res?.message || "ثبت نظر انجام نشد")
+                return
+            }
+            toast.success(res?.message || "نظر شما در انتظار تایید است")
+            queryClient.invalidateQueries({
+                queryKey: ["coursesList", coursesData?.courseId],
+            })
+        },
+        onError: (error) => {
+            toast.error("مشکلی پیش آمده " + error.message)
+        },
+    })
 
     useEffect(() => {
         if (createCourseComment.isPending) toast("در حال بارگذاری...")
@@ -60,18 +55,18 @@ export const CoursesDetailComments = ({coursesData}) => {
     })
 
     const handleCommentSubmit = (values, resetForm) => {
-    const formData = new FormData()
+        const formData = new FormData()
 
-    formData.append("CourseId" , values?.CourseId)
-    formData.append("Title" , values?.title)
-    formData.append("Describe" , values?.describe)
+        formData.append("CourseId" , values?.CourseId)
+        formData.append("Title" , values?.title)
+        formData.append("Describe" , values?.describe)
 
-    createCourseComment?.mutate(formData, {
-        onSuccess: (res) => {
-            if (res?.success !== false) resetForm()
-        },
-    })
-}
+        createCourseComment?.mutate(formData, {
+            onSuccess: (res) => {
+                if (res?.success !== false) resetForm()
+            },
+        })
+    }
 
     return (
         <section dir="rtl" className="flex flex-col w-165">

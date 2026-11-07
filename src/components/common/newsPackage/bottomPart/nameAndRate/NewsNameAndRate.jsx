@@ -9,8 +9,8 @@ const NewsNameAndRate = ({name , rate}) => {
             
             {/* rate */}
             <div className="flex items-start text-sm">
-                ({rate}
-                <img src={starIcon} className="w-[80%] mr-0.5" />)
+                (<p className="max-w-10 truncate" dir="ltr">{rate}</p>
+                <img src={starIcon} className="w-4 mr-0.5" />)
             </div>
         </div>
     )

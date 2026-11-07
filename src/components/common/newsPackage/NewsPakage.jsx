@@ -44,7 +44,7 @@ const NewsPackage = ({newsDetail , coursesStyleType}) => {
     return (
         <div 
             className={`
-                transition-all cursor-pointer
+                transition-all
                 flex ${coursesStyleType ? "flex-row w-220 pl-2" : "flex-col w-80 pb-2"}
                 items-center justify-center gap-3 
                 bg-(--color-Footer) dark:bg-(--color-body2) 

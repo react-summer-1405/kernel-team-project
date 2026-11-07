@@ -1,8 +1,5 @@
 import { NewsSearchFilter } from "./search/NewsSearchFilter"
 import { NewsCategoryFilter } from "./category/NewsCategoryFilter"
-// import { NewsLevelFilter } from "./level/NewsLevelFilter";
-// import { NewsTeacherFilter } from "./teacher/NewsTeacherFilter";
-// import { NewsPriceFilter } from "./price/NewsPriceFilter"
 import { NewsDateFilter } from "./date/NewsDateFilter"
 import { NewsSortFilter } from "./sort/NewsSortFilter";
 import { useState } from "react";
@@ -45,15 +42,6 @@ const NewsFilter = () => {
 
             {/* category */}
             <NewsCategoryFilter />
-
-            {/* level */}
-            {/* <NewsLevelFilter /> */}
-
-            {/* teachers */}
-            {/* <NewsTeacherFilter /> */}
-
-            {/* price */}
-            {/* <NewsPriceFilter /> */}
 
             {/* date */}
             <NewsDateFilter />

@@ -15,7 +15,7 @@ const NewsDetail = () => {
         Id: id ? id : undefined,
     }
     const {data , isPending , isError} = useQuery({
-        queryKey:["coursesList" , params ],
+        queryKey:["newsList" , params ],
         queryFn: () => getNewsDetailPage(params),
     })
 

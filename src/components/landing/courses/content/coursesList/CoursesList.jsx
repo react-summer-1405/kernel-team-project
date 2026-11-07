@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState } from "react"
+import { Fragment, useEffect, useMemo, useState } from "react"
 import { CoursePackage } from "../../../../common/coursePackage/CoursePackage"
 import { useQuery } from "@tanstack/react-query"
 import { getCoursesList } from "../../../../../services/api/get-data/CoursesList"
@@ -22,8 +22,8 @@ const CoursesList = ({coursesStyleType}) => {
     const params = {
         RowsOfPage : RowsOfPage? RowsOfPage : undefined,
         // SortingCol : SortingCol? SortingCol : undefined,
-        SortType : courseSort? courseSort: undefined,
-        Query : courseFilter.searchValue? courseFilter.searchValue: undefined,
+        // SortType : courseSort? courseSort: undefined,
+        // Query : courseFilter.searchValue? courseFilter.searchValue: undefined,
         CostDown : courseFilter?.minPrice? courseFilter?.minPrice: undefined,
         CostUp : courseFilter?.maxPrice? courseFilter?.maxPrice: undefined,
         // TechCount : TechCount? TechCount: undefined,
@@ -36,7 +36,7 @@ const CoursesList = ({coursesStyleType}) => {
         PageNumber : pageNumber? pageNumber: undefined,
     }
 
-    const {data , isPending , isError} = useQuery({
+    const {data , isPending , isError , error , isSuccess} = useQuery({
         queryKey:["coursesList" , params],
         queryFn: () => getCoursesList(params),
     })
@@ -50,14 +50,34 @@ const CoursesList = ({coursesStyleType}) => {
     useEffect(() => {
         dispatch(setTotalPages(Math.ceil(data?.totalCount / RowsOfPage)))
     }, [pageNumber , RowsOfPage , data , dispatch])
-    
-    const searchedCourses = data?.courseFilterDtos?.filter((courses) => 
+
+
+    const handleSort = useMemo(() => {
+        const list = data?.courseFilterDtos ?? []
+
+        if (courseSort === "") return list
+
+        return [...list].sort((courseA , courseB) => {
+            if (courseSort === "courseRate") {
+                return courseB.courseRate?.avg - courseA.courseRate?.avg
+            }
+            else if (courseSort !== "") {
+                return courseB[courseSort] - courseA[courseSort]
+            }
+        })
+    }, [data?.courseFilterDtos , courseSort])
+
+    const searchedCourses = handleSort?.filter((courses) => 
         courses.title?.toLowerCase().includes(courseFilter.searchValue?.toLowerCase())
     )
 
     return (
         <Fragment>
-            {isPending && <div className="w-30 h-30 mt-16 mx-auto rounded-full border-b-6 border-dotted animate-spin"></div>}
+            {isPending ? 
+                <div className="w-30 h-30 mt-16 mx-auto rounded-full border-b-6 border-dotted animate-spin"></div> :
+            isError ? 
+                <div className="text-(--color-danger) text-xl text-center my-10">مشکلی در دریافت لیست دوره ها بوجود آمده است {error?.message}</div> :
+
             <div 
                 className={`
                     w-full h-max my-6 
@@ -66,10 +86,10 @@ const CoursesList = ({coursesStyleType}) => {
                     justify-center items-center
                 `}
             >
-                {searchedCourses?.map((course) => (
+                {isSuccess && searchedCourses?.map((course) => (
                     <CoursePackage key={course.courseId} courseDetail={course} coursesStyleType={coursesStyleType}/>
                 ))}
-            </div>
+            </div>}
         </Fragment>
     )
 }

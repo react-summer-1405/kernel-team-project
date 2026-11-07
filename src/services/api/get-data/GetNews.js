@@ -5,6 +5,11 @@ export const getNewsFilterPage = async (params) => {
     return response
 }
 
+export const getNewsCategoryList = async () => {
+    const response = await instance.get("/News/GetListNewsCategory");
+    return response
+}
+
 export const getNewsDetailPage = async (params) => {
     const response = await instance.get(`/News/${params.Id}`);
     return response

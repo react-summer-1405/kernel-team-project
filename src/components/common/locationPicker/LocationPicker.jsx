@@ -86,8 +86,6 @@ const LocationPicker = ({setLocation = undefined , isAbsolute = false , coordina
                 dragging={isAbsolute ? false : true}
                 scrollWheelZoom={isAbsolute ? false : true}
                 doubleClickZoom={isAbsolute ? false : true}
-                touchZoom={isAbsolute ? false : true}
-                zoomControl={isAbsolute ? false : true}
                 keyboard={isAbsolute ? false : true}
             >
 

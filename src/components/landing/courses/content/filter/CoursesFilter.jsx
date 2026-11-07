@@ -5,10 +5,11 @@ import { CourseTeacherFilter } from "./teacher/CourseTeacherFilter";
 import { CoursePriceFilter } from "./price/CoursePriceFilter"
 import { CourseDateFilter } from "./date/CourseDateFilter"
 import { CourseSortFilter } from "./sort/CourseSortFilter";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { useDispatch } from "react-redux";
 import { setCategoryValue, setFromDate, setLevelValue, setMaxPrice, setMinPrice, setSearchValue, setTeacherValue, setToDate } from "../../../../../hooks/redux/CourseFilterSlice";
 import { setSortType } from "../../../../../hooks/redux/CourseSortSlice";
+import { createPortal } from "react-dom";
 
 const CoursesFilter = () => {
 
@@ -57,12 +58,12 @@ const CoursesFilter = () => {
         dispatch(setSortType(value))
     }
 
-    return (
+    const filterMenu = (
         <div
             className={`
                 md:w-73 h-max md:py-5 py-1
                 md:relative transition-all
-                ${filterHumber ? "flex w-full fixed bottom-0 left-0" : "w-0 max-md:[&>*:not(.keep-visible)]:hidden"}
+                ${filterHumber ? "flex w-full h-fit fixed bottom-0 left-0" : "w-0 max-md:[&>*:not(.keep-visible)]:hidden"}
                 md:flex flex-col items-center md:gap-5 gap-1
                 md:bg-(--color-Footer) dark:bg-(--color-body) 
                 bg-white shadow-[0_-5px_3px_#eee] dark:shadow-none
@@ -76,7 +77,7 @@ const CoursesFilter = () => {
                 className={`
                     md:hidden keep-visible 
                     ${filterHumber ? 
-                        "bg-(--color-body3) w-10 h-1" : 
+                        "bg-(--color-body3) w-10 h-1.5" : 
                         "absolute top-3 left-3 py-1.5 px-3 bg-(--color-primary)"
                     } 
                     text-sm text-white 
@@ -107,6 +108,14 @@ const CoursesFilter = () => {
             {/* filter */}
             <CourseSortFilter handleSortValue={handleSortValue}/>
         </div>
+    )
+
+    return (
+        <Fragment>
+            {!filterHumber && filterMenu}
+
+            {filterHumber && createPortal(filterMenu , document.body)}
+        </Fragment>
     )
 }
 

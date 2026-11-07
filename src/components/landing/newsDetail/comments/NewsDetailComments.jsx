@@ -26,7 +26,7 @@ export const NewsDetailComments = ({newsData}) => {
 
     const newsComments = useQuery({
         queryFn: () => getNewsComments(params),
-        queryKey: ["coursesList" , params],
+        queryKey: ["newsList" , params],
     })
 
     useEffect(() => {
@@ -40,7 +40,7 @@ export const NewsDetailComments = ({newsData}) => {
             toast.success("نظر شما در انتظار تایید است"),
             queryClient.invalidateQueries({
                 
-                queryKey:["coursesList"]
+                queryKey:["newsList"]
             })
         },
         onError: (error) => {

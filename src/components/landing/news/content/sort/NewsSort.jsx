@@ -55,15 +55,15 @@ const NewsSort = ({coursesStyleType , setCoursesStyleType}) => {
 
                 <CoursesSortRadio 
                     id={"courseSort1"} 
-                    value={"currentRegistrants"} 
-                    label={"پرطرفدار ترین"}
+                    value={"currentView"} 
+                    label={"پربیننده ترین"}
                     selected={radioSelected} 
                     setSelected={setRadioSelected}
                 />
 
                 <CoursesSortRadio 
                     id={"courseSort2"} 
-                    value={"likeCount"} 
+                    value={"currentLikeCount"} 
                     label={"محبوب ‌ترین"} 
                     selected={radioSelected} 
                     setSelected={setRadioSelected}
@@ -71,7 +71,7 @@ const NewsSort = ({coursesStyleType , setCoursesStyleType}) => {
 
                 <CoursesSortRadio 
                     id={"courseSort3"} 
-                    value={"courseRate"} 
+                    value={"newsRate"} 
                     label={"پرامتیاز ترین"} 
                     selected={radioSelected} 
                     setSelected={setRadioSelected}

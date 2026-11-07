@@ -19,7 +19,7 @@ const PanelPassField = ({fieldId , label , fieldName , holder}) => {
             <img 
                 onClick={() => setCanILook(!canILook)} 
                 src={eyeLight}
-                className='w-[5%] absolute left-[3%] top-[55%] cursor-pointer'
+                className='w-[5%] absolute left-[3%] top-10 cursor-pointer'
             />
             <ErrorMessage name={fieldName} className='text-red-600' component={"span"}/>
         </div>

@@ -38,7 +38,7 @@ export const NewsDetailHeader = ({newsData}) => {
                 return
             }
             toast("به علاقه‌مندی‌ها اضافه شد", { icon: "❤️", style: toastStyle })
-            queryClient.invalidateQueries({ queryKey: ["coursesList"] })
+            queryClient.invalidateQueries({ queryKey: ["newsList"] })
             queryClient.invalidateQueries({ queryKey: ["favNews"] })
         },
         onError: (error) => {
@@ -50,7 +50,7 @@ export const NewsDetailHeader = ({newsData}) => {
         mutationFn: deleteFavoriteNews,
         onSuccess: () => {
             toast.success("این دوره از لیست علاقه مندی های شما حذف شد")
-            queryClient.invalidateQueries({ queryKey: ["coursesList"] })
+            queryClient.invalidateQueries({ queryKey: ["newsList"] })
         },
         onError: (error) => {
             toast.error("مشکلی پیش آمده " + error.message)
@@ -78,7 +78,7 @@ export const NewsDetailHeader = ({newsData}) => {
                 return
             }
             toast("دوره را پسندیدی", { icon: "👍", style: toastStyle })
-            queryClient.invalidateQueries({ queryKey: ["coursesList"] })
+            queryClient.invalidateQueries({ queryKey: ["newsList"] })
         },
         onError: (error) => {
             toast.error("مشکلی پیش آمده " + error.message)
@@ -89,7 +89,7 @@ export const NewsDetailHeader = ({newsData}) => {
         mutationFn: deleteLikeNews,
         onSuccess: () => {
             toast.success("لایک شما حذف شد")
-            queryClient.invalidateQueries({ queryKey: ["coursesList"] })
+            queryClient.invalidateQueries({ queryKey: ["newsList"] })
         },
         onError: (error) => {
             toast.error("مشکلی پیش آمده " + error.message)
@@ -117,7 +117,7 @@ export const NewsDetailHeader = ({newsData}) => {
                 icon: "👎",
                 style: { ...toastStyle, background: "#8a3b3b" },
             })
-            queryClient.invalidateQueries({ queryKey: ["coursesList"] })
+            queryClient.invalidateQueries({ queryKey: ["newsList"] })
         },
         onError: (error) => {
             toast.error("مشکلی پیش آمده " + error.message)
@@ -182,7 +182,7 @@ export const NewsDetailHeader = ({newsData}) => {
             <div className="flex flex-col gap-2 text-sm ">
                 <div className="flex items-center gap-2 py-2">
                     <img src={calenderIcon} alt='ناریخ' className='w-5 h-5 bg-[#a7a7a7] rounded-2xl'/>
-                    <span>{handleDate(newsData?.insertDate)}</span>
+                    <span>{newsData?.insertDate && handleDate(newsData?.insertDate)}</span>
                 </div>
                 <div className="flex items-center gap-2 py-2">
                     <img src={viewIcon} alt='یازدید' className='w-5 h-5 bg-[#a7a7a7] rounded-2xl'/>

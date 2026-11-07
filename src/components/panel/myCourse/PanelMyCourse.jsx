@@ -78,7 +78,7 @@ const PanelMyCourse = () => {
     
 
     useEffect(() => {
-        if (authority && reserveId && status === "OK") {
+        if (authority && reserveId && status === "OK" && !coursePaymentStepTwo?.isPending) {
             coursePaymentStepTwo?.mutate({
                 reserveId,
                 authority

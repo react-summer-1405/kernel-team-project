@@ -1,6 +1,14 @@
+import { useQuery } from "@tanstack/react-query"
 import levelIcon from "../../../../../../assets/icons/courses/filter/layers-01-stroke-rounded 2.svg"
+import { getCoursesListLevel } from "../../../../../../services/api/get-data/CoursesList"
+import { CoursesFilterOption } from "../common/CoursesFilterOption"
 
 const CourseLevelFilter = ({handleLevelValue}) => {
+
+    const coursesLevelList = useQuery({
+        queryFn: getCoursesListLevel,
+        queryKey: ["coursesLevel"],
+    })
 
     return (
         <div className="md:w-[90%] w-80 max-md:text-sm">
@@ -8,6 +16,12 @@ const CourseLevelFilter = ({handleLevelValue}) => {
                 <img src={levelIcon} className="md:w-[11%] w-[5%]" />
                 سطح آموزشی
             </label>
+
+            {coursesLevelList.isPending ? 
+            <div className="w-6 h-6 rounded-full border-b-2 animate-spin"></div> :
+            coursesLevelList.isError ?
+            <div className="text-(--color-danger)">مشکلی در دریافت لیست لول ها بوجود آمده است {coursesLevelList.error?.message}</div> :
+
             <select 
                 name="level" 
                 id="courseLevel" 
@@ -15,11 +29,10 @@ const CourseLevelFilter = ({handleLevelValue}) => {
                 className="bg-(--color-squareFooter) dark:bg-(--color-squareFooter2) w-full md:h-12 h-8 rounded-2xl indent-5 mt-2 md:text-[15px] text-[12px]"
             >
                 <option value="" className="text-(--color-body)"> انتخاب کنید </option>
-                <option value="4549b4db-5dbe-438e-9761-23cce1422030"> پروژه محور </option>
-                <option value="c797ced9-d9b7-4f73-997c-f159f04c9aa8"> متوسط </option>
-                <option value="3165e1d9-f49a-49d1-910b-324cab9a33d1"> دشوار </option>
-                <option value="a17a1f11-e345-46a6-993b-bdea5d86570b"> Legend </option>
-            </select>
+                {coursesLevelList?.data?.map((item) => (
+                    <CoursesFilterOption value={item?.id} title={item?.levelName}/>
+                ))}
+            </select>}
         </div>
     )
 }

@@ -3,6 +3,7 @@ import ReactAwesomeStars from "react-awesome-stars-rating"
 import toast from "react-hot-toast"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { addNewsRate } from "../../../../services/api/post-data/AddRate"
+import starIcon from "../../../../assets/icons/courses/star.svg"
 
 export const NewsDetailContent = ({newsData}) => {
 
@@ -12,7 +13,7 @@ export const NewsDetailContent = ({newsData}) => {
         mutationFn: addNewsRate,
         onSuccess: () => {
             toast.success("امتیاز شما با موفقیت ثبت شد")
-            queryClient.invalidateQueries({ queryKey: ["coursesList"] })
+            queryClient.invalidateQueries({ queryKey: ["newsList"] })
         },
         onError: (error) => {
             toast.error("مشکلی پیش آمده " + error.message)
@@ -40,6 +41,12 @@ export const NewsDetailContent = ({newsData}) => {
             {/* امتیاز */}
             <div dir='rtl' className="flex items-center gap-2">
                 <div className="flex flex-row items-center gap-1">
+
+                    <div title="میانگین امتیاز" className="flex items-start text-sm">
+                        (<p className="w-10 truncate" dir="ltr">{newsData?.newsRate?.avg}</p>
+                        <img src={starIcon} className="w-4 mr-0.5" />)
+                    </div>
+
                     <ReactAwesomeStars
                         count={5}
                         value={newsData?.currentUserRateNumber == null ? 0 : newsData?.currentUserRateNumber}

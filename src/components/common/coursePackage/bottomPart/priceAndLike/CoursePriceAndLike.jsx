@@ -1,5 +1,7 @@
-import likeIcon from "../../../../../assets/icons/courses/thumbs-up-stroke-rounded 1.svg"
-import disLikeIcon from "../../../../../assets/icons/courses/thumbs-down-stroke-rounded 2.svg"
+import likeIcon from "../../../../../assets/icons/newsdetail/like-svgrepo-com(3).svg"
+import likeIconActive from "../../../../../assets/icons/newsdetail/like-svgrepo-comActive.svg"
+import dislikeIcon from "../../../../../assets/icons/newsdetail/dislike-svgrepo-com(1).svg"
+import dislikeIconActive from "../../../../../assets/icons/newsdetail/dislike-svgrepo-comActive.svg"
 
 const CoursePriceAndLike = ({price , like , dislike , userIsLiked , currentUserDissLike , coursesStyleType}) => {
     return (
@@ -14,14 +16,14 @@ const CoursePriceAndLike = ({price , like , dislike , userIsLiked , currentUserD
             <div className="w-[40%] flex items-center justify-between" dir="ltr">
                 {/* dislike */}
                 <div title={like} className="w-fit max-w-1/2 flex items-center gap-1 truncate">
-                    <span className="truncate max-w-[70%]"> {like} </span>
-                    <img src={!userIsLiked ? disLikeIcon : disLikeIcon} className="h-full" />
+                    <span className="truncate max-w-[70%]"> {dislike} </span>
+                    <img src={currentUserDissLike ? dislikeIconActive : dislikeIcon} className="h-6" />
                 </div>
 
                 {/* like */}
                 <div title={dislike} className="w-fit max-w-1/2 flex items-center gap-1">
-                    <span className="truncate max-w-[70%]"> {dislike} </span>
-                    <img src={!currentUserDissLike ? likeIcon : likeIcon} className="h-full" />
+                    <span className="truncate max-w-[70%]"> {like} </span>
+                    <img src={userIsLiked ? likeIconActive : likeIcon} className="h-6" />
                 </div>
             </div>
         </div>
