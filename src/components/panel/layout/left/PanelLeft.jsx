@@ -1,3 +1,4 @@
+import { Loading } from "../../../common/loading/Loading"
 import { Link, Outlet } from "react-router-dom"
 import academyLogo from "../../../../assets/icons/authLayout/authLogo.svg"
 import editIcon from "../../../../assets/icons/panel/pencil-edit-01-stroke-rounded 1.svg"
@@ -95,7 +96,7 @@ const PanelLeft = () => {
 
             {/* content */}
             {isPending ? 
-                    <div className="w-40 h-40 rounded-full animate-spin border-b-4 border-dashed mx-auto my-20"></div> : 
+                    <Loading /> : 
                 isError ? 
                     <p className="text-3xl text-(--color-danger) mx-auto my-20 w-fit"> مشکلی پیش آمده است </p> :
                 <Outlet />

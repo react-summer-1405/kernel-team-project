@@ -1,3 +1,4 @@
+import { SmallLoading } from "../../../common/loading/Loading"
 import { useState } from "react"
 import { useSelector } from "react-redux"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
@@ -151,7 +152,7 @@ const PanelDashboardCommentsModal = (props) => {
 
                 <div className="flex-1 overflow-y-auto flex flex-col gap-6 px-2">
                     {isPending ? 
-                        <div className="w-8 h-8 mx-auto rounded-full border-b-2 animate-spin"></div> :
+                        <SmallLoading size={32} /> :
                         comments?.map((comment) => (
                             <div key={comment.id} className="flex flex-col gap-2 pb-4 border-b border-(--color-Footer)">
                                 {activeTab == "course" ? <CommentCard {...comment} comment={comment} type={activeTab}  isDashboard={true}/> :

@@ -1,11 +1,11 @@
 import { Fragment, useEffect, useMemo, useState } from "react"
+import { CardsLoading } from "../../../../common/loading/Loading"
 import { useQuery } from "@tanstack/react-query"
 import toast from "react-hot-toast"
 import { useDispatch, useSelector } from "react-redux"
 import { setTotalPages } from "../../../../../hooks/redux/PaginationSlice"
 import { getNewsFilterPage } from "../../../../../services/api/get-data/GetNews"
 import { NewsPackage } from "../../../../common/newsPackage/NewsPakage"
-// import { setCoursesData } from "../../../../../hooks/redux/CourseSlice"
 
 const NewsList = ({coursesStyleType}) => {
 
@@ -62,7 +62,7 @@ const NewsList = ({coursesStyleType}) => {
 
     return (
         <Fragment>
-            {isPending && <div className="w-30 h-30 mt-16 mx-auto rounded-full border-b-6 border-dotted animate-spin"></div>}
+            {isPending && <CardsLoading count={6} />}
             <div 
                 className={`
                     w-full h-max my-6 

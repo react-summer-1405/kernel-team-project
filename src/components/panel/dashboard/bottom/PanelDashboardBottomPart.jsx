@@ -1,3 +1,4 @@
+import { Loading } from "../../../common/loading/Loading"
 import { useEffect, useState } from "react"
 import arrowIcon from "../../../../assets/icons/panel/dashboard/arrow-left-01-stroke-rounded 1.svg"
 import { PanelCoursesPackage } from "../../common/coursesPackage/PanelCoursesPackage"
@@ -131,7 +132,7 @@ const PanelDashboardBottomPart = () => {
             `}
             >
                 {isPending ? 
-                    <div className="w-40 h-40 rounded-full animate-spin border-b-4 border-dashed mx-auto my-20"></div> : 
+                    <Loading /> : 
                 isError ? 
                     <p className="text-3xl text-(--color-danger) mx-auto my-20 w-fit"> مشکلی پیش آمده است </p> :
                 searchedCourses?.map((item) => (

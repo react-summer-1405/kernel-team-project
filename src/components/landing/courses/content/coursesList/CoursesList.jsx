@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useMemo, useState } from "react"
+import { CardsLoading } from "../../../../common/loading/Loading"
 import { CoursePackage } from "../../../../common/coursePackage/CoursePackage"
 import { useQuery } from "@tanstack/react-query"
 import { getCoursesList } from "../../../../../services/api/get-data/CoursesList"
@@ -73,8 +74,7 @@ const CoursesList = ({coursesStyleType}) => {
 
     return (
         <Fragment>
-            {isPending ? 
-                <div className="w-30 h-30 mt-16 mx-auto rounded-full border-b-6 border-dotted animate-spin"></div> :
+            {isPending ? <CardsLoading count={9} /> :
             isError ? 
                 <div className="text-(--color-danger) text-xl text-center my-10">مشکلی در دریافت لیست دوره ها بوجود آمده است {error?.message}</div> :
 
