@@ -31,6 +31,7 @@ import { MyCoursePage } from "../../pages/panel/MyCourse/MyCoursePage"
 import { MyReserveCoursesPage } from "../../pages/panel/myReserveCourses/myReserveCoursesPage"
 import { TeachersPage } from "../../pages/teachers/TeachersPage"
 import { TeacherDetailPage } from "../../pages/teacherDetail/TeacherDetailPage"
+import { TicketsPage } from "../../pages/panel/tickets/TicketsPage"
 
 const PrivateRoute = () => {
     useLocation()
@@ -99,6 +100,7 @@ export const router = createBrowserRouter([
                         ]
                     },
                     { path: "/panel/security", element: <PanelSecurityPage /> },
+                    { path: "/panel/tickets", element: <TicketsPage /> },
                 ]
             },
         ]
