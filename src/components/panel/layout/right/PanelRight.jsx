@@ -83,6 +83,21 @@ const PanelRight = () => {
                         note={"پروفایل"} 
                         icon={profileIcon}
                     />
+                         <div className="flex items-center w-full h-11 rounded-4xl text-[15px]">
+            <NavLink
+              to="/panel/tickets"
+              className={({ isPending }) =>
+                location.pathname.startsWith("/panel/tickets")
+                  ? "w-full h-full rounded-4xl bg-(--color-primary) flex items-center gap-2 px-3 text-white transition-colors shadow-md"
+                  : isPending
+                    ? "w-full h-full rounded-4xl flex items-center gap-2 px-3"
+                    : "w-full h-full rounded-4xl flex items-center gap-2 px-3 transition-colors"
+              }
+            >
+              <Mail size={"20"} />
+              تیکت های من
+            </NavLink>
+          </div>
                 </div>
 
                 <div className="w-[85%] mt-8 flex flex-col gap-2">
