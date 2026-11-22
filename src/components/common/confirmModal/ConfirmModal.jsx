@@ -1,5 +1,8 @@
+import { useTranslation } from "react-i18next"
 
 const ConfirmModal = (props) => {
+
+    const { t } = useTranslation()
 
     const {
         exitBlocker = undefined ,
@@ -64,7 +67,7 @@ const ConfirmModal = (props) => {
                         transition-colors shadow
                     " type="button"
                 >
-                    انصراف
+                    {t("common.cancel")}
                 </button>
             </div>
         </div>

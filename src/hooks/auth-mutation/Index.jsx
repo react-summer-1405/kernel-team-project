@@ -1,8 +1,10 @@
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import toast from "react-hot-toast";
+import { useTranslation } from "react-i18next";
 
 const useAuthMutation = ({ mutationFn, successMessage, onSuccess, onError, ...rest }) => {
+    const { t } = useTranslation();
     const [errorMessage, setErrorMessage] = useState("");
 
     const mutation = useMutation({
@@ -26,7 +28,7 @@ const useAuthMutation = ({ mutationFn, successMessage, onSuccess, onError, ...re
                 data?.message ||
                 data?.title ||
                 (typeof data === "string" ? data : "") ||
-                (error?.response ? "مشکلی پیش آمد، دوباره تلاش کنید" : "ارتباط با سرور برقرار نشد");
+                (error?.response ? t("auth.messages.genericError") : t("auth.messages.noConnection"));
             setErrorMessage(msg);
             onError?.(error, variables, ctx);
         },

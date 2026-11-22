@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './assets/Styles/index.css'
 import 'react-loading-skeleton/dist/skeleton.css'
+import './i18n'
 import App from './app/App.jsx'
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from 'react-hot-toast';

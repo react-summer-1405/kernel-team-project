@@ -8,9 +8,12 @@ import mailIcon from "../../../assets/icons/auth/mail-02-stroke-rounded 1.svg"
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import useAuthMutation from "../../../hooks/auth-mutation/Index"
+import { useTranslation } from "react-i18next"
 
 
 const RegisterStep03 = () => {
+
+    const { t } = useTranslation();
 
     const navigate = useNavigate();
     const layoutRef = useRef(null);
@@ -34,7 +37,7 @@ const RegisterStep03 = () => {
 
     const { mutate, isPending, errorMessage } = useAuthMutation({
         mutationFn: register,
-        successMessage: "ثبت نام با موفقیت انجام شد، حالا وارد شوید",
+        successMessage: t("auth.messages.registerSuccess"),
         onSuccess: () => {
             if (sessionStorage.getItem("addingAccount")) {
                 sessionStorage.removeItem("addingAccount")
@@ -48,16 +51,16 @@ const RegisterStep03 = () => {
     const firstField = {
         name:"gmail",
         type:"email",
-        holder:"ایمیل خود را وارد کنید",
-        label:"ایمیل",
+        holder:t("auth.fields.email.placeholder"),
+        label:t("auth.fields.email.label"),
         icon: mailIcon
     }
 
     const secondField = {
         name:"password",
         type: letMeSeePassword,
-        holder:"رمزعبور خود را وارد کنید",
-        label:"رمزعبور",
+        holder:t("auth.fields.password.placeholder"),
+        label:t("auth.fields.password.label"),
         icon: passIcon
     }
 
@@ -82,8 +85,8 @@ const RegisterStep03 = () => {
     }
 
     const validationSchema = Yup.object({
-    gmail: Yup.string().email("ایمیل معتبر وارد کنید").required("ایمیل اجباری است"),
-    password: Yup.string().required("رمز عبور اجباری است").min(6,"رمز عبور قوی تری انتخاب کنید").max(20,"رمز عبورتان طولانی است"),
+    gmail: Yup.string().email(t("auth.validation.emailInvalid")).required(t("auth.validation.emailRequired")),
+    password: Yup.string().required(t("auth.validation.passwordRequired")).min(6,t("auth.validation.passwordWeak")).max(20,t("auth.validation.passwordLong")),
     })
 
     const authProps = {
@@ -93,7 +96,7 @@ const RegisterStep03 = () => {
         setCanILook2:setCanILook,
         initialValue:initialValue,
         validationSchema:validationSchema,
-        buttonText:"ثبت اطلاعات",
+        buttonText:t("auth.register.step03.submit"),
         onSubmit: (values) => {
             mutate({
                 gmail: values.gmail,
@@ -109,11 +112,11 @@ const RegisterStep03 = () => {
         <div ref={layoutRef}>
         <div className="w-[88%] md:w-[80%] max-w-xl h-auto md:h-[85%]">
             <h1 className='text-3xl md:text-4xl font-bold mb-2 text-[#272727] whitespace-nowrap'>
-                به آکادمی بحر خوش اومدی! 😍
+                {t("auth.register.step03.title")}
             </h1>
 
             <p className='text-[#787878] text-base md:text-lg my-4 md:my-6 p-1 md:p-2'>
-                لطفا اطلاعات شخصی حساب کاربری خود را وارد کنید 
+                {t("auth.register.step03.subtitle")}
             </p>
 
             <AuthSubmit authProps={authProps}/>

@@ -1,10 +1,13 @@
-import { CheckField } from "./checkField/checkField"
+import { useTranslation } from "react-i18next"
+import { CheckField } from "./CheckField/CheckField"
 import { NormalField } from "./normalField/NormalField"
 import { Form, Formik } from "formik"
 import { VerificationField } from "./verificationField/VerificationField"
 
 
 const AuthSubmit = ({authProps}) => {
+
+    const { t } = useTranslation()
 
     const {
         firstField = undefined , 
@@ -59,7 +62,7 @@ const AuthSubmit = ({authProps}) => {
                     {isPending ? (
                         <>
                             <span className="w-5 h-5 rounded-full border-2 border-white border-t-transparent animate-spin"></span>
-                            در حال ارسال...
+                            {t("auth.form.sending")}
                         </>
                     ) : buttonText}
                 </button>
