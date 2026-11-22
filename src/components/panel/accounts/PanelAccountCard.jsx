@@ -5,7 +5,7 @@ import { setItem } from "../../../hooks/local-storage/index"
 import { getCurrentPicture } from "../../../hooks/profile-picture/Index"
 import { activeAccount, removeAccount } from "../../../services/api/patch-data/MultiAccount"
 
-const PanelAccountCard = ({account}) => {
+const PanelAccountCard = ({account, handleClose}) => {
 
     const { id, fName, lName, gmail, phoneNumber, isActive } = account
 
@@ -21,6 +21,7 @@ const PanelAccountCard = ({account}) => {
         onSuccess: (res) => {
             toast.success("حساب فعال شد")
             handleNewToken(res)
+            handleClose()
         },
         onError: (error) => {
             toast.error("مشکلی پیش آمده " + error.message)
@@ -39,7 +40,11 @@ const PanelAccountCard = ({account}) => {
     })
 
     const handleActive = () => {
-        if (isActive || activeMutation.isPending) return
+        if (activeMutation.isPending) return
+        if (isActive) {
+            handleClose()
+            return
+        }
         activeMutation.mutate(id)
     }
 

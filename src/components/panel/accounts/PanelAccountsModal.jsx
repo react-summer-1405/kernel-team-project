@@ -96,7 +96,7 @@ const PanelAccountsModal = ({showModal , setShowModal}) => {
                                 <p className="text-(--color-body) mx-auto my-6 w-fit">هنوز حسابی اضافه نکرده اید</p>
                             ) : (
                                 accounts.map((account) => (
-                                    <PanelAccountCard key={account.id} account={account} />
+                                    <PanelAccountCard key={account.id} account={account} handleClose={handleClose} />
                                 ))
                             )}
                         </div>
