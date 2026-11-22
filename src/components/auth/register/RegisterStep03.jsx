@@ -36,6 +36,11 @@ const RegisterStep03 = () => {
         mutationFn: register,
         successMessage: "ثبت نام با موفقیت انجام شد، حالا وارد شوید",
         onSuccess: () => {
+            if (sessionStorage.getItem("addingAccount")) {
+                sessionStorage.removeItem("addingAccount")
+                navigate("/panel/dashboard", { state: { skipExitBlocker: true } });
+                return
+            }
             navigate("/auth");
         },
     });

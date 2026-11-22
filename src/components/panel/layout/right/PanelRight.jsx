@@ -12,15 +12,18 @@ import logoutIcon from "../../../../assets/icons/panel/logout-03-stroke-rounded 
 import { PanelNavigates } from "./navigates/PanelNavigates"
 import { Fragment, useState } from "react"
 import { ConfirmModal } from "../../../common/confirmModal/ConfirmModal"
-import { removeItem } from "../../../../hooks/local-storage/Index"
+import { removeItem } from "../../../../hooks/local-storage/index"
 import modalIcon from "../../../../assets/icons/authLayout/user-story-stroke-rounded (1) 1.svg"
 import { useNavigate } from "react-router-dom"
+import { PanelAccountsModal } from "../../accounts/PanelAccountsModal"
 
 const PanelRight = () => {
 
     const navigate = useNavigate()
 
     const [showModal, setShowModal] = useState(false)
+
+    const [showAccounts, setShowAccounts] = useState(false)
 
     const handleConfirm = () => {
         setShowModal(false)
@@ -34,6 +37,9 @@ const PanelRight = () => {
 
     return (
         <Fragment>
+
+        {/* accounts modal */}
+        <PanelAccountsModal showModal={showAccounts} setShowModal={setShowAccounts} />
 
             {/* modal */}
             <ConfirmModal 
@@ -101,10 +107,11 @@ const PanelRight = () => {
                 <div className="flex items-center w-[85%] h-11 rounded-4xl text-[15px] text-center mt-20 border border-(--color-Footer)">
                 
                     <div 
+                        onClick={() => setShowAccounts(true)}
                         className="w-full h-full rounded-4xl shadow flex items-center gap-2 px-3 cursor-pointer"
                     >         
                         <img src={userSettingIcon} className="h-[55%]"/>               
-                        حساب‌های کابری
+                        حساب‌های کاربری
                     </div>
                 </div>
 

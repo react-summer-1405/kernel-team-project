@@ -40,7 +40,8 @@ const PrivateRoute = () => {
 
 const PublicOnlyRoute = () => {
     useLocation()
-    return getItem("token") ? <Navigate to="/" replace /> : <Outlet />
+    const isAdding = sessionStorage.getItem("addingAccount")
+    return getItem("token") && !isAdding ? <Navigate to="/" replace /> : <Outlet />
 }
 
 export const router = createBrowserRouter([
