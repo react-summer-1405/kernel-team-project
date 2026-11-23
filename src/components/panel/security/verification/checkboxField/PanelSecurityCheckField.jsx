@@ -1,14 +1,17 @@
 import { Field, useFormikContext } from "formik"
 import checkIcon from "../../../../../assets/icons/auth/check-svgrepo-com.svg"
+import { useTranslation } from "react-i18next"
 
 const PanelSecurityCheckField = () => {
+
+    const { t, i18n } = useTranslation()
 
     const { values } = useFormikContext()
 
     return (
-        <div className="flex items-center gap-1 mt-5">
+        <div className="flex items-center gap-1 mt-5" dir={i18n.dir()}>
             <label htmlFor="activeVerification" className='text-sm font-bold p-[1%]'>
-                مایل به ورود دو مرحله ای هستم
+                {t("security.text1")} 
             </label>
             <Field 
                 type="checkbox" 

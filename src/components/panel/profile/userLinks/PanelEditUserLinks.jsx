@@ -9,8 +9,11 @@ import { Fragment, useEffect } from "react"
 import toast from "react-hot-toast"
 import * as Yup from "yup"
 import { useNavigate } from "react-router-dom"
+import { useTranslation } from "react-i18next"
 
 const PanelEditUserLinks = () => {
+
+    const { t, i18n } = useTranslation()
 
     const navigate = useNavigate()
 
@@ -40,21 +43,21 @@ const PanelEditUserLinks = () => {
     }
 
     useEffect(() => {
-        if (isPending) toast("در حال بار گذاری")
+        if (isPending) toast(t("panelProfile.toast.loading"))
         else if (isSuccess) {
-            toast.success("اطلاعات شما با موفقیت بروز شد")
+            toast.success(t("panelProfile.toast.success"))
             navigate("/panel/dashboard")
         }
-        else if (isError) toast.error("مشکلی پیش آمده" + error.message)
+        else if (isError) toast.error(t("panelProfile.toast.error") + error.message)
     }, [isPending , isError , error , isSuccess , navigate])
 
     const validationSchema = Yup.object({
-        myTelegram: Yup.string().url("لینک وارد شده معتبر نیست").min(3,"یکم به خودت زحمت بده"),
-        myLinkedin: Yup.string().url("لینک وارد شده معتبر نیست").min(3,"خسته نشی"),
+        myTelegram: Yup.string().url(t("panelProfile.myTelegram.url")).min(3,t("panelProfile.myTelegram.min")),
+        myLinkedin: Yup.string().url(t("panelProfile.myTelegram.url")).min(3,t("panelProfile.myLinkedin.min")),
     })
 
     return (
-        <Fragment>
+        <Fragment dir={i18n.dir()}>
             {userInfo && <Formik
                 initialValues={{
                     myTelegram: userInfo?.telegramLink, 
@@ -65,18 +68,18 @@ const PanelEditUserLinks = () => {
             >
                 <Form className="flex flex-col gap-3">
                     <PanelUserLinkField 
-                        label="تلگرام" 
-                        fieldName="myTelegram" 
-                        FieldId="useTelegram" 
-                        holder="لینک تلگرام خود را وارد کنید" 
+                        label={t("panelProfile.fieldTell.label")}
+                        fieldName={t("panelProfile.fieldTell.fieldName")}
+                        FieldId={t("panelProfile.fieldTell.FieldId")}
+                        holder={t("panelProfile.fieldTell.holder")}
                         icon={telegramIcon}
                     />
 
                     <PanelUserLinkField 
-                        label="لینکدین" 
-                        fieldName="myLinkedin" 
-                        FieldId="useLinkedin" 
-                        holder="لینک لینکدین خود را وارد کنید" 
+                        label={t("panelProfile.fieldLinkedin.label")}
+                        fieldName={t("panelProfile.fieldLinkedin.fieldName")}
+                        FieldId={t("panelProfile.fieldLinkedin.FieldId")} 
+                        holder={t("panelProfile.fieldTell.holder")}
                         icon={linkedinIcon}
                     />
 
@@ -89,7 +92,7 @@ const PanelEditUserLinks = () => {
                         " 
                         type="submit"
                     > 
-                        اعمال تغییرات 
+                        {t("panelProfile.text3")}
                     </button>
                 </Form>
             </Formik>}

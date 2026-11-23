@@ -8,8 +8,12 @@ import { favCoursesGrid } from "../common/listGrid/listGrid"
 import { PanelFavCourseRow } from "../../panel/favCourses/PanelFavCourseRow"
 import { Loading } from "../../common/loading/Loading"
 import { getMyFavoriteCourses } from "../../../services/api/get-data/GetMyFavoriteCourses"
+import { useTranslation } from "react-i18next"
 
 const PanelFavCourses = () => {
+
+    const { t, i18n } = useTranslation()
+
 
     const { data, isPending, isError } = useQuery({
         queryKey: ["favCourses"],
@@ -37,17 +41,17 @@ const PanelFavCourses = () => {
     }
 
     return (
-        <div className="w-full h-fit py-4 mt-5 flex flex-col gap-5">
+        <div className="w-full h-fit py-4 mt-5 flex flex-col gap-5" dir={i18n.dir()}>
 
             <div className="w-full lg:p-4">
 
-                <PanelFilterBox title="علاقه‌مندی دوره">
+                <PanelFilterBox title={t("panelFavCourses.textTop")}>
                     <div className="w-full lg:w-80">
-                        <PanelSearchFilter label="جستجو دوره" handleSearchValue={handleSearchValue} />
+                        <PanelSearchFilter label={t("panelFavCourses.top.text1")} handleSearchValue={handleSearchValue} />
                     </div>
 
                     <div className="w-full lg:w-80">
-                        <PanelDateFilter label="تاریخ برگزاری" handleDateValue={handleDateValue} />
+                        <PanelDateFilter label={t("panelFavCourses.top.text2")} handleDateValue={handleDateValue} />
                     </div>
                 </PanelFilterBox>
 
@@ -63,10 +67,10 @@ const PanelFavCourses = () => {
                         `}
                     >
                         <div className="mr-2">#</div>
-                        <div>نام دوره</div>
-                        <div>استاد دوره</div>
-                        <div>شروع دوره</div>
-                        <div>قیمت دوره</div>
+                        <div>{t("panelFavCourses.content.text1")}</div>
+                        <div>{t("panelFavCourses.content.text2")}</div>
+                        <div>{t("panelFavCourses.content.text3")}</div>
+                        <div>{t("panelFavCourses.content.text4")}</div>
                         <div></div>
                     </div>
 
@@ -74,9 +78,9 @@ const PanelFavCourses = () => {
                         {isPending ? (
                             <Loading />
                         ) : isError ? (
-                            <p className="text-3xl text-(--color-danger) mx-auto my-20 w-fit">مشکلی پیش آمده است</p>
+                            <p className="text-3xl text-(--color-danger) mx-auto my-20 w-fit">{t("panelFavCourses.loadingError.text1")}</p>
                         ) : currentCourses.length === 0 ? (
-                            <p className="text-lg text-(--color-body) mx-auto my-20 w-fit">هنوز دوره‌ای به علاقه‌مندی‌ها اضافه نکرده‌اید</p>
+                            <p className="text-lg text-(--color-body) mx-auto my-20 w-fit">{t("panelFavCourses.loadingError.text2")}</p>
                         ) : (
                             currentCourses.map((item) => (
                                 <PanelFavCourseRow key={item.id} course={item}/>
