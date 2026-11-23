@@ -5,8 +5,11 @@ import toast from "react-hot-toast"
 import { getAllTeachers } from "../../../../services/api/get-data/GetAllTeachers"
 import { TeacherPackage } from "../../../common/teacherPackage/TeacherPackage"
 import titleLine from "../../../../assets/icons/teacher/line-6.svg"
+import { useTranslation } from "react-i18next"
 
 const TeachersContent = () => {
+
+    const { t, i18n } = useTranslation()
 
     const {data , isPending , isError} = useQuery({
         queryKey:["allTeachersList"],
@@ -14,24 +17,24 @@ const TeachersContent = () => {
     })
 
     useEffect(() => {
-        if (isError) toast.error("مشکلی در یافتن لیست اساتید پیش آمده")
+        if (isError) toast.error(t("teachers.content.error"))
         console.log(data)
-    }, [isError , data])
+    }, [isError , data , t])
 
     return (
-        <div className="w-[90%] mx-auto my-10 flex flex-col items-center gap-10" dir="rtl">
+        <div className="w-[90%] mx-auto my-10 flex flex-col items-center gap-10" dir={i18n.dir()}>
 
             <div className="md:w-1/2 flex flex-col items-center gap-3 text-center">
 
                 <div className="flex gap-3">
                     <img src={titleLine} className="w-58 mt-6 mx-10" />
                     <h2 className="text-4xl font-[iranYekanBold]">
-                        رهبری ما
+                        {t("teachers.content.title")}
                     </h2>
                 </div>
 
                 <span className="text-(--color-body) text-xl leading-7">
-                    مدیران ما با الگو گرفتن و راهنمایی ما را برای انجام کارهای بزرگ هر روز راهنمایی می کنند. با تجربه در سراسر صنایع، وسعت و عمق تخصص آنها ما را قادر می سازد تا مشکلات را حل کنیم، چشم انداز خود را درک کنیم و به مشتریان خود و یکدیگر خدمات بهتری ارائه دهیم.
+                    {t("teachers.content.subtitle")}
                 </span>
             </div>
 

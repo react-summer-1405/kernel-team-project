@@ -1,8 +1,11 @@
 import { useNavigate } from "react-router-dom"
 import panelPic from "../../../../assets/pictures/home/Frame.svg"
-import { getItem } from "../../../../hooks/local-storage/Index";
+import { getItem } from "../../../../hooks/local-storage/index";
 import toast from "react-hot-toast";
+import { useTranslation } from "react-i18next"
 const LandingStudentPanel = () => {
+
+    const { t } = useTranslation()
 
     const navigate = useNavigate()
 
@@ -13,7 +16,7 @@ const LandingStudentPanel = () => {
             navigate("/panel/dashboard")
         }
         else {
-            toast("برای دسترسی به این پخش ابتدا لاگین کنید")
+            toast(t("homeSiteInfo.studentPanel.loginRequired"))
         }
     }
 
@@ -25,15 +28,15 @@ const LandingStudentPanel = () => {
 
             <div className="w-[90%] mx-auto mt-5">
                 <h1 className="text-3xl font-bold">
-                    پنل اختصاصی دانشجو
+                    {t("homeSiteInfo.studentPanel.title")}
                 </h1>
 
                 <div className="w-[40%] h-fit text-wrap mt-5 text-[#272727] dark:text-[#eee]">
-                    پنل های اختصاصی دانشجویی برای مدیریت دوره ها و تمرین ها
+                    {t("homeSiteInfo.studentPanel.description")}
                 </div>
             </div>
 
-            <img src={panelPic} className="absolute w-[85%] left-0 bottom-0"/>
+            <img src={panelPic} className="absolute w-[85%] end-0 bottom-0"/>
         </div>
     )
 }

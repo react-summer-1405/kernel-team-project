@@ -1,6 +1,9 @@
 import courseIcon from "../../../../assets/icons/courses/course-svgrepo-com.svg"
+import { useTranslation } from "react-i18next"
 
 const CourseUpperPart = ({upperProps , coursesStyleType}) => {
+
+    const { t } = useTranslation()
 
     const {
         picture , 
@@ -72,7 +75,7 @@ const CourseUpperPart = ({upperProps , coursesStyleType}) => {
                 "
             >
                 <div className="w-2 h-2 rounded-full bg-(--color-danger) animate-bounce"></div>
-                درحال برگزاری 
+                {t("coursePackage.live")}
             </div>}
         </div>
     )

@@ -2,21 +2,25 @@ import teacherIcon from "../../../../assets/icons/aboutUs/SVG.svg"
 import courseIcon from "../../../../assets/icons/aboutUs/SVG(1).svg"
 import licenseIcon from "../../../../assets/icons/aboutUs/Vector.svg"
 import { AboutSkillPackage } from "./skillPack/AboutSkillPackage"
+import { useTranslation } from "react-i18next"
 
 const AboutSkills = () => {
+
+    const { t, i18n } = useTranslation()
+
     return (
         <div className="my-30 ">
             <div className="flex flex-col items-center gap-4 text-center">
                 <h1 className="text-4xl font-bold">
-                    آنچه ما ارائه می دهیم
+                    {t("aboutUs.skills.title")}
                 </h1>
                 <span className="text-(--color-body)">
-                    یادگیری مهارت های جدید در زمان و جایی که تو دوست داری
+                    {t("aboutUs.skills.subtitle")}
                 </span>
             </div>
 
             <div 
-                dir="rtl"
+                dir={i18n.dir()}
                 className={`
                     w-full h-max my-12 
                     flex flex-row
@@ -26,22 +30,22 @@ const AboutSkills = () => {
             >
                 <AboutSkillPackage 
                     icon={teacherIcon} 
-                    title="معلمان متخصص" 
-                    desc="معلمان متخصص با دانش و تجربه خود، راهنمایی‌های موثری برای دانش‌آموزان ارائه می‌دهند." 
+                    title={t("aboutUs.skills.teachers.title")} 
+                    desc={t("aboutUs.skills.teachers.desc")} 
                     bgcolor="--color-primary"
                 />
 
                 <AboutSkillPackage 
                     icon={courseIcon} 
-                    title="دوره های موثر" 
-                    desc="دوره‌های مؤثر، توانمندی‌های یادگیرندگان را به‌طرز چشم‌گیری بهبود می‌بخشند."
+                    title={t("aboutUs.skills.courses.title")} 
+                    desc={t("aboutUs.skills.courses.desc")}
                     bgcolor="--color-PartCard2"
                 />
 
                 <AboutSkillPackage 
                     icon={licenseIcon} 
-                    title="دریافت گواهینامه" 
-                    desc="دریافت گواهینامه نشان‌دهنده توانایی و تخصص فرد در یک حوزه خاص است."
+                    title={t("aboutUs.skills.license.title")} 
+                    desc={t("aboutUs.skills.license.desc")} 
                     bgcolor="--color-done2"
                 />
             </div>

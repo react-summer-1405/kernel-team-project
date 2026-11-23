@@ -2,6 +2,7 @@ import { useEffect, useState } from "react"
 import { MapContainer, TileLayer , Marker, useMapEvents, useMap } from "react-leaflet"
 import "leaflet/dist/leaflet.css"
 import toast from "react-hot-toast"
+import { useTranslation } from "react-i18next"
 import currentLocationIconLight from "../../../assets/icons/panel/current-location-svgrepo-comLight.svg"
 // import currentLocationIconDark from "../../../assets/icons/panel/current-location-svgrepo-comDark.svg"
 
@@ -30,6 +31,8 @@ const MapController = ({position}) => {
 
 const LocationPicker = ({setLocation = undefined , isAbsolute = false , coordinates , userInfo = undefined}) => {
 
+    const { t } = useTranslation()
+
     const [position, setPosition] = useState(coordinates)
 
     const [selected, setSelected] = useState(null)
@@ -54,8 +57,8 @@ const LocationPicker = ({setLocation = undefined , isAbsolute = false , coordina
                 })
             },
             () => {
-                console.log("دسترسی به موقعیت مکانی ممکن نیست")
-                toast.error("دسترسی به موقعیت مکانی ممکن نیست")
+                console.log(t("locationPicker.error"))
+                toast.error(t("locationPicker.error"))
             }
         )
     }
@@ -76,7 +79,7 @@ const LocationPicker = ({setLocation = undefined , isAbsolute = false , coordina
                 "
             >
                 <img src={currentLocationIconLight} className="h-8" />
-                موقعیت فعلی من
+                {t("locationPicker.currentLocation")}
             </button>}
 
             <MapContainer

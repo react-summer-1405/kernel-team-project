@@ -3,8 +3,11 @@ import calendarIcon from "../../../../assets/icons/courses/calendar-03-stroke-ro
 import studentsIcon from "../../../../assets/icons/courses/students-stroke-rounded 1.svg"
 import { CourseNameAndRate } from "./nameAndRate/CourseNameAndRate"
 import { CoursePriceAndLike } from "./priceAndLike/CoursePriceAndLike"
+import { useTranslation } from "react-i18next"
 
 const CourseBottomPart = ({bottomProps , coursesStyleType}) => {
+
+    const { t, i18n } = useTranslation()
 
     const {
         name ,
@@ -20,9 +23,11 @@ const CourseBottomPart = ({bottomProps , coursesStyleType}) => {
         description
     } = bottomProps
 
+    const isFa = i18n.resolvedLanguage === "fa"
+
     const handleDate = (date) => {
-        return new Intl.DateTimeFormat("fa-IR" , {
-            calendar: "persian",
+        return new Intl.DateTimeFormat(isFa ? "fa-IR" : "en-US" , {
+            calendar: isFa ? "persian" : "gregory",
             year: "numeric",
             month: "long",
             day: "numeric",
@@ -58,13 +63,13 @@ const CourseBottomPart = ({bottomProps , coursesStyleType}) => {
             <div className="w-full flex items-center gap-2 truncate">
                 <img src={calendarIcon} className="h-full" />
                 {handleDate(time)}
-                <span className="text-(--color-body) dark:text-(--bg-NightMode)">(شروع)</span>
+                <span className="text-(--color-body) dark:text-(--bg-NightMode)">{t("coursePackage.start")}</span>
             </div>
 
             {/* students count */}
             <div className="w-full flex items-center gap-2 truncate">
                 <img src={studentsIcon} className="h-full" />
-                {students} دانشجو
+                {t("coursePackage.students", { count: students ?? 0 })}
             </div>
 
             {/* price and like */}
