@@ -3,8 +3,11 @@ import { useDispatch } from "react-redux"
 import { setCategoryValue } from "../../../../../../hooks/redux/CourseFilterSlice"
 import { useQuery } from "@tanstack/react-query"
 import { getNewsCategoryList } from "../../../../../../services/api/get-data/GetNews"
+import { useTranslation } from "react-i18next"
 
 const NewsCategoryFilter = () => {
+
+    const { t } = useTranslation()
 
     const dispatch = useDispatch()
 
@@ -17,13 +20,13 @@ const NewsCategoryFilter = () => {
         <div className="md:w-[90%] w-80 max-md:text-sm">
             <label htmlFor="courseCategory" className="flex items-center gap-2">
                 <img src={catIcon} className="md:w-[11%] w-[5%]" />
-                دسته‌بندی
+                {t("news.filter.category")}
             </label>
 
             {newsCategoryList.isPending ? 
             <div className="w-6 h-6 rounded-full border-b-2 animate-spin"></div> :
             newsCategoryList.isError ?
-            <div className="text-(--color-danger)">مشکلی در دریافت لیست دسته بندی ها بوجود آمده است {newsCategoryList.error?.message}</div> :
+            <div className="text-(--color-danger)">{t("news.errors.category")} {newsCategoryList.error?.message}</div> :
 
             <select 
                 name="category" 
@@ -36,9 +39,9 @@ const NewsCategoryFilter = () => {
                     md:text-[15px] text-[12px]
                 "
             >
-                <option value="" className="text-(--color-body)"> انتخاب کنید </option>
+                <option value="" className="text-(--color-body)"> {t("news.filter.select")} </option>
                 {newsCategoryList?.data?.map((item) => ( 
-                    <option value={item?.id}> {item?.categoryName} </option>
+                    <option key={item?.id} value={item?.id}> {item?.categoryName} </option>
                 ))}
             </select>}
         </div>

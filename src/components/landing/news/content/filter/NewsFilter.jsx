@@ -3,8 +3,11 @@ import { NewsCategoryFilter } from "./category/NewsCategoryFilter"
 import { NewsDateFilter } from "./date/NewsDateFilter"
 import { NewsSortFilter } from "./sort/NewsSortFilter";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 
 const NewsFilter = () => {
+
+    const { t } = useTranslation()
 
     const [filterHumber, setFilterHumber] = useState(false)
 
@@ -34,7 +37,7 @@ const NewsFilter = () => {
                     rounded-4xl cursor-pointer
                 `}
             >
-                {!filterHumber &&  "ترتیب و فیلتر"}
+                {!filterHumber &&  t("news.filter.toggle")}
             </div>
 
             {/* search */}

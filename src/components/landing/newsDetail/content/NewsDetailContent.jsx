@@ -4,24 +4,27 @@ import toast from "react-hot-toast"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { addNewsRate } from "../../../../services/api/post-data/AddRate"
 import starIcon from "../../../../assets/icons/courses/star.svg"
+import { useTranslation } from "react-i18next"
 
 export const NewsDetailContent = ({newsData}) => {
+
+    const { t, i18n } = useTranslation()
 
     const queryClient = useQueryClient()
 
     const rateMutation = useMutation({
         mutationFn: addNewsRate,
         onSuccess: () => {
-            toast.success("امتیاز شما با موفقیت ثبت شد")
+            toast.success(t("newsDetail.content.rateSuccess"))
             queryClient.invalidateQueries({ queryKey: ["newsList"] })
         },
         onError: (error) => {
-            toast.error("مشکلی پیش آمده " + error.message)
+            toast.error(`${t("comments.problem")} ${error.message}`)
         },
     })
 
     useEffect(() => {
-        if (rateMutation.isPending) toast("در حال ثبت امتیاز شما")
+        if (rateMutation.isPending) toast(t("newsDetail.content.ratePending"))
     }, [rateMutation])
 
     const handleRating = (value) => {
@@ -34,15 +37,15 @@ export const NewsDetailContent = ({newsData}) => {
     }
 
     return (
-        <article dir="rtl" className="flex flex-col gap-6 text-sm leading-7 w-full lg:w-167">
+        <article dir={i18n.dir()} className="flex flex-col gap-6 text-sm leading-7 w-full lg:w-167">
 
             <p> {newsData?.describe} </p>
 
             {/* امتیاز */}
-            <div dir='rtl' className="flex items-center gap-2">
+            <div dir={i18n.dir()} className="flex items-center gap-2">
                 <div className="flex flex-row items-center gap-1">
 
-                    <div title="میانگین امتیاز" className="flex items-start text-sm">
+                    <div title={t("newsDetail.content.averageRate")} className="flex items-start text-sm">
                         (<p className="w-10 truncate" dir="ltr">{newsData?.newsRate?.avg}</p>
                         <img src={starIcon} className="w-4 mr-0.5" />)
                     </div>
@@ -60,7 +63,7 @@ export const NewsDetailContent = ({newsData}) => {
                         activeColor="#ffd700"
                     />
                 </div>
-                <span>امتیاز بدید</span>
+                <span>{t("newsDetail.content.rateIt")}</span>
             </div>
         </article>
     )

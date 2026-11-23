@@ -6,8 +6,11 @@ import { useDispatch, useSelector } from "react-redux"
 import { setTotalPages } from "../../../../../hooks/redux/PaginationSlice"
 import { getNewsFilterPage } from "../../../../../services/api/get-data/GetNews"
 import { NewsPackage } from "../../../../common/newsPackage/NewsPakage"
+import { useTranslation } from "react-i18next"
 
 const NewsList = ({coursesStyleType}) => {
+
+    const { t } = useTranslation()
 
     const dispatch = useDispatch()
 
@@ -34,9 +37,9 @@ const NewsList = ({coursesStyleType}) => {
     })
 
     useEffect(() => {
-        if (isError) return toast.error("خطایی رخ داده است")
+        if (isError) return toast.error(t("comments.genericError"))
         console.log(data , isPending , isError , courseFilter?.categoryValue)
-    }, [isPending , isError , data , courseFilter])
+    }, [isPending , isError , data , courseFilter , t])
     
 
     useEffect(() => {

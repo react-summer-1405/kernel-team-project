@@ -9,8 +9,11 @@ import CoursesDetailHeader from './header/CoursesDetailHeader'
 import { getCoursesFilterPage } from '../../../services/api/get-data/CoursesDetail'
 import OtherCourses from './comments/OtherCourses'
 import { CoursesList } from '../courses/content/coursesList/CoursesList'
+import { useTranslation } from "react-i18next"
 
 const CoursesDetail = () => {
+
+    const { t } = useTranslation()
 
     const {id}= useParams()
 
@@ -23,9 +26,9 @@ const CoursesDetail = () => {
     })
 
     useEffect(() => {
-        if (isError) return toast.error("خطایی رخ داده است")
+        if (isError) return toast.error(t("comments.genericError"))
         // console.log(data , isPending , isError)
-    }, [isPending , isError , data])
+    }, [isPending , isError , data , t])
     
 
 return (

@@ -7,8 +7,11 @@ import { useQuery } from '@tanstack/react-query'
 import { getNewsDetailPage } from '../../../services/api/get-data/GetNews'
 import { Fragment, useEffect } from 'react'
 import toast from 'react-hot-toast'
+import { useTranslation } from "react-i18next"
 
 const NewsDetail = () => {
+
+    const { t } = useTranslation()
 
     const {id}= useParams()
 
@@ -21,8 +24,8 @@ const NewsDetail = () => {
     })
 
     useEffect(() => {
-        if (isError) return toast.error("خطایی رخ داده است")
-    }, [isError])
+        if (isError) return toast.error(t("comments.genericError"))
+    }, [isError , t])
     
 
 return (

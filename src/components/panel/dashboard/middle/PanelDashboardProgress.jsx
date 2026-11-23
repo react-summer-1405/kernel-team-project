@@ -4,8 +4,13 @@ import { buildStyles, CircularProgressbar } from "react-circular-progressbar"
 import { useGSAP } from "@gsap/react"
 import gsap from "gsap"
 import editIcon from "../../../../assets/icons/panel/dashboard/pencil-edit-01-stroke-rounded 2.svg"
+import { useTranslation } from "react-i18next"
+
 
 const PanelDashboardProgress = ({progress}) => {
+
+    const { t, i18n } = useTranslation()
+
 
     const [animatedProgress, setAnimatedProgress] = useState(0)
 
@@ -23,9 +28,9 @@ const PanelDashboardProgress = ({progress}) => {
     const color = progress == 100 ? "#3772FF" : progress > 79 ? "#DE59FF" : "#FFC619"
 
     return (
-        <div className="order-3 w-75 h-76 py-5 bg-white dark:bg-gray-900 shadow rounded-2xl hidden lg:flex flex-col items-center justify-between">
+        <div className="order-3 w-75 h-76 py-5 bg-white dark:bg-gray-900 shadow rounded-2xl hidden lg:flex flex-col items-center justify-between" dir={i18n.dir()}>
             <div className="w-[90%] mx-auto flex items-center justify-between"> 
-                وضعیت اطلاعات حساب
+                {t("PanelDashboardProgress.text1")}
                 <Link to={"/panel/profile/editProfile"}>
                     <img src={editIcon} className="h-6" />
                 </Link>
@@ -52,7 +57,7 @@ const PanelDashboardProgress = ({progress}) => {
                     text-[14px] text-center
                 `}
             >
-                {progress == 100 ? "پروفایل شما کامل است:)" : progress > 79 ? ` شما بیشتر از ${"%" + progress} پروفایل خود را تکمیل کرده اید ` : "برای شرکت در دوره ها باید حداقل ٪ ۸۰ از پروفایل خود را تکمیل کنید."}
+                {progress == 100 ? t("PanelDashboardProgress.progress.text1") : progress > 79 ? `${t("PanelDashboardProgress.progress.text2")} ${"%" + progress} ${t("PanelDashboardProgress.progress.text3")}` : t("PanelDashboardProgress.progress.text4") }
             </div>
         </div>
     )

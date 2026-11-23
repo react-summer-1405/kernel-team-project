@@ -1,9 +1,12 @@
 import { Link, useNavigate } from "react-router-dom"
+import { Trans, useTranslation } from "react-i18next"
 import userIcon from "../../../../../assets/icons/courseDetail/user-story-stroke-rounded 1.svg"
 import profileIcon from "../../../../../assets/icons/courseDetail/profile-stroke-rounded 1.svg"
 import checkIcon from "../../../../../assets/icons/courseDetail/checkmark-circle-03-stroke-rounded 1.svg"
 
 const CourseReserveModal = ({showModal , setShowModal}) => {
+
+    const { t, i18n } = useTranslation()
 
     const navigate = useNavigate()
 
@@ -18,11 +21,11 @@ const CourseReserveModal = ({showModal , setShowModal}) => {
                 flex flex-col items-center justify-between 
                 z-50 rounded-2xl text-center
             `}
-            dir="rtl"
+            dir={i18n.dir()}
         >
             
             <div className="py-2 px-4 w-full bg-(--color-done2) rounded-4xl text-nowrap text-white text-[15px] flex items-center gap-1">
-                دوره با موفقیت به لیست رزرو های شما اضافه شد
+                {t("coursesDetail.modal.success")}
                 <img src={checkIcon} className="h-5" />
             </div>
 
@@ -37,7 +40,7 @@ const CourseReserveModal = ({showModal , setShowModal}) => {
                     <div className="w-18 h-18 rounded-full bg-(--color-primary) shadow flex items-center justify-center">
                         <img src={userIcon} className="w-[50%]" />
                     </div>
-                    رزرو من
+                    {t("coursesDetail.modal.myReserve")}
                 </div>
 
                 <div className="mt-7 flex items-center">
@@ -49,16 +52,17 @@ const CourseReserveModal = ({showModal , setShowModal}) => {
                     <div className="w-18 h-18 rounded-full border-2 border-(--color-Footer) shadow flex items-center justify-center">
                         <img src={profileIcon} className="w-[50%]" />
                     </div>
-                    دوره من
+                    {t("coursesDetail.modal.myCourse")}
                 </div>
             </div>
 
             <p className="text-(--color-body)">
-                بعد از تایید ادمین مربوط دوره شما به
-                <Link to={"/panel/myCourses"} className="mx-1 text-nowrap text-(--color-heading) underline">
-                    دوره من 
-                </Link>
-                اضافه خواهد شد
+                <Trans
+                    i18nKey="coursesDetail.modal.note"
+                    components={{
+                        link: <Link to={"/panel/myCourses"} className="text-(--color-heading) underline" />
+                    }}
+                />
             </p>
 
             <div className="flex items-center justify-between w-full">
@@ -76,7 +80,7 @@ const CourseReserveModal = ({showModal , setShowModal}) => {
                     " 
                     type="button"
                 >
-                    لیست رزرو های من
+                    {t("coursesDetail.modal.reserveList")}
                 </button>
 
                 <button 
@@ -88,7 +92,7 @@ const CourseReserveModal = ({showModal , setShowModal}) => {
                         transition-colors shadow
                     " type="button"
                 >
-                    باشه
+                    {t("coursesDetail.modal.ok")}
                 </button>
             </div>
         </div>

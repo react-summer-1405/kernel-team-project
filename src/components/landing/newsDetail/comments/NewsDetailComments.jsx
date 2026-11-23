@@ -12,8 +12,11 @@ import { useSelector } from "react-redux"
 import { addNewsComment } from "../../../../services/api/post-data/AddComment"
 import * as Yup from "yup"
 import { getNewsComments } from "../../../../services/api/get-data/GetNews"
+import { useTranslation } from "react-i18next"
 
 export const NewsDetailComments = ({newsData}) => {
+
+    const { t, i18n } = useTranslation()
 
     const profileInfo = useSelector((state) => state.profileInfo?.userInfo)
 
@@ -31,42 +34,48 @@ export const NewsDetailComments = ({newsData}) => {
     })
 
     useEffect(() => {
-        if (newsComments.isError) return toast.error("خطایی رخ داده است" + newsComments.error.message)
+        if (newsComments.isError) return toast.error(`${t("comments.genericError")} ${newsComments.error.message}`)
         console.log(newsComments.data , newsComments.isPending , newsComments.isError )
     }, [newsComments])
 
     const createNewsComment = useMutation({
         mutationFn: addNewsComment,
         onSuccess: () => {
-            toast.success("نظر شما در انتظار تایید است"),
+            toast.success(t("comments.awaitingApproval")),
             queryClient.invalidateQueries({
                 
                 queryKey:["newsList"]
             })
         },
         onError: (error) => {
-            toast.error("مشکلی پیش آمده " + error.message)
+            toast.error(`${t("comments.problem")} ${error.message}`)
         },
     })
 
     useEffect(() => {
-        if (createNewsComment.isPending) toast("در حال بارگذاری...")
+        if (createNewsComment.isPending) toast(t("comments.loading"))
     }, [createNewsComment])
     
 
     const validationSchema = Yup.object({
-        title: Yup.string().required("وارد کردن عنوان اجباریه").min(3,"یکم به خودت زحمت بده").max(20 , "دیگه تومار ننویس که"),
-        describe: Yup.string().required("اگه نمیخوای نظر بدی وقت مارو نگیر").min(3,"خسته نشی").max(80 , "چخبره؟"),
+        title: Yup.string()
+            .required(t("comments.validation.titleRequired"))
+            .min(3 , t("comments.validation.titleMin"))
+            .max(20 , t("comments.validation.titleMax")),
+        describe: Yup.string()
+            .required(t("comments.validation.bodyRequired"))
+            .min(3 , t("comments.validation.bodyMin"))
+            .max(80 , t("comments.validation.bodyMax")),
     })
 
     return (
-        <section dir="rtl" className="flex flex-col w-full lg:w-165">
-            <h2 className="text-3xl  py-3">نظرات</h2>
+        <section dir={i18n.dir()} className="flex flex-col w-full lg:w-165">
+            <h2 className="text-3xl  py-3">{t("newsDetail.comments.title")}</h2>
 
             <div className="border-4 border-gray-200 rounded-3xl p-3 flex flex-col gap-6 transition-all">
                 <button className="w-full flex items-center justify-center gap-2 bg-gray-100 text-[#787878] text-sm rounded-full py-2">
                     <img src={comment} alt='' className='w-5 h-5'/>
-                    نظر شما
+                    {t("newsDetail.comments.yourComment")}
                 </button>
 
                 {newsComments?.isPending ? <Loading hero={false} lines={4} /> :
@@ -83,7 +92,7 @@ export const NewsDetailComments = ({newsData}) => {
                     className="w-full flex items-center justify-center gap-2 bg-gray-100 text-[#787878] text-sm rounded-full py-2"
                 >
                     <img src={commentMore} alt='' className='w-5 h-5'/>
-                    نمایش {showMore ? "کمتر" : "بیشتر"}
+                    {showMore ? t("newsDetail.comments.showLess") : t("newsDetail.comments.showMore")}
                 </button>
 
                 {/* add comment */}
@@ -104,7 +113,7 @@ export const NewsDetailComments = ({newsData}) => {
                             {/* title */}
                             <Field 
                                 name="title" 
-                                placeholder="عنوان نظر را وارد کنید" 
+                                placeholder={t("comments.titlePlaceholder")} 
                                 className="w-1/2 h-8 text-[12px] bg-(--color-body3) p-2 rounded-2xl"
                             />
                             <ErrorMessage name="title" className='text-red-600' component={"span"}/>
@@ -112,7 +121,7 @@ export const NewsDetailComments = ({newsData}) => {
                             {/* describe */}
                             <Field 
                                 name="describe" 
-                                placeholder=" نظر خود را بنویسید"
+                                placeholder={t("comments.bodyPlaceholder")}
                                 className="w-full h-30 text-[12px] bg-(--color-body3) p-2 rounded-2xl resize-none"
                                 as="textarea"
                             />
@@ -126,7 +135,7 @@ export const NewsDetailComments = ({newsData}) => {
                                     text-white text-[14px] cursor-pointer
                                 "
                             > 
-                                ثبت نظر 
+                                {t("comments.submit")}
                             </button>
                         </Form>
                     </Formik>
