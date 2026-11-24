@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useState } from "react";
 import {
   Alert,
   Badge,
@@ -15,34 +15,32 @@ import {
   Table,
   UncontrolledTooltip,
 } from "reactstrap";
-import { CheckSquare, Eye } from "react-feather";
+import { CheckSquare, Eye, PlusCircle } from "react-feather";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-// import ticketModal from '../@core/components/Ticket/ticketModal'
 import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import { getMyTicketsUser } from "../../../services/api/get-data/GetTicket";
 import { patchCloseTicketUser } from "../../../services/api/patch-data/PatchTickets";
 
 import "../../../assets/Styles/course-comments.scss";
-// import "bootstrap/dist/css/bootstrap.min.css";
 import "../../../assets/bootstrap-scoped.css";
 import { TicketModal } from "./TicketModal";
+import { TicketReviewModal } from "./TicketReviewModal";
 
 const PAGE_SIZES = [10, 20, 50];
 
 const Tickets = () => {
-
   const [pageSize, setPageSize] = useState(10);
   const [page, setPage] = useState(1);
   const [modalTarget, setModalTarget] = useState(null);
+  const [reviewTarget, setReviewTarget] = useState(null);
   const [value, setValue] = useState("");
+  const [ticketId, setTicketId] = useState("");
 
   const navigate = useNavigate();
 
-  const [perPage, setPerPage] = useState(50);
-
   const params = {
-    perPage: perPage,
+    perPage: pageSize,
   };
 
   const {
@@ -53,14 +51,10 @@ const Tickets = () => {
     isFetching,
     refetch,
   } = useQuery({
-    queryKey: ["tickets"],
+    queryKey: ["tickets", params],
     queryFn: () => getMyTicketsUser(params),
     retry: false,
   });
-
-  useEffect(() => {
-    setPerPage(data?.length);
-  }, [data]);
 
   const pageCount = Math.max(1, Math.ceil(data?.length / pageSize));
   const current = Math.min(page, pageCount);
@@ -74,16 +68,17 @@ const Tickets = () => {
 
   const queryClient = useQueryClient();
 
-  const acceptTicket = useMutation({
+  const closeTicket = useMutation({
     mutationFn: patchCloseTicketUser,
     onSuccess: () => {
-      (queryClient.invalidateQueries({
+      ((queryClient.invalidateQueries({
         queryKey: ["tickets"],
       }),
-        toast.success("تیکت مورد نظر پذیرفته شد"));
+      toast.success("تیکت مورد نظر بسته شد")),
+        setTicketId(""));
     },
     onError: (error) => {
-      toast.error(error.message);
+      (toast.error(error.message), setTicketId(""));
     },
   });
 
@@ -91,7 +86,7 @@ const Tickets = () => {
     return row?.isDone ? (
       <Badge
         color={row.supporterId ? "light-danger" : "light-success"}
-        style={{ backgroundColor:"#ef4444"}}
+        style={{ backgroundColor: "#ef4444" }}
         pill
       >
         بسته شده
@@ -99,7 +94,7 @@ const Tickets = () => {
     ) : (
       <Badge
         color={row.supporterId ? "#3b82f6" : "#f59e0b"}
-        style={{ backgroundColor: row.supporterId ? "#3b82f6" : "#f59e0b"}}
+        style={{ backgroundColor: row.supporterId ? "#3b82f6" : "#f59e0b" }}
         pill
       >
         {row.supporterId ? "درحال بررسی" : "درانتظار تایید"}
@@ -155,7 +150,9 @@ const Tickets = () => {
       <Fragment key={c.id}>
         <tr>
           <td className="fw-bold">{c.title}</td>
-          <td className="fw-bold">{c.supporterId ?? "این تیکت پشتیبانی ندارد"}</td>
+          <td className="fw-bold">
+            {c.supporterId ?? "این تیکت پشتیبانی ندارد"}
+          </td>
           <td className="text-muted">{ActiveDeActiveTickets(c)}</td>
           <td className="fw-bold">
             {new Date(c.updateDate).toLocaleDateString("fa-IR-u-nu-latn", {
@@ -184,35 +181,38 @@ const Tickets = () => {
                 مشاهده جزئیات
               </UncontrolledTooltip>
 
-              {!c.isDone && (
-                <Fragment>
-                  <>
-                    <button
-                      disabled={acceptTicket.isPending}
-                      type="button"
-                      id={`accept-${c.id}`}
-                      aria-label="بستن"
-                      onClick={() => {
-                        acceptTicket.mutate(c.id);
-                      }}
-                    >
-                      {acceptTicket.isPending ? (
-                        <Spinner size="sm" className="me-50" />
-                      ) : (
-                        <CheckSquare size={16} />
-                      )}
-                    </button>
-                    <span
-                      className="course-comments__slot"
-                      aria-hidden="true"
-                    />
-                  </>
+              <Fragment>
+                <>
+                  <button
+                    disabled={closeTicket.isPending}
+                    type="button"
+                    id={`close-${c.id}`}
+                    aria-label={c.isDone ? "بازخورد" : "بستن"}
+                    onClick={() => {
+                      if (c.isDone) {
+                        setReviewTarget("open");
+                        setTicketId(c.id);
+                      } else {
+                        closeTicket.mutate(c.id);
+                        setTicketId(c.id);
+                      }
+                    }}
+                  >
+                    {closeTicket.isPending && c.id == ticketId ? (
+                      <Spinner size={12} />
+                    ) : c.isDone ? (
+                      <PlusCircle size={16} />
+                    ) : (
+                      <CheckSquare size={16} />
+                    )}
+                  </button>
+                  <span className="course-comments__slot" aria-hidden="true" />
+                </>
 
-                  <UncontrolledTooltip target={`accept-${c.id}`}>
-                    بستن
-                  </UncontrolledTooltip>
-                </Fragment>
-              )}
+                <UncontrolledTooltip target={`close-${c.id}`}>
+                  {c.isDone ? "افزودن بازخورد" : "بستن"}
+                </UncontrolledTooltip>
+              </Fragment>
             </div>
           </td>
         </tr>
@@ -289,7 +289,7 @@ const Tickets = () => {
               <tr>
                 <th>نام تیکت</th>
                 <th>آیدی پشتیبانی</th>
-                <th>وضعبت</th>
+                <th>وضعیت</th>
                 <th>آخرین بروزرسانی</th>
                 <th className="text-center mx-auto" style={{ width: "200px" }}>
                   عملیات
@@ -343,6 +343,14 @@ const Tickets = () => {
           isOpen={!!modalTarget}
           toggle={() => setModalTarget(null)}
           loading={isPending}
+        />
+
+        <TicketReviewModal
+          isOpen={!!reviewTarget}
+          toggle={() => setReviewTarget(null)}
+          loading={isPending}
+          ticketId={ticketId} 
+          setTicketId={setTicketId}
         />
       </Card>
     </div>

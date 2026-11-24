@@ -100,7 +100,7 @@ const TicketModal = (props) => {
               )}
             </div>
 
-            <div className="mb-1">
+            <div className="mb-3">
               <Label className="form-label" for="ticket-describe">
                 توضیحات
               </Label>
@@ -110,9 +110,11 @@ const TicketModal = (props) => {
                 render={({ field }) => (
                   <Input
                     id="ticket-describe"
+                    type="textarea"
                     placeholder="توضیحات را وارد کنید"
                     invalid={!!errors.describe}
                     {...field}
+                    className="max-h-50 min-h-15"
                   />
                 )}
               />

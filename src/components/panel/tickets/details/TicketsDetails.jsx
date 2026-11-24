@@ -26,7 +26,7 @@ const TicketsDetails = () => {
         <div className="content-wrapper">
           <div className="content-body">
             {ticketDetails.isPending ? (
-              <div className="d-flex flex-column justify-content-center align-items-center h-10 ticket-text-bg">
+              <div className="d-flex flex-column justify-content-center align-items-center h-fit ticket-text-bg">
                 <Spinner
                   className="start-chat-text"
                   style={{ width: "100px", height: "100px" }}

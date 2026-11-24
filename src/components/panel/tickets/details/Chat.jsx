@@ -192,8 +192,6 @@ const ChatLog = (props) => {
     }
   };
 
-  // ** ChatWrapper tag based on chat's length
-
   return (
     <div className="chat-app-window" style={{ marginTop: "30px" }}>
       {ticketMessages && (
@@ -227,18 +225,25 @@ const ChatLog = (props) => {
                 <div className="start-chat-icon mb-1">
                   <MessageSquare style={{ height: "100px", width: "100px" }} />
                 </div>
-                <h4 className="start-chat-text text-large-3">شروع مکالمه</h4>
+                <h4 className="start-chat-text text-large-3">فعلا هیچ پیامی ندارید</h4>
               </div>
             )}
           </div>
 
           <Form className="chat-app-form" onSubmit={(e) => handleSendMsg(e)}>
             <InputGroup className="input-group-merge me-1 form-send-message">
-              <Input
-                value={msg}
-                onChange={(e) => setMsg(e.target.value)}
-                placeholder="پیام خود را وارد کنید"
-              />
+              {
+                <Input
+                  value={msg}
+                  disabled={ticketData?.isDone}
+                  onChange={(e) => setMsg(e.target.value)}
+                  placeholder={
+                    ticketData?.isDone
+                      ? "این تیکت بسته شده است"
+                      : "پیام خود را وارد کنید"
+                  }
+                />
+              }
               {autoCompleteData?.length > 0 && (
                 <ListGroup className="position-absolute bottom-100 w-100 mb-1 shadow">
                   {autoCompleteData.map((item, index) => (
@@ -260,17 +265,19 @@ const ChatLog = (props) => {
                 </ListGroup>
               )}
             </InputGroup>
-            <Button
-              disabled={sendMessageSupporter?.isPending}
-              className="send"
-              color="primary"
-            >
-              {!sendMessageSupporter?.isPending ? (
-                <Send size={18} />
-              ) : (
-                <Spinner size={18} />
-              )}
-            </Button>
+            
+              <Button
+                disabled={sendMessageSupporter?.isPending || ticketData?.isDone}
+                className="send"
+                color="primary"
+              >
+                {!sendMessageSupporter?.isPending ? (
+                  <Send size={18} />
+                ) : (
+                  <Spinner size={18} />
+                )}
+              </Button>
+            
           </Form>
         </div>
       )}
