@@ -23,9 +23,13 @@ import toast from "react-hot-toast";
 import { getAutoComplete } from "../../../../services/api/get-data/GetTicket";
 import { patchSeenMessage } from "../../../../services/api/patch-data/PatchTickets";
 import { postSendMessageUser } from "../../../../services/api/post-data/PostTickets";
+import { useTranslation } from "react-i18next";
 // import Avatar from "../../../common/avatar";
 
 const ChatLog = (props) => {
+
+  const { t, i18n } = useTranslation()
+
   // ** Props & Store
   const { ticketData } = props;
   const ticketMessages = ticketData?.ticketMessages || [];
@@ -193,7 +197,7 @@ const ChatLog = (props) => {
   };
 
   return (
-    <div className="chat-app-window" style={{ marginTop: "30px" }}>
+    <div className="chat-app-window" style={{ marginTop: "30px" }} dir={i18n.dir()}>
       {ticketMessages && (
         <div className={classnames("active-chat d-flex flex-column")}>
           <div className="chat-navbar">
@@ -202,7 +206,7 @@ const ChatLog = (props) => {
                 <div className="w-12 h-12 rounded-full bg-blue-500 flex items-center justify-center">
                   <UserPlus size={28} color="#fff" />
                 </div>
-                <h6 className="mb-0">پشتیبانی</h6>
+                <h6 className="mb-0">{t("panelTickets.text2")}</h6>
               </div>
             </header>
           </div>
@@ -225,7 +229,7 @@ const ChatLog = (props) => {
                 <div className="start-chat-icon mb-1">
                   <MessageSquare style={{ height: "100px", width: "100px" }} />
                 </div>
-                <h4 className="start-chat-text text-large-3">فعلا هیچ پیامی ندارید</h4>
+                <h4 className="start-chat-text text-large-3">{t("panelTickets.text3")}</h4>
               </div>
             )}
           </div>
@@ -239,8 +243,8 @@ const ChatLog = (props) => {
                   onChange={(e) => setMsg(e.target.value)}
                   placeholder={
                     ticketData?.isDone
-                      ? "این تیکت بسته شده است"
-                      : "پیام خود را وارد کنید"
+                      ? t("panelTickets.input.text1")
+                      : t("panelTickets.input.text2")
                   }
                 />
               }

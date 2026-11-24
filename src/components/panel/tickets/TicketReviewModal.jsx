@@ -22,8 +22,12 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 import { postAddOverviewOfAnExistTicket } from "../../../services/api/post-data/PostTickets";
 import "../../../assets/bootstrap-scoped.css";
+import { useTranslation } from "react-i18next";
 
 const TicketReviewModal = (props) => {
+
+  const { t, i18n } = useTranslation()
+
   const { isOpen, toggle, loading , ticketId , setTicketId } = props;
 
   const scopeRef = useRef(null);
@@ -34,7 +38,7 @@ const TicketReviewModal = (props) => {
   const defaultValues = { overview: "" };
 
   const buildingSchema = yup.object().shape({
-    overview: yup.string().trim().required("وارد کردن متن بازخورد الزامی است"),
+    overview: yup.string().trim().required(t("panelTickets.overview.required")),
   });
 
   const queryClient = useQueryClient();
@@ -43,7 +47,7 @@ const TicketReviewModal = (props) => {
     mutationFn: postAddOverviewOfAnExistTicket,
     onSuccess: () => {
       (queryClient.invalidateQueries({ queryKey: ["tickets"] }),
-        toast.success("نظر شما ثبت شد"),
+        toast.success(t("panelTickets.toast.success1")),
         toggle());
     },
     onError: (error) => {
@@ -60,7 +64,7 @@ const TicketReviewModal = (props) => {
       ticketId: ticketId,
     });
     }else {
-      toast.error("لطفا همه فیلد ها را پر کنید")
+      toast.error(t("panelTickets.toast.error"))
     }
   };
 
@@ -81,19 +85,19 @@ const TicketReviewModal = (props) => {
   }, [isOpen, reset]);
 
   return (
-    <div className="bootstrap-scope" ref={scopeRef}>
+    <div className="bootstrap-scope" ref={scopeRef} dir={i18n.dir()}>
       <Modal
         isOpen={isOpen}
         toggle={toggle}
         centered
         container={() => scopeRef.current}
       >
-        <ModalHeader toggle={toggle}>افزودن نظر</ModalHeader>
+        <ModalHeader toggle={toggle}>{t("panelTickets.modal.textHeader")}</ModalHeader>
         <ModalBody>
           <Form onSubmit={handleSubmit(handleOnSubmit)}>
             <div className="mb-1">
               <Label className="form-label" for="ticket-overview">
-                نظر
+                {t("panelTickets.modal.text1")}
               </Label>
               <Controller
                 name="overview"
@@ -102,7 +106,7 @@ const TicketReviewModal = (props) => {
                   <Input
                     id="ticket-overview"
                     type="textarea"
-                    placeholder="نظر خود را وارد کنید"
+                    placeholder={t("panelTickets.modal.placeholder")}
                     invalid={!!errors.overview}
                     {...field}
                     className="max-h-50 min-h-15"
@@ -130,7 +134,7 @@ const TicketReviewModal = (props) => {
                     className="form-label text-nowrap mr-14"
                     for="customSwitch"
                   >
-                    آیا مشکلتان حل شد؟
+                    {t("panelTickets.text")}
                   </Label>
                 </div>
               </Col>
@@ -151,7 +155,7 @@ const TicketReviewModal = (props) => {
                       activeColor="#ffd700"
                     />
                   </div>
-                  <span className="text-nowrap">امتیاز بدید</span>
+                  <span className="text-nowrap">{t("panelTickets.score.text")}</span>
                 </div>
               </Col>
             </Row>
@@ -165,7 +169,7 @@ const TicketReviewModal = (props) => {
                 {(loading || addOverview.isPending) && (
                   <Spinner size="sm" className="me-50" />
                 )}
-                ثبت بازخورد
+                {t("panelTickets.score.text1")}
               </Button>
               <Button
                 type="button"
@@ -174,7 +178,7 @@ const TicketReviewModal = (props) => {
                 onClick={toggle}
                 disabled={loading}
               >
-                انصراف
+                {t("panelTickets.textBack")}
               </Button>
             </div>
           </Form>

@@ -7,8 +7,12 @@ import "../../../../assets/Styles/app-chat-list.scss";
 import { Spinner } from "reactstrap";
 import ChatLog from "./Chat";
 import { getTicketDetails } from "../../../../services/api/get-data/GetTicket";
+import { useTranslation } from "react-i18next";
 
 const TicketsDetails = () => {
+
+  const { t, i18n } = useTranslation()
+
   const params = useParams();
   const ticketId = params.ticketId;
 
@@ -22,7 +26,7 @@ const TicketsDetails = () => {
 
   return (
     <Fragment>
-      <div className="bootstrap-scope">
+      <div className="bootstrap-scope" dir={i18n.dir()}>
         <div className="content-wrapper">
           <div className="content-body">
             {ticketDetails.isPending ? (
@@ -38,7 +42,7 @@ const TicketsDetails = () => {
               ticketDetails?.error?.message
             ) : (
               <h4 className="sidebar-toggle start-chat-text">
-                شما به این صفحه دسترسی ندارید
+                {t("panelTickets.text1")}
               </h4>
             )}
           </div>

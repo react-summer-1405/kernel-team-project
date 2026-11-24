@@ -1,4 +1,5 @@
 {
+    "textSearch": "Search ...",
     "textHeader": "Student",
     "textError": "Something went wrong",
     "note1": "Bahr Coding Academy",
@@ -21,11 +22,16 @@
         "MyReservation": "My reservations",
         "InterestOfTheCourse": "Favorite courses",
         "ArticlesInterest": "Favorite articles",
-        "profile": "Profile"
+        "profile": "Profile",
+        "tickets": "My tickets"
     },
     "modal": {
         "question": "Are you sure you want to log out?",
         "note": "If you log out, you will be redirected from this page to the landing page and you will need to log in again",
         "buttonsNote": "Log out"
+    },
+    "notFound": {
+        "title":"We couldn't find the page you were looking for!",
+        "textButton": "Home"
     }
 }

@@ -20,8 +20,12 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 import { createBase } from "../../../services/api/post-data/PostTickets";
 import "../../../assets/bootstrap-scoped.css";
+import { useTranslation } from "react-i18next";
 
 const TicketModal = (props) => {
+
+  const { t, i18n } = useTranslation()
+
   const { isOpen, toggle, loading } = props;
 
   const scopeRef = useRef(null);
@@ -29,8 +33,8 @@ const TicketModal = (props) => {
   const defaultValues = { problem: "", describe: "" };
 
   const buildingSchema = yup.object().shape({
-    problem: yup.string().trim().required("عنوان مشکل الزامی است"),
-    describe: yup.string().trim().required("توضیحات الزامی است"),
+    problem: yup.string().trim().required(t("panelTickets.problem.required")),
+    describe: yup.string().trim().required(t("panelTickets.describe.required")),
   });
 
   const queryClient = useQueryClient();
@@ -39,7 +43,7 @@ const TicketModal = (props) => {
     mutationFn: createBase,
     onSuccess: () => {
       (queryClient.invalidateQueries({ queryKey: ["tickets"] }),
-        toast.success("بیس جدید با موفقیت ساخته شد"),
+        toast.success(t("panelTickets.toast.success2")),
         toggle());
     },
     onError: (error) => {
@@ -67,7 +71,7 @@ const TicketModal = (props) => {
   }, [isOpen, reset]);
 
   return (
-    <div className="bootstrap-scope" ref={scopeRef}>
+    <div className="bootstrap-scope" ref={scopeRef} dir={i18n.dir()}>
       <Modal
         isOpen={isOpen}
         toggle={toggle}
@@ -75,13 +79,13 @@ const TicketModal = (props) => {
         container={() => scopeRef.current}
       >
         <ModalHeader toggle={toggle}>
-          افزودن بیس
+          {t("panelTickets.modal.textHeader1")}
         </ModalHeader>
         <ModalBody>
           <Form onSubmit={handleSubmit(handleOnSubmit)}>
             <div className="mb-1">
               <Label className="form-label" for="ticket-problem">
-                عنوان مشکل
+                {t("panelTickets.modal.text2")}
               </Label>
               <Controller
                 name="problem"
@@ -89,7 +93,7 @@ const TicketModal = (props) => {
                 render={({ field }) => (
                   <Input
                     id="ticket-problem"
-                    placeholder="عنوان مشکل را وارد کنید"
+                    placeholder={t("panelTickets.modal.placeholder1")}
                     invalid={!!errors.problem}
                     {...field}
                   />
@@ -102,7 +106,7 @@ const TicketModal = (props) => {
 
             <div className="mb-3">
               <Label className="form-label" for="ticket-describe">
-                توضیحات
+                {t("panelTickets.modal.text3")}
               </Label>
               <Controller
                 name="describe"
@@ -111,7 +115,7 @@ const TicketModal = (props) => {
                   <Input
                     id="ticket-describe"
                     type="textarea"
-                    placeholder="توضیحات را وارد کنید"
+                    placeholder={t("panelTickets.modal.placeholder2")}
                     invalid={!!errors.describe}
                     {...field}
                     className="max-h-50 min-h-15"
@@ -132,7 +136,7 @@ const TicketModal = (props) => {
                 {(loading || createTicket.isPending) && (
                   <Spinner size="sm" className="me-50" />
                 )}
-                ایجاد کردن
+                {t("panelTickets.modal.text")}
               </Button>
               <Button
                 type="button"
@@ -141,7 +145,7 @@ const TicketModal = (props) => {
                 onClick={toggle}
                 disabled={loading}
               >
-                انصراف
+                {t("panelTickets.textBack")}
               </Button>
             </div>
           </Form>
