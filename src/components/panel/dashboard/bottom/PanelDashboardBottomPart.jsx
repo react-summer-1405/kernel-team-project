@@ -24,7 +24,7 @@ const PanelDashboardBottomPart = () => {
 
     const params = {
         RowsOfPage : RowsOfPage? RowsOfPage : undefined,
-        Query : courseFilter.searchValue? courseFilter.searchValue: undefined,
+        Query : courseFilter.searchValue? courseFilter?.searchValue: undefined,
         CostDown : courseFilter?.minPrice? courseFilter?.minPrice: undefined,
         CostUp : courseFilter?.maxPrice? courseFilter?.maxPrice: undefined,
         ListTech : courseFilter?.categoryValue? courseFilter?.categoryValue: undefined,
@@ -42,7 +42,6 @@ const PanelDashboardBottomPart = () => {
 
     useEffect(() => {
         if (isError) return toast.error("خطایی رخ داده است")
-        console.log(data , isPending , isError)
     }, [isPending , isError , data , courseFilter])
 
     useEffect(() => {
@@ -56,8 +55,9 @@ const PanelDashboardBottomPart = () => {
     return (
         <div 
             className={`
+                dashboard-courses
                 ${isFullScreen ? "absolute max-lg:z-60 min-h-full h-fit top-0 right-0 p-4 lg:p-10" : "p-4"}
-                w-full transition-all
+                w-full transition-all shadow
                 rounded-2xl bg-white dark:bg-gray-900
             `}
         >
@@ -73,6 +73,7 @@ const PanelDashboardBottomPart = () => {
                 <div 
                     onClick={() => setIsFullScreen(!isFullScreen)}
                     className={`
+                        dashboard-courses-see-more
                         text-[15px] 
                         cursor-pointer flex items-center
                         ${isFullScreen ? 

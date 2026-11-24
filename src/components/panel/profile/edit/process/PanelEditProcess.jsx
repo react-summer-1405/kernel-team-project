@@ -24,7 +24,7 @@ const PanelEditProcess = ({ userInfo }) => {
     const color = progress == 100 ? "#3772FF" : progress > 79 ? "#DE59FF" : "#FFC619"
 
     return (
-        <div className="px-3 py-3 w-full md:w-auto h-fit rounded-2xl flex flex-col items-center md:items-stretch gap-5 border-2 border-(--color-Footer)">
+        <div className="panel-profile-process-in-edit px-3 py-3 w-full md:w-auto h-fit rounded-2xl flex flex-col items-center md:items-stretch gap-5 border-2 border-(--color-Footer)">
 
             <p className=""> 
                 وضعیت اطلاعات حساب

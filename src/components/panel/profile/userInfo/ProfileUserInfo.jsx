@@ -7,7 +7,7 @@ import { Fragment } from "react"
 
 const ProfileUserInfo = ({fName, lName, phoneNumber, gmail, nationalCode, userAbout}) => {
     return (
-        <div className="w-[94%] mx-auto flex flex-col gap-5 md:flex-row md:justify-between">
+        <div className="panel-my-important-info w-[94%] mx-auto flex flex-col gap-5 md:flex-row md:justify-between">
             
             {/* right */}
             <div className="w-full md:w-[50%] h-fit">
