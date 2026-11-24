@@ -3,25 +3,28 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { addCourseRate } from "../../../../services/api/post-data/AddRate"
 import toast from "react-hot-toast"
 import { useEffect } from "react"
+import { useTranslation } from "react-i18next"
 import starIcon from "../../../../assets/icons/courses/star.svg"
 
 export const CoursesDetailContent = ({coursesData}) => {
+
+    const { t, i18n } = useTranslation()
 
     const queryClient = useQueryClient()
 
     const rateMutation = useMutation({
         mutationFn: addCourseRate,
         onSuccess: () => {
-            toast.success("امتیاز شما با موفقیت ثبت شد")
+            toast.success(t("coursesDetail.content.rateSuccess"))
             queryClient.invalidateQueries({ queryKey: ["coursesList"] })
         },
         onError: (error) => {
-            toast.error("مشکلی پیش آمده " + error.message)
+            toast.error(`${t("comments.problem")} ${error.message}`)
         },
     })
 
     useEffect(() => {
-        if (rateMutation.isPending) toast("در حال ثبت امتیاز شما")
+        if (rateMutation.isPending) toast(t("coursesDetail.content.ratePending"))
     }, [rateMutation])
 
     const handleRating = (value) => {
@@ -34,15 +37,15 @@ export const CoursesDetailContent = ({coursesData}) => {
     }
 
     return (
-        <div dir="rtl" className="flex flex-col gap-6 text-sm leading-7  w-167">
+        <div dir={i18n.dir()} className="flex flex-col gap-6 text-sm leading-7  w-167">
 
             <p> {coursesData?.describe} </p>
 
             {/* امتیاز */}
-            <div dir='rtl' className="flex items-center gap-2">
+            <div dir={i18n.dir()} className="flex items-center gap-2">
 
                 <div className="flex flex-row items-center gap-1">
-                    <div title="میانگین امتیاز" className="flex items-start text-sm">
+                    <div title={t("coursesDetail.content.averageRate")} className="flex items-start text-sm">
                         (<p className="w-10 truncate" dir="ltr">{coursesData?.currentRate}</p>
                         <img src={starIcon} className="w-4 mr-0.5" />)
                     </div>
@@ -60,7 +63,7 @@ export const CoursesDetailContent = ({coursesData}) => {
                         activeColor="#ffd700"
                     />
                 </div>
-                <span>امتیاز بدید</span>
+                <span>{t("coursesDetail.content.rateIt")}</span>
             </div>
         </div>
     )

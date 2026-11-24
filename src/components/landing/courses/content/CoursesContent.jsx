@@ -3,8 +3,11 @@ import { CoursesList } from "./coursesList/CoursesList"
 import { CoursesFilter } from "./filter/CoursesFilter"
 import { CoursesPagination } from "./pagination/CoursesPagination"
 import { CoursesSort } from "./sort/CoursesSort"
+import { useTranslation } from "react-i18next"
 
 const CoursesContent = () => {
+
+    const { i18n } = useTranslation()
 
     const [coursesStyleType, setCoursesStyleType] = useState(false)
 
@@ -30,7 +33,7 @@ const CoursesContent = () => {
     return (
         <div 
             className="w-[96%] h-fit py-5 flex justify-center gap-5 rounded-4xl border-4 border-(--color-Footer) mx-auto relative" 
-            dir="rtl"
+            dir={i18n.dir()}
         >
             
             {/* right */}

@@ -6,8 +6,12 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { selectProfileImage } from "../../../../services/api/post-data/AddProfileImage"
 import toast from "react-hot-toast"
 import { PanelDeleteProfilePic } from "./PanelDeleteProfilePic"
+import { useTranslation } from "react-i18next"
+
 
 const UsersPicturePack = ({picture, isSet}) => {
+
+    const { t, i18n } = useTranslation()
 
     const [optionsModal, setOptionsModal] = useState(false)
 
@@ -17,7 +21,7 @@ const UsersPicturePack = ({picture, isSet}) => {
         mutationFn: selectProfileImage,
         onSuccess: (res) => {
             if (res?.success === false) {
-                toast.error(res?.message || "انتخاب عکس انجام نشد")
+                toast.error(res?.message || t("panelEditPic.toast.error1"))
                 return
             }
 
@@ -26,13 +30,13 @@ const UsersPicturePack = ({picture, isSet}) => {
                 return { ...old, currentPictureAddress: picture?.puctureAddress }
             })
 
-            toast.success("عکس پروفایل شما با موفقیت تغییر کرد")
+            toast.success(t("panelEditPic.toast.success2"))
             setOptionsModal(false)
 
             queryClient.invalidateQueries({ queryKey: ["profileInfo"] })
         },
         onError: (error) => {
-            toast.error("مشکلی پیش آمده " + error.message)
+            toast.error(t("panelEditPic.toast.error") + error.message)
         },
     })
 
@@ -47,7 +51,7 @@ const UsersPicturePack = ({picture, isSet}) => {
     }
 
     return (
-        <div className="w-60 h-60 bg-(--color-primary2) rounded-2xl flex items-center justify-center relative">
+        <div className="w-60 h-60 bg-(--color-primary2) rounded-2xl flex items-center justify-center relative" dir={i18n.dir()}>
 
             <div className="w-[95%] h-[95%] rounded-2xl overflow-hidden">
                 <img src={picture?.puctureAddress} className="h-full mx-auto" />
@@ -73,7 +77,7 @@ const UsersPicturePack = ({picture, isSet}) => {
                                 className="pb-2 border-b border-(--color-Footer) flex gap-1 items-center cursor-pointer"
                             >
                                 <img src={checkmarkIcon} className="h-[90%]" />
-                                انتخاب عکس اصلی
+                                {t("panelEditPic.textChoice")}
                             </div>
                         }
 

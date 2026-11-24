@@ -8,8 +8,10 @@ import passIcon from "../../../assets/icons/auth/lock-password-stroke-rounded 1.
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import useAuthMutation from "../../../hooks/auth-mutation/Index"
+import { useTranslation } from "react-i18next"
 const ForgetPassStep02 = () => {
 
+    const { t } = useTranslation();
 
     const navigate = useNavigate();
     const location = useLocation();
@@ -17,7 +19,7 @@ const ForgetPassStep02 = () => {
 
     const { mutate, isPending, errorMessage } = useAuthMutation({
         mutationFn: ResetPasswordRequest,
-        successMessage: "رمز عبور با موفقیت تغییر کرد",
+        successMessage: t("auth.messages.passwordChanged"),
         onSuccess: () => {
             navigate("/auth");
         },
@@ -41,24 +43,24 @@ useGSAP(() => {
     const codeField = {
     name: "resetValue",
     type: "text",
-    holder: "کد ارسال شده را وارد کنید",
-    label: "کد تایید",
+    holder: t("auth.fields.resetCode.placeholder"),
+    label: t("auth.fields.resetCode.label"),
     icon: mailIcon
 }
 
     const firstField = {
         name:"password",
         type:letMeSeePassword,
-        holder:"رمز عبور جدید خود را وارد کنید",
-        label:"رمز عبور",
+        holder:t("auth.fields.newPassword.placeholder"),
+        label:t("auth.fields.newPassword.label"),
         icon: passIcon
     }
 
     const secondField = {
         name:"confirmPassword",
         type: letMeSeePassword,
-        holder:"رمزعبور جدید خود را دوباره وارد کنید",
-        label:"تکرار رمز عبور",
+        holder:t("auth.fields.confirmPassword.placeholder"),
+        label:t("auth.fields.confirmPassword.label"),
         icon: passIcon
     }
 
@@ -84,9 +86,9 @@ useGSAP(() => {
     }
 
     const validationSchema = Yup.object({
-    password: Yup.string().required("رمز عبور اجباری است").min(6, "رمز عبور قوی تری انتخاب کنید").max(20, "رمز عبورتان طولانی است"),
-    confirmPassword: Yup.string().required("تکرار رمز عبور اجباری است").oneOf([Yup.ref("password")], "رمزها یکسان نیستند"),
-    resetValue: Yup.string().required("کد اجباری است"),
+    password: Yup.string().required(t("auth.validation.passwordRequired")).min(6, t("auth.validation.passwordWeak")).max(20, t("auth.validation.passwordLong")),
+    confirmPassword: Yup.string().required(t("auth.validation.confirmPasswordRequired")).oneOf([Yup.ref("password")], t("auth.validation.passwordsMismatch")),
+    resetValue: Yup.string().required(t("auth.validation.codeRequired")),
 })
 
     const authProps = {
@@ -99,7 +101,7 @@ useGSAP(() => {
         setCanILook2:setCanILook,
         initialValue:initialValue,
         validationSchema:validationSchema,
-        buttonText:"تایید رمز عبور",
+        buttonText:t("auth.forgetPass.step02.submit"),
         onSubmit: (values) => mutate({
             gmail: gmail,
             newPassword: values.password,
@@ -113,13 +115,13 @@ useGSAP(() => {
         <div ref={layoutRef}>
         <div className="w-[88%] md:w-[100%] max-w-xl h-auto md:h-[85%]">
             <h1 className='text-3xl md:text-4xl font-bold mb-2 text-[#272727] whitespace-nowrap'>
-                رمز عبور جدید🔐
+                {t("auth.forgetPass.step02.title")}
             </h1>
             <div className="text-nowrap">
             <p className='text-[#787878] text-base md:text-lg my-4 md:my-6 p-1 md:p-2'>
-                اگر رمزعبور خود را فراموش کرده‌اید ایمیل خود را وارد کنید
+                {t("auth.forgetPass.step02.subtitleLine1")}
                 <br/>
-                تا لینک صفحه تغییر رمزعبور برای شما ارسال شود
+                {t("auth.forgetPass.step02.subtitleLine2")}
             </p>
             </div>
             

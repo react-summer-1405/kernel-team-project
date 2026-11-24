@@ -4,8 +4,11 @@ import { Fragment, useEffect, useState } from "react"
 import { CoursePackage } from "../../common/coursePackage/CoursePackage"
 import toast from "react-hot-toast"
 import { getCoursesTop } from "../../../services/api/get-data/GetCoursesTop"
+import { useTranslation } from "react-i18next"
 
 const HomeCoursesList = () => {
+
+    const { t, i18n } = useTranslation()
 
     const [coursesCount] = useState(4)
 
@@ -19,8 +22,8 @@ const HomeCoursesList = () => {
     })
 
     useEffect(() => {
-        if (isError) toast.error("خطایی در دریافت لیست کورس ها رخ داده است")
-    }, [isError , data])
+        if (isError) toast.error(t("homeCourses.error"))
+    }, [isError , data , t])
 
     return (
         <Fragment>
@@ -28,16 +31,16 @@ const HomeCoursesList = () => {
             {/* title */}
             <div className="flex flex-col items-center gap-4 mt-30 ">
                 <h1 className="text-4xl font-bold">
-                    محبوب ترین دوره ها
+                    {t("homeCourses.title")}
                 </h1>
                 <span className="text-[#787878]">
-                    دوره هایی که بین دانشجو های ما محبوبیت بالایی داشتند
+                    {t("homeCourses.subtitle")}
                 </span>
             </div>
 
             {isPending && <CardsLoading count={3} />}
             <div 
-                dir="rtl"
+                dir={i18n.dir()}
                 className={`
                     w-full h-max my-6 
                     flex flex-row

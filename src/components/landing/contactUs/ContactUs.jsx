@@ -5,8 +5,11 @@ import phoneIcon from "../../../assets/icons/contactUs/SVG(1).svg"
 import mailIcon from "../../../assets/icons/contactUs/SVG(2).svg"
 import { ContactUsSubmitMessage } from "./submitMessage/ContactUsSubmitMessage"
 import { LocationPicker } from "../../common/locationPicker/LocationPicker"
+import { useTranslation } from "react-i18next"
 
 const ContactUs = () => {
+
+    const { t, i18n } = useTranslation()
 
     const [coordinates] = useState([36.597748 , 53.064316])
 
@@ -16,7 +19,7 @@ const ContactUs = () => {
             <ContactUsHeader />
 
             {/* content */}
-            <div className="flex md:flex-row flex-col justify-center gap-10 p-10 w-full" dir="rtl">
+            <div className="flex md:flex-row flex-col justify-center gap-10 p-10 w-full" dir={i18n.dir()}>
 
                 {/* right */}
                 <div className="md:w-135 w-full flex flex-col gap-3">
@@ -26,7 +29,7 @@ const ContactUs = () => {
                         <div className="w-10 h-10 rounded-full bg-(--color-primary) shadow flex items-center justify-center">
                             <img src={locationIcon} className="w-[60%]" />
                         </div>
-                        ساری , جاده دریا , جنب دنیای آرزو , ساختمان سپهر , طبقه دوم
+                        {t("contactUs.info.address")}
                     </div>
 
                     {/* phone */}

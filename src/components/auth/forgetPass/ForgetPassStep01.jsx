@@ -7,7 +7,10 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { useRef } from "react";
 import useAuthMutation from "../../../hooks/auth-mutation/Index"
+import { useTranslation } from "react-i18next"
 const ForgetPassStep01 = () => {
+
+    const { t } = useTranslation();
 
     const layoutRef = useRef(null);
 
@@ -23,7 +26,7 @@ const ForgetPassStep01 = () => {
     const navigate = useNavigate();
     const { mutate, isPending, errorMessage } = useAuthMutation({
         mutationFn: forgetPasswordRequest,
-        successMessage: "کد بازیابی به ایمیل شما ارسال شد",
+        successMessage: t("auth.messages.resetCodeSent"),
         onSuccess: (res, variables) => {
             navigate("/auth/forgetPassword/step02", {
                 state: { email: variables.email },
@@ -34,8 +37,8 @@ const ForgetPassStep01 = () => {
     const firstField = {
         name:"gmail",
         type:"email",
-        holder:"ایمیل خود را وارد کنید",
-        label:"ایمیل",
+        holder:t("auth.fields.email.placeholder"),
+        label:t("auth.fields.email.label"),
         icon: mailIcon
     }
     
@@ -45,14 +48,14 @@ const ForgetPassStep01 = () => {
     }
 
     const validationSchema = Yup.object({
-    gmail: Yup.string().email("این فیلد باید به صورت ایمیل پر شود").required("ایمیل اجباری است"),
+    gmail: Yup.string().email(t("auth.validation.emailFormat")).required(t("auth.validation.emailRequired")),
     })
 
     const authProps = {
         firstField:firstField,
         initialValue:initialValue,
         validationSchema:validationSchema,
-        buttonText:"ارسال لینک",
+        buttonText:t("auth.forgetPass.step01.submit"),
         onSubmit: (values) => mutate({
             email: values.gmail,
             baseUrl: "https://localhost:5173/resetpassword",
@@ -65,13 +68,13 @@ const ForgetPassStep01 = () => {
         <div ref={layoutRef}>
         <div className="w-[88%] md:w-[80%] max-w-xl h-auto md:h-[85%]">
             <h1 className='text-3xl md:text-4xl font-bold mb-2 text-[#272727] whitespace-nowrap'>
-                فراموشی رمزعبور؟🔐
+                {t("auth.forgetPass.step01.title")}
             </h1>
 
             <p className='text-[#787878] text-base md:text-lg my-4 md:my-6 p-1 md:p-2 text-nowrap'>
-                اگر رمزعبور خود را فراموش کرده‌اید ایمیل خود را وارد کنید
+                {t("auth.forgetPass.step01.subtitleLine1")}
                 <br />
-                تا لینک صفحه تغییر رمزعبور برای شما ارسال شود
+                {t("auth.forgetPass.step01.subtitleLine2")}
                 
             </p>
 
@@ -79,9 +82,9 @@ const ForgetPassStep01 = () => {
             <AuthSubmit authProps={authProps}/>
             <div className='p-4 m-auto text-sm md:text-lg font-bold flex flex-wrap gap-2 justify-center text-[#272727] text-nowrap'>
                 <h2 className='text-center'>
-                    رمز عبور خود را فراموش نکردید؟
+                    {t("auth.forgetPass.step01.remembered")}
                     <Link to='/auth' className="underline text-nowrap">
-                    ورود حساب کاربری
+                    {t("auth.forgetPass.step01.login")}
                     </Link>
                 </h2>
                 

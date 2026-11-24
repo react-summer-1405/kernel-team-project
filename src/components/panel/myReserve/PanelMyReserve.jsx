@@ -9,8 +9,11 @@ import { PanelMyReserveRow } from "./PanelMyReserveRow"
 import { getCoursesList } from "../../../services/api/get-data/CoursesList"
 import { getCourseReserve } from "../../../services/api/get-data/GetCourseReserve"
 import { Loading } from "../../common/loading/Loading"
+import { useTranslation } from "react-i18next"
 
 const PanelMyReserve = () => {
+
+    const { t, i18n } = useTranslation()
 
     const { data, isPending, isError } = useQuery({
         queryKey: ["courseReserve"],
@@ -75,28 +78,28 @@ const reserveList = (data ?? []).map((item) => ({
     `
 
     return (
-        <div className="w-full h-fit py-4 mt-5 flex flex-col gap-5">
+        <div className="w-full h-fit py-4 mt-5 flex flex-col gap-5" dir={i18n.dir()}>
 
             <div className="w-full lg:p-4">
 
-                <PanelFilterBox title="رزرو من">
+                <PanelFilterBox title={t("PanelMyReserve.textTop")}>
                     <div className="w-full lg:w-80">
-                        <PanelSearchFilter label="جستجو دوره" handleSearchValue={handleSearchValue} />
+                        <PanelSearchFilter label={t("PanelMyReserve.top.text1")} handleSearchValue={handleSearchValue} />
                     </div>
 
                     <div className="w-full lg:w-80">
-                        <PanelDateFilter label="تاریخ برگزاری" handleDateValue={handleDateValue} />
+                        <PanelDateFilter label={t("PanelMyReserve.top.text2")} handleDateValue={handleDateValue} />
                     </div>
 
                     <div className="lg:h-12 flex flex-wrap items-center gap-3">
-                        <span className="text-(--color-body)">ترتیب</span>
+                        <span className="text-(--color-body)">{t("PanelMyReserve.top.text3")}</span>
 
                         <button
                             type="button"
                             onClick={() => handleStatusFilter("approved")}
                             className={chipClass(statusFilter === "approved")}
                         >
-                            تایید شده
+                            {t("PanelMyReserve.button.text1")}
                         </button>
 
                         <button
@@ -104,7 +107,7 @@ const reserveList = (data ?? []).map((item) => ({
                             onClick={() => handleStatusFilter("pending")}
                             className={chipClass(statusFilter === "pending")}
                         >
-                            در انتظار ادمین
+                            {t("PanelMyReserve.button.text2")}
                         </button>
 
                         {statusFilter && (
@@ -116,7 +119,7 @@ const reserveList = (data ?? []).map((item) => ({
                                     onClick={handleClearFilter}
                                     className="h-9 px-4 rounded-full text-sm border-2 border-red-400 text-red-500 cursor-pointer"
                                 >
-                                    ✕ حذف
+                                    {t("PanelMyReserve.button.text3")}
                                 </button>
                             </>
                         )}
@@ -135,11 +138,11 @@ const reserveList = (data ?? []).map((item) => ({
                         `}
                     >
                         <div className="mr-2">#</div>
-                        <div>نام دوره</div>
-                        <div>استاد دوره</div>
-                        <div>شروع دوره</div>
-                        <div>قیمت دوره</div>
-                        <div>وضعیت ثبت نام</div>
+                        <div>{t("PanelMyReserve.content.text1")}</div>
+                        <div>{t("PanelMyReserve.content.text2")}</div>
+                        <div>{t("PanelMyReserve.content.text3")}</div>
+                        <div>{t("PanelMyReserve.content.text4")}</div>
+                        <div>{t("PanelMyReserve.content.text5")}</div>
                         <div></div>
                     </div>
 
@@ -147,7 +150,7 @@ const reserveList = (data ?? []).map((item) => ({
                         {isPending ? (
                             <Loading />
                         ) : isError ? (
-                            <p className="text-3xl text-(--color-danger) mx-auto my-20 w-fit">مشکلی پیش آمده است</p>
+                            <p className="text-3xl text-(--color-danger) mx-auto my-20 w-fit">{t("PanelMyReserve.loadingError.text1")}</p>
                         ) : (
                             currentReserves.map((item) => (
                                 <PanelMyReserveRow key={item.id} reserve={item} />

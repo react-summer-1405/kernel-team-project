@@ -14,17 +14,22 @@ import { useEffect } from "react"
 import { deleteFavoriteNews } from "../../../../services/api/delete-data/DeleteFavoriteNews"
 import { deleteLikeNews } from "../../../../services/api/delete-data/DeleteNewsLike"
 import { addDislikeNews, addLikeNews } from "../../../../services/api/post-data/AddNewsLike"
-
-const toastStyle = {
-    direction: "rtl",
-    borderRadius: "16px",
-    background: "#1f4a69",
-    color: "#fff",
-    padding: "12px 20px",
-    fontSize: "15px",
-}
+import { useTranslation } from "react-i18next"
 
 export const NewsDetailHeader = ({newsData}) => {
+
+    const { t, i18n } = useTranslation()
+
+    const isFa = i18n.resolvedLanguage === "fa"
+
+    const toastStyle = {
+        direction: i18n.dir(),
+        borderRadius: "16px",
+        background: "#1f4a69",
+        color: "#fff",
+        padding: "12px 20px",
+        fontSize: "15px",
+    }
 
     const queryClient = useQueryClient()
 
@@ -37,28 +42,28 @@ export const NewsDetailHeader = ({newsData}) => {
                 toast.error(res.message)
                 return
             }
-            toast("به علاقه‌مندی‌ها اضافه شد", { icon: "❤️", style: toastStyle })
+            toast(t("newsDetail.toast.favoriteAdded"), { icon: "❤️", style: toastStyle })
             queryClient.invalidateQueries({ queryKey: ["newsList"] })
             queryClient.invalidateQueries({ queryKey: ["favNews"] })
         },
         onError: (error) => {
-            toast.error("مشکلی پیش آمده " + error.message)
+            toast.error(`${t("comments.problem")} ${error.message}`)
         },
     })
 
     const deleteFavoriteMutation = useMutation({
         mutationFn: deleteFavoriteNews,
         onSuccess: () => {
-            toast.success("این دوره از لیست علاقه مندی های شما حذف شد")
+            toast.success(t("newsDetail.toast.favoriteRemoved"))
             queryClient.invalidateQueries({ queryKey: ["newsList"] })
         },
         onError: (error) => {
-            toast.error("مشکلی پیش آمده " + error.message)
+            toast.error(`${t("comments.problem")} ${error.message}`)
         },
     })
 
     useEffect(() => {
-        if (favoriteMutation.isPending || deleteFavoriteMutation.isPending) toast("در حال بار گذاری")
+        if (favoriteMutation.isPending || deleteFavoriteMutation.isPending) toast(t("comments.loading"))
     }, [favoriteMutation , deleteFavoriteMutation])
 
     const handleFavorite = () => {
@@ -77,27 +82,27 @@ export const NewsDetailHeader = ({newsData}) => {
                 toast.error(res.message)
                 return
             }
-            toast("دوره را پسندیدی", { icon: "👍", style: toastStyle })
+            toast(t("newsDetail.toast.likeAdded"), { icon: "👍", style: toastStyle })
             queryClient.invalidateQueries({ queryKey: ["newsList"] })
         },
         onError: (error) => {
-            toast.error("مشکلی پیش آمده " + error.message)
+            toast.error(`${t("comments.problem")} ${error.message}`)
         },
     })
 
     const deleteLikeMutation = useMutation({
         mutationFn: deleteLikeNews,
         onSuccess: () => {
-            toast.success("لایک شما حذف شد")
+            toast.success(t("newsDetail.toast.likeRemoved"))
             queryClient.invalidateQueries({ queryKey: ["newsList"] })
         },
         onError: (error) => {
-            toast.error("مشکلی پیش آمده " + error.message)
+            toast.error(`${t("comments.problem")} ${error.message}`)
         },
     })
 
     useEffect(() => {
-        if (addLikeMutation.isPending || deleteLikeMutation.isPending) toast("در حال بار گذاری")
+        if (addLikeMutation.isPending || deleteLikeMutation.isPending) toast(t("comments.loading"))
     }, [addLikeMutation , deleteLikeMutation])
 
     const handleLike = () => {
@@ -113,14 +118,14 @@ export const NewsDetailHeader = ({newsData}) => {
     const addDislikeMutation = useMutation({
         mutationFn: addDislikeNews,
         onSuccess: () => {
-            toast("نظرت ثبت شد", {
+            toast(t("newsDetail.toast.dislikeAdded"), {
                 icon: "👎",
                 style: { ...toastStyle, background: "#8a3b3b" },
             })
             queryClient.invalidateQueries({ queryKey: ["newsList"] })
         },
         onError: (error) => {
-            toast.error("مشکلی پیش آمده " + error.message)
+            toast.error(`${t("comments.problem")} ${error.message}`)
         },
     })
 
@@ -136,7 +141,7 @@ export const NewsDetailHeader = ({newsData}) => {
     // })
 
     useEffect(() => {
-        if (addDislikeMutation.isPending) toast("در حال بار گذاری")
+        if (addDislikeMutation.isPending) toast(t("comments.loading"))
     }, [addDislikeMutation])
 
     const handleDisLike = () => {
@@ -146,8 +151,8 @@ export const NewsDetailHeader = ({newsData}) => {
     }
 
     const handleDate = (date) => {
-        return new Intl.DateTimeFormat("fa-IR" , {
-            calendar: "persian",
+        return new Intl.DateTimeFormat(isFa ? "fa-IR" : "en-US" , {
+            calendar: isFa ? "persian" : "gregory",
             year: "numeric",
             month: "long",
             day: "numeric",
@@ -169,7 +174,7 @@ export const NewsDetailHeader = ({newsData}) => {
                 />
             </div>
 
-            <div dir="rtl" className="w-full lg:w-160 border-4 border-gray-200 rounded-3xl p-5 flex flex-col gap-4">
+            <div dir={i18n.dir()} className="w-full lg:w-160 border-4 border-gray-200 rounded-3xl p-5 flex flex-col gap-4">
                 <h1 className="text-3xl leading-10 ">
                     {newsData?.title}
                 </h1>
@@ -181,16 +186,16 @@ export const NewsDetailHeader = ({newsData}) => {
 
             <div className="flex flex-col gap-2 text-sm ">
                 <div className="flex items-center gap-2 py-2">
-                    <img src={calenderIcon} alt='ناریخ' className='w-5 h-5 bg-[#a7a7a7] rounded-2xl'/>
+                    <img src={calenderIcon} alt={t("newsDetail.header.date")} className='w-5 h-5 bg-[#a7a7a7] rounded-2xl'/>
                     <span>{newsData?.insertDate && handleDate(newsData?.insertDate)}</span>
                 </div>
                 <div className="flex items-center gap-2 py-2">
-                    <img src={viewIcon} alt='یازدید' className='w-5 h-5 bg-[#a7a7a7] rounded-2xl'/>
+                    <img src={viewIcon} alt={t("newsDetail.header.views")} className='w-5 h-5 bg-[#a7a7a7] rounded-2xl'/>
                     <span>{newsData?.currentView}</span>
                 </div>
             </div>
 
-        <span className="text-xs text-[#787878] pt-8">منتشرکننده</span>
+        <span className="text-xs text-[#787878] pt-8">{t("newsDetail.header.publisher")}</span>
 
         <div className="flex flex-nowrap items-center justify-between gap-2">
             <div className="flex items-center gap-2 sm:gap-3 min-w-0">
@@ -202,7 +207,7 @@ export const NewsDetailHeader = ({newsData}) => {
 
                     {/* favorite */}
                     <button 
-                        title="ذخیره" 
+                        title={t("newsDetail.header.save")} 
                         onClick={handleFavorite}
                         disabled={favoriteMutation.isPending}
                         className={`
@@ -214,14 +219,14 @@ export const NewsDetailHeader = ({newsData}) => {
                     >
                         <img 
                             src={newsData?.currentUserFavoriteId != null ? saveIconActive : saveIcon} 
-                            alt="ذخیره" 
+                            alt={t("newsDetail.header.save")} 
                             className="w-5 h-5"
                         />
                     </button>
 
                     {/* like */}
                     <button 
-                        title={`لایک: ${newsData?.likeCount ?? 0}`}
+                        title={t("newsDetail.header.likeTitle" , {count: newsData?.likeCount ?? 0})}
                         onClick={handleLike}
                         disabled={addLikeMutation.isPending}
                         className={`
@@ -233,14 +238,14 @@ export const NewsDetailHeader = ({newsData}) => {
                     >
                         <img 
                             src={newsData?.currentUserIsLike ? likeIconActive : likeIcon} 
-                            alt="لایک" 
+                            alt={t("comments.like")} 
                             className="w-5 h-5"
                         />
                     </button>
 
                     {/* dislike */}
                     <button 
-                        title={`دیسلایک: ${newsData?.dissLikeCount ?? 0}`}
+                        title={t("newsDetail.header.dislikeTitle" , {count: newsData?.dissLikeCount ?? 0})}
                         onClick={handleDisLike}
                         disabled={addDislikeMutation.isPending}
                         className={`
@@ -252,7 +257,7 @@ export const NewsDetailHeader = ({newsData}) => {
                     >
                         <img 
                             src={newsData?.currentUserIsDissLike ? dislikeIconActive : dislikeIcon} 
-                            alt="دیسلایک"
+                            alt={t("comments.dislike")}
                             className="w-5 h-5"
                         />
                     </button>

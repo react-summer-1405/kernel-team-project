@@ -10,8 +10,11 @@ import { addCourseReply, addNewsReply } from "../../../../services/api/post-data
 import closeIcon from "../../../../assets/icons/panel/FavCourse-FavNews/cancel-01-stroke-rounded 1.svg"
 import { CommentCard } from "../../../landing/coursesDetail/comments/CommentCard"
 import { NewsCommentCard } from "../../../landing/newsDetail/comments/NewsCommentCard"
+import { useTranslation } from "react-i18next"
 
 const PanelDashboardCommentsModal = (props) => {
+
+    const { t, i18n } = useTranslation()
 
     const {
         showModal , 
@@ -28,27 +31,35 @@ const PanelDashboardCommentsModal = (props) => {
 
     const [replyTo, setReplyTo] = useState(null)
 
+
     const validationSchema = Yup.object({
-        title: Yup.string().required("وارد کردن عنوان اجباریه").min(3,"یکم به خودت زحمت بده").max(20 , "دیگه تومار ننویس که"),
-        describe: Yup.string().required("اگه نمیخوای نظر بدی وقت مارو نگیر").min(3,"خسته نشی").max(80 , "چخبره؟"),
+        title: Yup.string()
+        .required(t("panelCommentsModal.titleYup.required"))
+        .min(3,t("panelCommentsModal.titleYup.required"))
+        .max(20 , t("panelCommentsModal.titleYup.max")),
+
+        describe: Yup.string()
+        .required(t("panelCommentsModal.describeYup.required"))
+        .min(3,t("panelCommentsModal.titleYup.required"))
+        .max(80 , t("panelCommentsModal.describeYup.max")),
     })
 
     const createReply = useMutation({
         mutationFn: (data) => activeTab === "course" ? addCourseReply(data) : addNewsReply(data),
         onSuccess: () => {
-            toast.success("نظر شما در انتظار تایید است")
+            toast.success(t("panelCommentsModal.toast.success"))
             setReplyTo(null)
             queryClient.invalidateQueries({
                 queryKey:["dashboardReplies"]
             })
         },
         onError: (error) => {
-            toast.error("مشکلی پیش آمده " + error.message)
+            toast.error(t("panelCommentsModal.toast.error") + error.message)
         },
     })
 
     const handleSubmit = (values , { resetForm }) => {
-        if (!replyTo) return toast.error("اول روی جواب دادن یه نظر بزن")
+        if (!replyTo) return toast.error(t("panelCommentsModal.toast.replyError"))
 
         if (activeTab === "course") {
             const formData = new FormData()
@@ -91,8 +102,9 @@ const PanelDashboardCommentsModal = (props) => {
                 flex items-center justify-center p-3
                 bg-black/50 transition-all duration-300
                 ${showModal ? "opacity-100 visible" : "opacity-0 invisible"}
-            `}
-            onClick={() => setShowModal(false)}
+            ` }
+            onClick={() => setShowModal(false)} 
+            dir={i18n.dir()}
         >
             <div 
                 onClick={(e) => e.stopPropagation()}
@@ -108,7 +120,7 @@ const PanelDashboardCommentsModal = (props) => {
                 <div className="flex items-center justify-between">
 
                     <div className="flex items-center gap-6">
-                        <h2 className="text-2xl">نظرات شما</h2>
+                        <h2 className="text-2xl">{t("panelCommentsModal.commentModal.titleText")}</h2>
 
                         <div className="flex items-center p-1 rounded-full text-xs">
                             <button 
@@ -119,7 +131,7 @@ const PanelDashboardCommentsModal = (props) => {
                                 `}
                                 type="button"
                             >
-                                دوره ها
+                                {t("panelCommentsModal.commentModal.text1")}
                             </button>
 
                             <button 
@@ -130,7 +142,7 @@ const PanelDashboardCommentsModal = (props) => {
                                 `}
                                 type="button"
                             >
-                                اخبار و مقالات
+                                {t("panelCommentsModal.commentModal.text2")}
                             </button>
                         </div>
                     </div>
@@ -145,7 +157,7 @@ const PanelDashboardCommentsModal = (props) => {
                         "
                         type="button"
                     >
-                        بستن
+                        {t("panelCommentsModal.commentModal.button1")}
                         <img src={closeIcon} className="h-4" />
                     </button>
                 </div>
@@ -167,7 +179,7 @@ const PanelDashboardCommentsModal = (props) => {
                                     "
                                     type="button"
                                 >
-                                جواب دادن
+                                {t("panelCommentsModal.commentModal.button2")}
                                 </button>
                             </div>
                         ))
@@ -188,20 +200,20 @@ const PanelDashboardCommentsModal = (props) => {
 
                             {replyTo && (
                                 <span className="text-xs text-(--color-primary) pt-1">
-                                    در حال جواب دادن به: {replyTo.title}
+                                    {t("panelCommentsModal.commentModal.textReply")}  {replyTo.title}
                                 </span>
                             )}
 
                             <Field 
                                 name="title" 
-                                placeholder="عنوان نظر خود را وارد کنید" 
+                                placeholder= {t("panelCommentsModal.fieldCommentModal.fieldText1")}
                                 className="h-8 text-[13px] border-b border-(--color-Footer) outline-none"
                             />
                             <ErrorMessage name="title" className="text-red-600 text-xs" component={"span"}/>
 
                             <Field 
                                 name="describe" 
-                                placeholder="متن نظر خود را وارد کنید"
+                                placeholder={t("panelCommentsModal.fieldCommentModal.fieldText2")}
                                 className="h-8 text-[13px] outline-none"
                             />
                             <ErrorMessage name="describe" className="text-red-600 text-xs" component={"span"}/>

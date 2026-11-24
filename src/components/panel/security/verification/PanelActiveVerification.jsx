@@ -7,8 +7,11 @@ import { editSecuritySetting } from "../../../../services/api/put-data/editProfi
 import { useEffect } from "react"
 import toast from "react-hot-toast"
 import { PanelActiveTwoStepField } from "./urlFields/PanelActiveTwoStepField"
+import { useTranslation } from "react-i18next"
 
 const PanelActiveVerification = () => {
+
+    const { t, i18n } = useTranslation()
 
     const queryClient = useQueryClient()
 
@@ -22,16 +25,16 @@ const PanelActiveVerification = () => {
     })
 
     useEffect(() => {
-        if (isPending) toast("در حال بار گذاری")
+        if (isPending) toast(t("security.toast.loading"))
         else if (isSuccess) {
-            toast.success("اطلاعات شما با موفقیت بروز شد")
+            toast.success(t("security.toast.success"))
         }
-        else if (isError) toast.error("مشکلی پیش آمده" + error.message)
+        else if (isError) toast.error(t("security.toast.error") + error.message)
     }, [isPending , isError , error , isSuccess])
 
     const validationSchema = Yup.object({
-        recoveryEmail: Yup.string().email("آدرس ایمیل نامعتبر است").required("وارد کردن ایمیل بازیابی اجباری است"),
-        telegramUsername: Yup.string().required("وارد کردن نام کاربری تلگرام اجباری است"),
+        recoveryEmail: Yup.string().email(t("security.recoveryEmail.email")).required(t("security.newPassword.required")),
+        telegramUsername: Yup.string().required(t("security.telegramUsername.required")),
         twoStepAuth: Yup.boolean()
     })
 
@@ -42,19 +45,19 @@ const PanelActiveVerification = () => {
             validationSchema={validationSchema}
         >
             <Form>
-                <div className="flex items-center justify-between gap-5 w-full">
+                <div className="flex items-center justify-between gap-5 w-full" dir={i18n.dir()}>
                     <PanelActiveTwoStepField 
-                        fieldId="emailForTwoStepActive"  
-                        label="ایمیل بازیابی"  
-                        fieldName="recoveryEmail"  
-                        holder="آدرس ایمیل بازیابی خود را وارد کنید"
+                        fieldId={t("security.fieldEmail.fieldId")}
+                        label={t("security.fieldEmail.label")}
+                        fieldName={t("security.fieldEmail.fieldName")}
+                        holder={t("security.fieldEmail.holder")}
                     />
 
                     <PanelActiveTwoStepField 
-                        fieldId="telegramForTwoStepActive"  
-                        label="نام کاربری تلگرام"  
-                        fieldName="telegramUsername"  
-                        holder="نام کاربری تلگرام خود را وارد کنید"
+                        fieldId={t("security.fieldIdTell.fieldId")}
+                        label={t("security.fieldIdTell.label")}
+                        fieldName={t("security.fieldIdTell.fieldName")} 
+                        holder={t("security.fieldIdTell.holder")} 
                     />
                 </div>
 

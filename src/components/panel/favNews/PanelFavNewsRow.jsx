@@ -4,10 +4,14 @@ import deleteIcon from "../../../assets/icons/panel/FavCourse-FavNews/cancel-01-
 import reserveIcon from "../../../assets/icons/panel/FavCourse-FavNews/book-download-stroke-rounded 1.svg"
 import { favNewsGrid } from "../common/listGrid/listGrid"
 import { deleteFavoriteNews } from "../../../services/api/delete-data/DeleteFavoriteNews"
+import { useTranslation } from "react-i18next"
 
 const iconBtn = "w-9 h-9 lg:w-10 lg:h-10 shrink-0 rounded-full hover:bg-(--color-background3) flex items-center justify-center cursor-pointer transition-colors"
 
 const PanelFavNewsRow = ({news}) => {
+
+    const { t, i18n } = useTranslation()
+
 
     const {
         favoriteId,
@@ -24,12 +28,12 @@ const PanelFavNewsRow = ({news}) => {
     const deleteMutation = useMutation({
         mutationFn: deleteFavoriteNews,
         onSuccess: () => {
-            toast.success("از علاقه‌مندی‌ها حذف شد")
+            toast.success(t("panelFavNews.toast.success"))
             queryClient.invalidateQueries({ queryKey: ["favNews"] })
             queryClient.invalidateQueries({ queryKey: ["coursesList"] })
         },
         onError: (error) => {
-            toast.error("مشکلی پیش آمده " + error.message)
+            toast.error(t("panelFavNews.toast.error") + error.message)
         },
     })
 
@@ -49,7 +53,7 @@ const PanelFavNewsRow = ({news}) => {
     }
 
     return (
-        <div className={`w-full flex items-center gap-3 py-2 lg:py-0 lg:h-16 ${favNewsGrid}`}>
+        <div className={`w-full flex items-center gap-3 py-2 lg:py-0 lg:h-16 ${favNewsGrid}`} dir={i18n.dir()}>
 
             {currentImageAddressTumb ? (
                 <img

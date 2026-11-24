@@ -10,8 +10,11 @@ import { useDispatch } from "react-redux";
 import { setCategoryValue, setFromDate, setLevelValue, setMaxPrice, setMinPrice, setSearchValue, setTeacherValue, setToDate } from "../../../../../hooks/redux/CourseFilterSlice";
 import { setSortType } from "../../../../../hooks/redux/CourseSortSlice";
 import { createPortal } from "react-dom";
+import { useTranslation } from "react-i18next";
 
 const CoursesFilter = () => {
+
+    const { t } = useTranslation()
 
     const dispatch = useDispatch()
 
@@ -84,7 +87,7 @@ const CoursesFilter = () => {
                     rounded-4xl cursor-pointer
                 `}
             >
-                {!filterHumber &&  "ترتیب و فیلتر"}
+                {!filterHumber &&  t("courses.filter.toggle")}
             </div>
 
             {/* search */}

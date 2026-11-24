@@ -10,15 +10,20 @@ import { coursePaymentFirstStep } from "../../../services/api/patch-data/CourseP
 import { Fragment, useState } from "react"
 import { ConfirmModal } from "../../common/confirmModal/ConfirmModal"
 import { useEffect } from "react"
+import { useTranslation } from "react-i18next"
+import { t } from "i18next"
 
 const statusStyles = {
-    approved: { text: "تایید شده", className: "bg-green-100 text-green-600" },
-    pending: { text: "در انتظار ادمین", className: "bg-purple-100 text-purple-600" },
+    approved: { text: (t("PanelMyReserveRow.statusStyles.approved")), className: "bg-green-100 text-green-600" },
+    pending: { text: (t("PanelMyReserveRow.statusStyles.pending")), className: "bg-purple-100 text-purple-600" },
 }
 
 const iconBtn = "w-9 h-9 lg:w-10 lg:h-10 rounded-full hover:bg-(--color-background3) flex items-center justify-center cursor-pointer transition-colors"
 
 const PanelMyReserveRow = ({reserve}) => {
+
+    const { t, i18n } = useTranslation()
+
 
     const { courseName, teacher, startDate, status, image, cost, courseId , accept } = reserve
 
@@ -31,11 +36,11 @@ const PanelMyReserveRow = ({reserve}) => {
     const { mutate, isPending } = useMutation({
         mutationFn: deleteCourseReserve,
         onSuccess: () => {
-            toast.success("رزرو با موفقیت حذف شد")
+            toast.success(t("PanelMyReserveRow.toast.success"))
             queryClient.invalidateQueries({ queryKey: ["courseReserve" , "coursesList"] })
         },
         onError: (error) => {
-            toast.error("مشکلی پیش آمده " + error.message)
+            toast.error(t("PanelMyReserveRow.toast.error") + error.message)
         },
     })
 
@@ -58,18 +63,18 @@ const PanelMyReserveRow = ({reserve}) => {
             return coursePaymentFirstStep(reserve.reserveId, data)
         },
         onSuccess: () => {
-            toast.success("لینک پرداخت برای شما ارسال شد")
+            toast.success(t("PanelMyReserveRow.toast.successLink"))
             queryClient.invalidateQueries({ queryKey: ["courseReserve" , "coursesList"] })
             setShowPaymentModal(true)
             sessionStorage.setItem("reserveId" , reserve?.reserveId)
         },
         onError: (error) => {
-            toast.error("مشکلی پیش آمده " + error.message)
+            toast.error(t("PanelMyReserveRow.toast.error") + error.message)
         },
     })
 
     useEffect(() => {
-        if (coursePaymentStepOne?.isPending) toast("درحال بارگذاری") 
+        if (coursePaymentStepOne?.isPending) toast(t("PanelMyReserveRow.loading.text1")) 
     }, [coursePaymentStepOne])
     
 
@@ -99,12 +104,12 @@ const PanelMyReserveRow = ({reserve}) => {
                 handleConfirm={handleConfirm}
                 handleCancel={handleCancel}
                 icon={moneyIcon} 
-                question={"آیا از خرید خود مطمئن هستید؟"} 
+                question={t("PanelMyReserveRow.payModal.question")} 
                 note={coursePaymentStepOne?.data?.message}
-                buttonsNote={"رفتن به درگاه پرداخت"}
+                buttonsNote={t("PanelMyReserveRow.payModal.buttonsNote")}
             />
 
-            <div className={`w-full flex items-center gap-3 py-2 lg:py-0 lg:h-16 ${myReserveGrid}`}>
+            <div className={`w-full flex items-center gap-3 py-2 lg:py-0 lg:h-16 ${myReserveGrid}`} dir={i18n.dir()}>
 
                 <img
                     src={image}
@@ -126,7 +131,7 @@ const PanelMyReserveRow = ({reserve}) => {
                     </div>
 
                     <div className="truncate text-lg lg:text-xl font-semibold flex items-end justify-end" dir="ltr">
-                        <p className="text-sm lg:text-[15px]"> تومان </p>
+                        <p className="text-sm lg:text-[15px]">{t("PanelMyReserveRow.money")}</p>
                         {cost?.toLocaleString() ?? "-"}
                     </div>
 

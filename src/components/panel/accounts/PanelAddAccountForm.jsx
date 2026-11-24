@@ -4,16 +4,19 @@ import * as Yup from "yup"
 import useAuthMutation from "../../../hooks/auth-mutation/Index"
 import { setItem } from "../../../hooks/local-storage/index"
 import { addAccount } from "../../../services/api/post-data/AddAccount"
+import { useTranslation } from "react-i18next"
 
 const fieldClass = "h-12 w-full rounded-xl bg-(--color-body3) dark:bg-(--color-primary-soft) shadow indent-3"
 
 const PanelAddAccountForm = ({handleBack}) => {
 
+    const { t, i18n } = useTranslation()
+
     const queryClient = useQueryClient()
 
     const { mutate, isPending, errorMessage } = useAuthMutation({
         mutationFn: addAccount,
-        successMessage: "حساب با موفقیت اضافه شد",
+        successMessage: t("panelAccount.toast.success2"),
         onSuccess: (res) => {
             if (res?.token) setItem("token", res.token)
             queryClient.invalidateQueries()
@@ -27,8 +30,8 @@ const PanelAddAccountForm = ({handleBack}) => {
     }
 
     const validationSchema = Yup.object({
-        phoneOrGmail: Yup.string().required("ایمیل یا شماره اجباری است"),
-        password: Yup.string().required("رمز عبور اجباری است"),
+        phoneOrGmail: Yup.string().required(t("panelAccount.phoneOrGmail")),
+        password: Yup.string().required(t("panelAccount.password")),
     })
 
     const handleSubmit = (values) => {
@@ -43,25 +46,25 @@ const PanelAddAccountForm = ({handleBack}) => {
         >
             <Form className="flex flex-col gap-4">
 
-                <div className="flex flex-col gap-1">
-                    <label htmlFor="phoneOrGmail">شماره همراه یا ایمیل</label>
+                <div className="flex flex-col gap-1" dir={i18n.dir()}>
+                    <label htmlFor="phoneOrGmail">{t("panelAccount.field1.text1")}</label>
                     <Field
                         name="phoneOrGmail"
                         id="phoneOrGmail"
                         className={fieldClass}
-                        placeholder="شماره همراه یا ایمیل حساب را وارد کنید"
+                        placeholder={t("panelAccount.field1.holder")}
                     />
                     <ErrorMessage name="phoneOrGmail" className="text-red-600 text-xs" component={"span"}/>
                 </div>
 
                 <div className="flex flex-col gap-1">
-                    <label htmlFor="password">رمزعبور</label>
+                    <label htmlFor="password">{t("panelAccount.field2.text1")}</label>
                     <Field
                         type="password"
                         name="password"
                         id="password"
                         className={fieldClass}
-                        placeholder="رمزعبور حساب را وارد کنید"
+                        placeholder={t("panelAccount.field2.holder")}
                     />
                     <ErrorMessage name="password" className="text-red-600 text-xs" component={"span"}/>
                 </div>
@@ -81,7 +84,7 @@ const PanelAddAccountForm = ({handleBack}) => {
                         "
                         type="submit"
                     >
-                        {isPending ? "در حال افزودن..." : "افزودن حساب"}
+                        {isPending ? t("panelAccount.buttons.text3") : t("panelAccount.buttons.text4")}
                     </button>
 
                     <button
@@ -94,7 +97,7 @@ const PanelAddAccountForm = ({handleBack}) => {
                         "
                         type="button"
                     >
-                        بازگشت
+                        {t("panelAccount.back")}
                     </button>
                 </div>
             </Form>

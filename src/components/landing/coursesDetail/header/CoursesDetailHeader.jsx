@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import toast from "react-hot-toast"
 import { Fragment, useState } from "react"
+import { useTranslation } from "react-i18next"
 
 import { addCourseLike, addCourseDissLike } from "../../../../services/api/post-data/CourseLikeDislike"
 import { addCourseReserve } from "../../../../services/api/post-data/AddCourseReserve"
@@ -24,49 +25,32 @@ import defaultCourseImage from "../../../../assets/pictures/home/images.jpg"
 
 import { CourseReserveModal } from "./modal/CourseReserveModal"
 
-const toastStyle = {
-    direction: "rtl",
-    borderRadius: "16px",
-    background: "#1f4a69",
-    color: "#fff",
-    padding: "12px 20px",
-    fontSize: "15px",
-}
-
-const dangerToastStyle = { ...toastStyle, background: "#8a3b3b" }
-
-const formatDate = (date) => {
-    if (!date) return ""
-    const parsed = new Date(date)
-    if (isNaN(parsed.getTime())) return ""
-
-    return new Intl.DateTimeFormat("fa-IR", {
-        calendar: "persian",
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-        timeZone: "Asia/Tehran",
-    }).format(parsed)
-}
-
-/**
- * یک هوک مشترک برای هر سه جفت «افزودن / حذف» (لایک، دیسلایک، علاقه‌مندی)
- * - با یک id ثابت، توست «در حال بارگذاری» به نتیجه نهایی تبدیل می‌شود
- * - بعد از موفقیت یا خطا، کوئری‌های داده‌شده دوباره خوانده می‌شوند
- */
 const useToggleMutation = ({ id, addFn, removeFn, addToast, removeToast, invalidateKeys }) => {
     const queryClient = useQueryClient()
 
-    const buildOptions = (mutationFn, { text, icon, style }) => ({
+    const { t, i18n } = useTranslation()
+
+    const toastStyle = {
+        direction: i18n.dir(),
+        borderRadius: "16px",
+        background: "#1f4a69",
+        color: "#fff",
+        padding: "12px 20px",
+        fontSize: "15px",
+    }
+
+    const dangerToastStyle = { ...toastStyle, background: "#8a3b3b" }
+
+    const buildOptions = (mutationFn, { text, icon, danger }) => ({
         mutationFn,
         onMutate: () => {
-            toast.loading("در حال بارگذاری...", { id, style: toastStyle })
+            toast.loading(t("coursesDetail.toast.loading"), { id, style: toastStyle })
         },
         onSuccess: () => {
-            toast(text, { id, icon, style: style ?? toastStyle })
+            toast(text, { id, icon, style: danger ? dangerToastStyle : toastStyle })
         },
         onError: (error) => {
-            toast.error("مشکلی پیش آمده: " + error.message, { id })
+            toast.error(`${t("coursesDetail.toast.problem")}: ${error.message}`, { id })
         },
         onSettled: () => {
             invalidateKeys.forEach((queryKey) => queryClient.invalidateQueries({ queryKey }))
@@ -80,23 +64,39 @@ const useToggleMutation = ({ id, addFn, removeFn, addToast, removeToast, invalid
 }
 
 export const CoursesDetailHeader = ({ coursesData }) => {
+
+    const { t, i18n } = useTranslation()
+
+    const isFa = i18n.resolvedLanguage === "fa"
+
+    const formatDate = (date) => {
+        if (!date) return ""
+        const parsed = new Date(date)
+        if (isNaN(parsed.getTime())) return ""
+
+        return new Intl.DateTimeFormat(isFa ? "fa-IR" : "en-US", {
+            calendar: isFa ? "persian" : "gregory",
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+            timeZone: "Asia/Tehran",
+        }).format(parsed)
+    }
+
     const [showModal, setShowModal] = useState(false)
     const queryClient = useQueryClient()
 
     const courseId = coursesData?.courseId
 
-    // کلیدهایی که بعد از هر تغییر باید دوباره خوانده شوند
-    // اگر کلید کوئری صفحه جزئیات در پروژه‌ات متفاوت است، همین‌جا عوضش کن
     const baseKeys = [["coursesList"], ["courseDetail", courseId], ["courseDetail"]]
 
-    // ---------- reserve ----------
     const reserveMutation = useMutation({
         mutationFn: addCourseReserve,
         onSuccess: () => {
             setShowModal(true)
         },
         onError: (error) => {
-            toast.error("مشکلی پیش آمده: " + error.message)
+            toast.error(`${t("coursesDetail.toast.problem")}: ${error.message}`)
         },
         onSettled: () => {
             ;[["courseReserve"], ...baseKeys].forEach((queryKey) =>
@@ -109,14 +109,12 @@ export const CoursesDetailHeader = ({ coursesData }) => {
         reserveMutation.mutate({ courseId })
     }
 
-    // ---------- like ----------
     const like = useToggleMutation({
         id: "course-like",
         addFn: addCourseLike,
         removeFn: deleteCourseLike,
-        addToast: { text: "دوره را پسندیدی", icon: "👍" },
-        removeToast: { text: "لایک شما حذف شد", icon: "✔️" },
-        // لایک و دیسلایک روی هم اثر می‌گذارند، پس هر دو را دوباره می‌خوانیم
+        addToast: { text: t("coursesDetail.toast.likeAdded"), icon: "👍" },
+        removeToast: { text: t("coursesDetail.toast.likeRemoved"), icon: "✔️" },
         invalidateKeys: baseKeys,
     })
 
@@ -129,13 +127,12 @@ export const CoursesDetailHeader = ({ coursesData }) => {
         }
     }
 
-    // ---------- dislike ----------
     const dislike = useToggleMutation({
         id: "course-dislike",
         addFn: addCourseDissLike,
         removeFn: deleteCourseDisLike,
-        addToast: { text: "نظرت ثبت شد", icon: "👎", style: dangerToastStyle },
-        removeToast: { text: "دیسلایک شما حذف شد", icon: "✔️" },
+        addToast: { text: t("coursesDetail.toast.dislikeAdded"), icon: "👎", danger: true },
+        removeToast: { text: t("coursesDetail.toast.dislikeRemoved"), icon: "✔️" },
         invalidateKeys: baseKeys,
     })
 
@@ -148,13 +145,12 @@ export const CoursesDetailHeader = ({ coursesData }) => {
         }
     }
 
-    // ---------- favorite ----------
     const favorite = useToggleMutation({
         id: "course-favorite",
         addFn: addCourseFavorite,
         removeFn: deleteCourseFavorite,
-        addToast: { text: "به علاقه‌مندی‌ها اضافه شد", icon: "❤️" },
-        removeToast: { text: "این دوره از لیست علاقه‌مندی‌های شما حذف شد", icon: "✔️" },
+        addToast: { text: t("coursesDetail.toast.favoriteAdded"), icon: "❤️" },
+        removeToast: { text: t("coursesDetail.toast.favoriteRemoved"), icon: "✔️" },
         invalidateKeys: [...baseKeys, ["favCourses"]],
     })
 
@@ -193,7 +189,7 @@ export const CoursesDetailHeader = ({ coursesData }) => {
                 </div>
 
                 <div
-                    dir="rtl"
+                    dir={i18n.dir()}
                     className="relative w-full lg:w-160 border-4 border-gray-200 rounded-3xl p-5 flex flex-col gap-1"
                 >
                     {coursesData?.active && (
@@ -207,18 +203,18 @@ export const CoursesDetailHeader = ({ coursesData }) => {
                             "
                         >
                             <div className="w-2 h-2 rounded-full bg-(--color-danger) animate-bounce"></div>
-                            درحال برگزاری
+                            {t("coursePackage.live")}
                         </div>
                     )}
 
                     <h1 className="text-3xl leading-10">
-                        {coursesData?.title ?? "متن پیدا نشد"}
+                        {coursesData?.title ?? t("coursesDetail.notFound")}
                     </h1>
 
                     <div className="flex items-center gap-2 py-2">
                         <img src={student} alt="" className="w-5 h-5 bg-[#a7a7a7] rounded-2xl" />
                         <span>{coursesData?.studentCount}</span>
-                        <p className="text-[#787878]">دانشجو</p>
+                        <p className="text-[#787878]">{t("coursesDetail.header.students")}</p>
                     </div>
 
                     <div className="flex gap-2 py-3">
@@ -232,30 +228,29 @@ export const CoursesDetailHeader = ({ coursesData }) => {
 
                     <div className="flex flex-col gap-2 text-sm">
                         <div className="flex items-center gap-2 py-2">
-                            <img src={calenderIcon} alt="تاریخ شروع" className="w-5 h-5 bg-[#a7a7a7] rounded-2xl" />
+                            <img src={calenderIcon} alt={t("coursesDetail.header.startDate")} className="w-5 h-5 bg-[#a7a7a7] rounded-2xl" />
                             <span>{formatDate(coursesData?.startTime)}</span>
-                            <p className="text-[#787878]">(شروع)</p>
+                            <p className="text-[#787878]">{t("coursesDetail.header.start")}</p>
                         </div>
 
                         <div className="flex items-center gap-2 py-2">
-                            <img src={calenderIcon} alt="تاریخ پایان" className="w-5 h-5 bg-[#a7a7a7] rounded-2xl" />
+                            <img src={calenderIcon} alt={t("coursesDetail.header.endDate")} className="w-5 h-5 bg-[#a7a7a7] rounded-2xl" />
                             <span>{formatDate(coursesData?.endTime)}</span>
-                            <p className="text-[#787878]">(پایان)</p>
+                            <p className="text-[#787878]">{t("coursesDetail.header.end")}</p>
                         </div>
 
                         <div className="flex items-center gap-2 py-2">
-                            <img src={viewIcon} alt="بازدید" className="w-5 h-5 bg-[#a7a7a7] rounded-2xl" />
-                            {/* اگر اسم فیلد بازدید در API فرق دارد، اینجا عوضش کن */}
+                            <img src={viewIcon} alt={t("coursesDetail.header.views")} className="w-5 h-5 bg-[#a7a7a7] rounded-2xl" />
                             <span>{coursesData?.viewCount ?? 0}</span>
-                            <p className="text-[#787878]">بازدید</p>
+                            <p className="text-[#787878]">{t("coursesDetail.header.views")}</p>
                         </div>
                     </div>
 
                     <div className="flex items-center gap-2 py-2">
                         <span className="text-2xl">
-                            {Number(coursesData?.cost ?? 0).toLocaleString("fa-IR")}
+                            {Number(coursesData?.cost ?? 0).toLocaleString(isFa ? "fa-IR" : "en-US")}
                         </span>
-                        <h2 className="text-blue-600 text-sm font-bold">تومان</h2>
+                        <h2 className="text-blue-600 text-sm font-bold">{t("coursePackage.currency")}</h2>
                     </div>
 
                     <div className="flex flex-nowrap items-center justify-between gap-2">
@@ -271,21 +266,21 @@ export const CoursesDetailHeader = ({ coursesData }) => {
                                 disabled:opacity-50 disabled:cursor-not-allowed
                             "
                         >
-                            {coursesData?.isCourseReseve ? "رزرو شده" : "رزرو دوره"}
+                            {coursesData?.isCourseReseve ? t("coursesDetail.header.reserved") : t("coursesDetail.header.reserve")}
                         </button>
 
                         <div className="flex shrink-0 gap-1.5 sm:gap-2">
                             {/* favorite */}
                             <button
                                 type="button"
-                                title="ذخیره"
+                                title={t("coursesDetail.header.save")}
                                 onClick={handleFavorite}
                                 disabled={favorite.isPending}
                                 className={iconButtonClass}
                             >
                                 <img
                                     src={coursesData?.userFavorite ? saveIconActive : saveIcon}
-                                    alt="ذخیره"
+                                    alt={t("coursesDetail.header.save")}
                                     className="w-5 h-5"
                                 />
                             </button>
@@ -293,14 +288,14 @@ export const CoursesDetailHeader = ({ coursesData }) => {
                             {/* like */}
                             <button
                                 type="button"
-                                title={`لایک: ${coursesData?.likeCount ?? 0}`}
+                                title={t("coursesDetail.header.likeTitle", { count: coursesData?.likeCount ?? 0 })}
                                 onClick={handleLike}
                                 disabled={like.isPending}
                                 className={iconButtonClass}
                             >
                                 <img
                                     src={coursesData?.userIsLiked ? likeIconActive : likeIcon}
-                                    alt="لایک"
+                                    alt={t("comments.like")}
                                     className="w-5 h-5"
                                 />
                             </button>
@@ -308,14 +303,14 @@ export const CoursesDetailHeader = ({ coursesData }) => {
                             {/* dislike */}
                             <button
                                 type="button"
-                                title={`دیسلایک: ${coursesData?.dissLikeCount ?? 0}`}
+                                title={t("coursesDetail.header.dislikeTitle", { count: coursesData?.dissLikeCount ?? 0 })}
                                 onClick={handleDisLike}
                                 disabled={dislike.isPending}
                                 className={iconButtonClass}
                             >
                                 <img
                                     src={coursesData?.userIsDissLike ? dislikeIconActive : dislikeIcon}
-                                    alt="دیسلایک"
+                                    alt={t("comments.dislike")}
                                     className="w-5 h-5"
                                 />
                             </button>

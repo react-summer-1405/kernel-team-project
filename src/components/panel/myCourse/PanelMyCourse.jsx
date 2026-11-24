@@ -11,8 +11,12 @@ import { Loading } from "../../common/loading/Loading"
 import { useSearchParams } from "react-router-dom"
 import { coursePaymentTwoStep } from "../../../services/api/patch-data/CoursePayment"
 import toast from "react-hot-toast"
+import { useTranslation } from "react-i18next"
 
 const PanelMyCourse = () => {
+
+    const { t, i18n } = useTranslation()
+
 
     const [searchParams] = useSearchParams()
 
@@ -63,17 +67,17 @@ const PanelMyCourse = () => {
             return coursePaymentTwoStep(data?.reserveId, {Authority: data?.authority})
         },
         onSuccess: () => {
-            toast.success("پرداخت انجام شد")
+            toast.success(t("panelMyCourse.toast.success"))
             queryClient.invalidateQueries({ queryKey: ["courseReserve" , "coursesList"] })
             sessionStorage.removeItem("reserveId")
         },
         onError: (error) => {
-            toast.error("مشکلی پیش آمده " + error.message)
+            toast.error(t("panelMyCourse.toast.error") + error.message)
         },
     })
 
     useEffect(() => {
-        if (coursePaymentStepTwo?.isPending) toast("درحال بارگذاری") 
+        if (coursePaymentStepTwo?.isPending) toast(t("panelMyCourse.content.text")) 
     }, [coursePaymentStepTwo])
     
 
@@ -90,17 +94,17 @@ const PanelMyCourse = () => {
     
 
     return (
-        <div className="w-full h-fit py-4 mt-5 flex flex-col gap-5">
+        <div className="w-full h-fit py-4 mt-5 flex flex-col gap-5" dir={i18n.dir()}>
 
             <div className="w-full lg:p-4">
 
-                <PanelFilterBox title="دوره من">
+                <PanelFilterBox title={t("panelMyCourse.textTop")}>
                     <div className="w-full lg:w-80">
-                        <PanelSearchFilter label="جستجو دوره" handleSearchValue={handleSearchValue} />
+                        <PanelSearchFilter label={t("panelMyCourse.top.text1")} handleSearchValue={handleSearchValue} />
                     </div>
 
                     <div className="w-full lg:w-80">
-                        <PanelDateFilter label="تاریخ برگزاری" handleDateValue={handleDateValue} />
+                        <PanelDateFilter label={t("panelMyCourse.top.text2")} handleDateValue={handleDateValue} />
                     </div>
                 </PanelFilterBox>
 
@@ -116,11 +120,11 @@ const PanelMyCourse = () => {
                         `}
                     >
                         <div className="mr-2">#</div>
-                        <div>نام دوره</div>
-                        <div>استاد دوره</div>
-                        <div>شروع دوره</div>
-                        <div>قیمت دوره</div>
-                        <div>وضعیت پرداختی</div>
+                        <div>{t("panelMyCourse.content.text1")}</div>
+                        <div>{t("panelMyCourse.content.text2")}</div>
+                        <div>{t("panelMyCourse.content.text3")}</div>
+                        <div>{t("panelMyCourse.content.text4")}</div>
+                        <div>{t("panelMyCourse.content.text5")}</div>
                         <div></div>
                     </div>
 
@@ -128,9 +132,9 @@ const PanelMyCourse = () => {
                         {isPending ? (
                             <Loading />
                         ) : isError ? (
-                            <p className="text-3xl text-(--color-danger) mx-auto my-20 w-fit">مشکلی پیش آمده است</p>
+                            <p className="text-3xl text-(--color-danger) mx-auto my-20 w-fit">{t("panelMyCourse.loadingError.text1")}</p>
                         ) : currentCourses.length === 0 ? (
-                            <p className="text-lg text-(--color-body) mx-auto my-20 w-fit">هنوز دوره‌ای ندارید</p>
+                            <p className="text-lg text-(--color-body) mx-auto my-20 w-fit">{t("panelMyCourse.loadingError.text2")}</p>
                         ) : (
                             currentCourses.map((item) => (
                                 <PanelMyCourseRow key={item.id} course={item}/>

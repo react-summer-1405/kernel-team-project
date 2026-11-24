@@ -1,7 +1,12 @@
 import { Field } from "formik"
 import { Fragment } from "react"
+import { useTranslation } from "react-i18next"
 
 const AuthFields = ({field}) => {
+
+    const { i18n } = useTranslation()
+
+    const isRtl = i18n.dir() === "rtl"
 
     return (
         <Fragment>
@@ -19,7 +24,7 @@ const AuthFields = ({field}) => {
                 style= {{
                     backgroundImage: `url("${field.icon}")`,
                     backgroundSize: "4%",
-                    backgroundPosition: "96.5% center",
+                    backgroundPosition: isRtl ? "96.5% center" : "3.5% center",
                     backgroundRepeat: "no-repeat"
                 }}
             />

@@ -9,11 +9,13 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { setItem } from "../../../hooks/local-storage";
 import useAuthMutation from "../../../hooks/auth-mutation/Index";
+import { useTranslation } from "react-i18next"
 const Login = () => {
+    const { t } = useTranslation();
     const navigate = useNavigate();
     const { mutate, isPending, errorMessage } = useAuthMutation({
         mutationFn: loginRequest,
-        successMessage: (res, variables) => variables.rememberMe ? "با موفقیت وارد شدید" : "کد تایید برای شما ارسال شد",
+        successMessage: (res, variables) => variables.rememberMe ? t("auth.messages.loginSuccess") : t("auth.messages.loginCodeSent"),
         onSuccess: (res, variables) => {
             if (variables.rememberMe) {
                 setItem("token", res.token);
@@ -43,16 +45,16 @@ const Login = () => {
     const firstField = {
         name:"phoneOrGmail",
         type:"text",
-        holder:"شماره همراه یا ایمیل خود را وارد کنید",
-        label:"شماره یا ایمیل",
+        holder:t("auth.fields.phoneOrEmail.placeholder"),
+        label:t("auth.fields.phoneOrEmail.label"),
         icon: mailIcon
     }
 
     const secondField = {
         name:"password",
         type: letMeSeePassword,
-        holder:"رمزعبور خود را وارد کنید",
-        label:"رمزعبور",
+        holder:t("auth.fields.password.placeholder"),
+        label:t("auth.fields.password.label"),
         icon: passIcon
     }
 
@@ -76,8 +78,8 @@ const Login = () => {
     }
 
     const validationSchema = Yup.object({
-    phoneOrGmail: Yup.string().email("این فیلد باید به صورت ایمیل پر شود").required("ایمیل اجباری است"),
-    password: Yup.string().required("رمز عبور اجباری است").min(6,"رمز عبور قوی تری انتخاب کنید").max(20,"رمز عبورتان طولانی است"),
+    phoneOrGmail: Yup.string().email(t("auth.validation.emailFormat")).required(t("auth.validation.emailRequired")),
+    password: Yup.string().required(t("auth.validation.passwordRequired")).min(6,t("auth.validation.passwordWeak")).max(20,t("auth.validation.passwordLong")),
     })
 
     const authProps = {
@@ -88,7 +90,7 @@ const Login = () => {
         setCanILook2:setCanILook,
         initialValue:initialValue,
         validationSchema:validationSchema,
-        buttonText:"ورود به حساب کاربری",
+        buttonText:t("auth.login.submit"),
         onSubmit: mutate,
         isPending: isPending,
         errorMessage: errorMessage,
@@ -98,21 +100,21 @@ const Login = () => {
         <div ref={layoutRef}>
         <div className="w-[88%] md:w-[80%] max-w-xl h-auto md:h-[85%]">
             <h1 className='text-2xl md:text-4xl font-bold mb-2 text-[#272727]'>
-                خوش برگشتی! 👋 
+                {t("auth.login.title")}
             </h1>
 
             <p className='text-[#787878] text-sm md:text-lg my-4 md:my-6 p-0 md:p-2'>
-                لطفا برای ورود به پنل خود ایمیل یا شماره همراه و رمزعبور خود را وارد کنید
+                {t("auth.login.subtitle")}
             </p>
 
             <AuthSubmit authProps={authProps}/>
 
             <div className='p-4 m-auto text-sm md:text-lg font-bold flex flex-wrap gap-2 justify-center text-[#272727]'>
                 <h2 className='text-center'>
-                    حساب کاربری ندارید؟
+                    {t("auth.login.noAccount")}
                 </h2>
                 <Link to='/auth/register' className="underline">
-                    ایجاد حساب کاربری
+                    {t("auth.login.createAccount")}
                 </Link>
             </div>
         </div>

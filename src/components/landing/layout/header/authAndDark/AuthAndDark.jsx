@@ -7,6 +7,7 @@ import { useEffect } from "react";
 // import toast from "react-hot-toast";
 import userIcon from "../../../../../assets/icons/panel/user-circle-svgrepo-com.svg"
 import { useDispatch } from "react-redux";
+import { useTranslation } from "react-i18next";
 import { setUserInfo } from "../../../../../hooks/redux/ProfileInfoSlice";
 import { getCurrentPicture } from "../../../../../hooks/profile-picture/Index";
 import { getItem } from "../../../../../hooks/local-storage";
@@ -14,6 +15,8 @@ import { getItem } from "../../../../../hooks/local-storage";
 const AuthAndDark = ({parentStyle}) => {
 
     const dispatch = useDispatch()
+
+    const { t } = useTranslation()
 
     const token = getItem("token");
 
@@ -45,7 +48,7 @@ const AuthAndDark = ({parentStyle}) => {
                 `}
             >
                 {!token ? 
-                    "ورود یا ثبت نام" :
+                    t("auth.loginOrRegister") :
                     isPending ? 
                     <SmallLoading size={20} /> : 
                     <img src={getCurrentPicture(data) ?? userIcon} className="h-full" />

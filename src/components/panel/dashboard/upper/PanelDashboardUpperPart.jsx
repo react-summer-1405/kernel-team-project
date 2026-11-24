@@ -1,8 +1,11 @@
 import clockIcon from "../../../../assets/icons/panel/dashboard/clock-01-stroke-rounded 2.svg"
 import calendarIcon from "../../../../assets/icons/panel/dashboard/calendar-03-stroke-rounded 1.svg"
 import { useEffect, useState } from "react"
+import { useTranslation } from "react-i18next"
 
 const PanelDashboardUpperPart = ({userFName , gender}) => {
+
+    const { t, i18n } = useTranslation()
 
     const [systemTime, setSystemTime] = useState(new Date())
 
@@ -16,11 +19,11 @@ const PanelDashboardUpperPart = ({userFName , gender}) => {
     
 
     return (
-        <div className="w-full py-3 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+        <div className="w-full py-3 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between" dir={i18n.dir()}>
             
             {/* greeting */}
             <div className="text-xl lg:text-3xl font-bold text-shadow-lg w-full lg:w-1/2">
-                سلام، صبح‌ بخیر {gender ? userFName && "آقا" + userFName : userFName && userFName + "خانوم"} 😍
+                {t("panelHeader.greeting")} {gender ? userFName && t("panelHeader.gender1") + userFName : userFName && userFName + t("panelHeader.gender2")} 😍
             </div>
 
             {/* time */}
@@ -35,7 +38,7 @@ const PanelDashboardUpperPart = ({userFName , gender}) => {
 
                     {/* clock */}
                     <div className="text-sm lg:text-base font-bold text-shadow-lg">
-                        <p className="text-(--color-body) font-normal"> ساعت </p>
+                        <p className="text-(--color-body) font-normal"> {t("panelHeader.time")} </p>
                         {systemTime.toLocaleTimeString("en-GB" , {
                             hour: "2-digit",
                             minute: "2-digit",
@@ -53,7 +56,7 @@ const PanelDashboardUpperPart = ({userFName , gender}) => {
 
                     {/* clock */}
                     <div className="text-sm lg:text-base font-bold text-shadow-lg">
-                        <p className="text-(--color-body) font-normal"> تاریخ </p>
+                        <p className="text-(--color-body) font-normal"> {t("panelHeader.date")} </p>
                         {systemTime.toLocaleDateString("fa-IR-u-ca-persian-nu-latn" , {
                             year: "numeric",
                             month: "long",

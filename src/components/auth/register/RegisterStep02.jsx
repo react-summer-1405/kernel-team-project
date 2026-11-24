@@ -7,14 +7,17 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { useRef } from "react";
 import useAuthMutation from "../../../hooks/auth-mutation/Index"
+import { useTranslation } from "react-i18next"
 
 const RegisterStep02 = () => {
+
+    const { t } = useTranslation();
 
     const phoneField = {
         name:"PhoneNumber",
         type:"tell",
-        holder: "شماره همراه خود را وارد کنید",
-        label: "شماره همراه",
+        holder: t("auth.fields.phone.placeholder"),
+        label: t("auth.fields.phone.label"),
     }
 
     const navigate = useNavigate();
@@ -23,7 +26,7 @@ const RegisterStep02 = () => {
 
     const { mutate, isPending, errorMessage } = useAuthMutation({
         mutationFn: verifyMessageRequest,
-        successMessage: "ایمیل شما تایید شد",
+        successMessage: t("auth.messages.emailVerified"),
         onSuccess: (res, variables) => {
             navigate("/auth/register/step03", {
                 state: {
@@ -47,7 +50,7 @@ const RegisterStep02 = () => {
 
     const verificationField = {
         name:"twoStepVerification",
-        label:"کد تایید"
+        label:t("auth.fields.verificationCode.label")
     }
     
 
@@ -57,16 +60,16 @@ const RegisterStep02 = () => {
     }
 
     const validationSchema = Yup.object({
-        twoStepVerification: Yup.string().required("کد دو مرحله ای اجباری است").min(6,"کد دو مرحله ای را کامل وارد کنید").max(6),
+        twoStepVerification: Yup.string().required(t("auth.validation.twoStepRequired")).min(6,t("auth.validation.twoStepIncomplete")).max(6),
     })
 
     const authProps = {
     verificationField:verificationField,
     initialValue:initialValue,
     validationSchema:validationSchema,
-    buttonText:"تایید",
+    buttonText:t("auth.register.step02.submit"),
     linkTo:"/auth/register",
-    linkNote:"تغییر ایمیل",
+    linkNote:t("auth.register.step02.changeEmail"),
     linkIcon: backIcon,
     phoneField: phoneField,
     gmail: gmail,
@@ -84,11 +87,11 @@ const RegisterStep02 = () => {
         <div ref={layoutRef}>
         <div className="w-[88%] md:w-[100%] max-w-xl h-auto md:h-[85%]">
             <h1 className='text-3xl md:text-4xl font-bold mb-2 text-[#272727] whitespace-nowrap'>
-                به آکادمی بحر خوش اومدی! 😍 
+                {t("auth.register.step02.title")}
             </h1>
 
             <p className='text-[#787878] text-ms my-4 md:my-6 py-1 md:py-2 whitespace-nowrap'>
-                    لطفا کد ارسال شده به ایمیل  را وارد کنید
+                    {t("auth.register.step02.subtitle")}
             </p>
 
             

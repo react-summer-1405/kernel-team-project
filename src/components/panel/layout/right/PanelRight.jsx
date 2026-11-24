@@ -17,13 +17,15 @@ import modalIcon from "../../../../assets/icons/authLayout/user-story-stroke-rou
 import { NavLink, useNavigate } from "react-router-dom";
 import { PanelAccountsModal } from "../../accounts/PanelAccountsModal";
 import { Mail } from "react-feather";
+import { useTranslation } from "react-i18next";
 
 const PanelRight = () => {
   const navigate = useNavigate();
 
   const [showModal, setShowModal] = useState(false);
-
   const [showAccounts, setShowAccounts] = useState(false);
+
+  const { t, i18n } = useTranslation();
 
   const handleConfirm = () => {
     setShowModal(false);
@@ -49,14 +51,15 @@ const PanelRight = () => {
         handleConfirm={handleConfirm}
         handleCancel={handleCancel}
         icon={modalIcon}
-        question={"آیا از خروج خود مطمئن هستید؟"}
-        note={
-          "در صورت خروج از حساب از این صفحه به صفحه لندینگ منتقل میشوید و نیاز دارید که دوباره لاگین کنید"
-        }
-        buttonsNote={"خروج از حساب"}
+        question={t("panelLayout.modal.question")}
+        note={t("panelLayout.modal.note")}
+        buttonsNote={t("panelLayout.modal.buttonsNote")}
       />
 
-      <div className="w-70 py-4 rounded-2xl bg-white dark:bg-gray-900 shadow hidden lg:flex flex-col items-center">
+      <div
+        className="w-70 py-4 rounded-2xl bg-white dark:bg-gray-900 shadow hidden lg:flex flex-col items-center"
+        dir={i18n.dir()}
+      >
         {/* logo */}
         <div className="flex w-fit items-center gap-3">
           {/* logo */}
@@ -64,42 +67,44 @@ const PanelRight = () => {
 
           {/* note */}
           <div className="text-[#3772FF] text-[15px] font-bold hidden lg:block">
-            آکادمی کدنویسی بحر
+            {t("panelLayout.note1")}
           </div>
         </div>
 
         <div className="w-[85%] mt-8 flex flex-col gap-2">
-          <span className="text-(--color-body) text-[14px]">عمومی</span>
+          <span className="text-(--color-body) text-[14px]">
+            {t("panelLayout.note2")}
+          </span>
 
           <PanelNavigates
             navigateTo={"/panel/dashboard"}
-            note={"داشبرد"}
+            note={t("panelLayout.PanelNavigates.dashboard")}
             icon={dashboardIcon}
           />
           <PanelNavigates
             navigateTo={"/panel/myCourses"}
-            note={"دوره من"}
+            note={t("panelLayout.PanelNavigates.myCourses")}
             icon={myCourseIcon}
           />
           <PanelNavigates
             navigateTo={"/panel/myReserveCourses"}
-            note={"رزرو من"}
+            note={t("panelLayout.PanelNavigates.MyReservation")}
             icon={myReserveIcon}
           />
           <PanelNavigates
             navigateTo={"/panel/myFavCourses"}
-            note={"علاقه‌مندی دوره"}
+            note={t("panelLayout.PanelNavigates.InterestOfTheCourse")}
             icon={myCourseFavIcon}
           />
           <PanelNavigates
             navigateTo={"/panel/myFavNews"}
-            note={"علاقه‌مندی مقالات"}
+            note={t("panelLayout.PanelNavigates.ArticlesInterest")}
             icon={myNewsFavIcon}
           />
           <PanelNavigates
             navigateTo={"/panel/profile/editProfile"}
             activeWhen={"/panel/profile"}
-            note={"پروفایل"}
+            note={t("panelLayout.PanelNavigates.profile")}
             icon={profileIcon}
           />
           <div className="flex items-center w-full h-11 rounded-4xl text-[15px]">
@@ -114,27 +119,31 @@ const PanelRight = () => {
               }
             >
               <Mail size={"20"} />
-              تیکت های من
+              {t("panelLayout.PanelNavigates.tickets")}
             </NavLink>
           </div>
         </div>
 
         <div className="w-[85%] mt-8 flex flex-col gap-2">
-          <span className="text-(--color-body) text-[14px]">مالی</span>
+          <span className="text-(--color-body) text-[14px]">
+            {t("panelLayout.payMent.text")}
+          </span>
 
           <PanelNavigates
             navigateTo={"/panel/payments"}
-            note={"پرداخت ها"}
+            note={t("panelLayout.payMent.pay")}
             icon={paymentIcon}
           />
         </div>
 
         <div className="w-[85%] mt-8 flex flex-col gap-2">
-          <span className="text-(--color-body) text-[14px]">امنیت</span>
+          <span className="text-(--color-body) text-[14px]">
+            {t("panelLayout.security.security")}
+          </span>
 
           <PanelNavigates
             navigateTo={"/panel/security"}
-            note={"تنظیمات امنیتی"}
+            note={t("panelLayout.security.SecuritySettings")}
             icon={securityIcon}
           />
         </div>
@@ -146,7 +155,7 @@ const PanelRight = () => {
             className="w-full h-full rounded-4xl shadow flex items-center gap-2 px-3 cursor-pointer"
           >
             <img src={userSettingIcon} className="h-[55%]" />
-            حساب‌های کاربری
+            {t("panelLayout.text")}
           </div>
         </div>
 
@@ -157,7 +166,7 @@ const PanelRight = () => {
         >
           <div className="w-full h-full rounded-4xl shadow flex items-center gap-2 px-3 cursor-pointer text-(--color-danger)">
             <img src={logoutIcon} className="h-[55%]" />
-            خروج از حساب
+            {t("panelLayout.text1")}
           </div>
         </div>
       </div>

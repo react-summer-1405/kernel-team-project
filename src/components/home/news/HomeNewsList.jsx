@@ -4,8 +4,11 @@ import { Fragment, useEffect, useState } from "react"
 import toast from "react-hot-toast"
 import { getNewsFilterPage } from "../../../services/api/get-data/GetNews"
 import { NewsPackage } from "../../common/newsPackage/NewsPakage"
+import { useTranslation } from "react-i18next"
 
 const HomeNewsList = () => {
+
+    const { t, i18n } = useTranslation()
 
     const [RowsOfPage] = useState(4)
 
@@ -19,8 +22,8 @@ const HomeNewsList = () => {
     })
 
     useEffect(() => {
-        if (isError) toast.error("خطایی در دریافت لیست نیوزها ها رخ داده است")
-    }, [isError , data])
+        if (isError) toast.error(t("homeNews.error"))
+    }, [isError , data , t])
 
     return (
         <Fragment>
@@ -28,16 +31,16 @@ const HomeNewsList = () => {
             {/* title */}
             <div className="flex flex-col items-center gap-4 mt-30 ">
                 <h1 className="text-4xl font-bold">
-                    اخبار و مقالات هفته
+                    {t("homeNews.title")}
                 </h1>
                 <span className="text-[#787878]">
-                    خبر ها و مقاله هایی که در این هفته منتشر شدند
+                    {t("homeNews.subtitle")}
                 </span>
             </div>
 
             {isPending && <CardsLoading count={3} />}
             <div 
-                dir="rtl"
+                dir={i18n.dir()}
                 className={`
                     w-full h-max mt-6 mb-25 
                     flex flex-row

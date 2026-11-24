@@ -8,8 +8,11 @@ import { PanelFavNewsRow } from "./PanelFavNewsRow"
 import { favNewsGrid } from "../common/listGrid/listGrid"
 import { getMyFavoriteNews } from "../../../services/api/get-data/GetMyFavoriteNews"
 import { Loading } from "../../common/loading/Loading"
+import { useTranslation } from "react-i18next"
 
 const PanelFavNews = () => {
+
+    const { t, i18n } = useTranslation()
 
     const { data, isPending, isError } = useQuery({
         queryKey: ["favNews"],
@@ -37,17 +40,17 @@ const PanelFavNews = () => {
     }
 
     return (
-        <div className="w-full h-fit py-4 mt-5 flex flex-col gap-5">
+        <div className="w-full h-fit py-4 mt-5 flex flex-col gap-5" dir={i18n.dir()}>
 
             <div className="w-full lg:p-4">
 
-                <PanelFilterBox title="علاقه‌مندی مقالات">
+                <PanelFilterBox title={t("panelFavNews.textTop")}>
                     <div className="w-full lg:w-80">
-                        <PanelSearchFilter label="جستجو اخبار یا مقالات" handleSearchValue={handleSearchValue} />
+                        <PanelSearchFilter label={t("panelFavNews.top.text1")} handleSearchValue={handleSearchValue} />
                     </div>
 
                     <div className="w-full lg:w-80">
-                        <PanelDateFilter label="تاریخ انتشار" handleDateValue={handleDateValue} />
+                        <PanelDateFilter label={t("panelFavNews.top.text2")} handleDateValue={handleDateValue} />
                     </div>
                 </PanelFilterBox>
 
@@ -63,10 +66,10 @@ const PanelFavNews = () => {
                         `}
                     >
                         <div className="mr-2">#</div>
-                        <div>عنوان</div>
-                        <div>درباره مقاله</div>
-                        <div>منتشر کننده</div>
-                        <div>تاریخ انتشار</div>
+                        <div>{t("panelFavNews.content.text1")}</div>
+                        <div>{t("panelFavNews.content.text2")}</div>
+                        <div>{t("panelFavNews.content.text3")}</div>
+                        <div>{t("panelFavNews.content.text4")}</div>
                         <div></div>
                     </div>
 
@@ -74,10 +77,12 @@ const PanelFavNews = () => {
                         {isPending ? (
                             <Loading />
                         ) : isError ? (
-                            <p className="text-3xl text-(--color-danger) mx-auto my-20 w-fit">مشکلی پیش آمده است</p>
+                            <p className="text-3xl text-(--color-danger) mx-auto my-20 w-fit">{t("panelFavNews.loadingError.text1")}</p>
+                        ) : currentNews.length === 0 ? (
+                            <p className="text-lg text-(--color-body) mx-auto my-20 w-fit">{t("panelFavNews.loadingError.text2")}</p>
                         ) : (
                             currentNews.map((item) => (
-                                <PanelFavNewsRow key={item.id} news={item}/>
+                                <PanelFavNewsRow key={item.id} course={item}/>
                             ))
                         )}
                     </div>

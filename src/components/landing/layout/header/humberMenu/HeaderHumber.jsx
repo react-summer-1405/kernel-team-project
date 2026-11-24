@@ -9,11 +9,15 @@ import instagramIcon from "../../../../../assets/icons/landingLayout/instagram-s
 import telegramIcon from "../../../../../assets/icons/landingLayout/telegram-stroke-rounded 1.svg"
 import { useState } from "react"
 import { createPortal } from "react-dom"
+import { useTranslation } from "react-i18next"
 import { HeaderHumberNavigate } from "./humberNavigate/HeaderHumberNavigate"
 import { Link } from "react-router-dom"
 import { AuthAndDark } from "../authAndDark/AuthAndDark"
+import { LanguageSwitcher } from "../../../../common/languageSwitcher/LanguageSwitcher"
 
 const HeaderHumber = ({isDark , setIsDark , academyLogo}) => {
+
+    const { t, i18n } = useTranslation()
 
     const [humberMenu, setHumberMenu] = useState(false)
 
@@ -42,7 +46,7 @@ const HeaderHumber = ({isDark , setIsDark , academyLogo}) => {
 
                     {/* panel */}
                     <div
-                        dir="rtl"
+                        dir={i18n.dir()}
                         className={`
                             fixed bottom-0 left-0 z-50
                             w-full md:w-1/2 max-h-[85vh] overflow-y-auto
@@ -54,8 +58,9 @@ const HeaderHumber = ({isDark , setIsDark , academyLogo}) => {
                         `}
                     >
 
-                        {/* top row: auth + dark mode + close (left side) */}
                         <div className="w-full flex justify-end items-center gap-3 px-4 pt-3">
+                            <LanguageSwitcher />
+
                             <AuthAndDark
                                 isDark={isDark}
                                 setIsDark={setIsDark}
@@ -66,7 +71,7 @@ const HeaderHumber = ({isDark , setIsDark , academyLogo}) => {
                                 onClick={() => setHumberMenu(false)}
                                 className="px-4 py-0.5 cursor-pointer border border-(--color-danger) text-(--color-danger) hover:bg-(--color-danger) hover:text-white rounded-4xl transition-colors"
                             >
-                                بستن
+                                {t("header.close")}
                             </p>
                         </div>
 
@@ -77,31 +82,31 @@ const HeaderHumber = ({isDark , setIsDark , academyLogo}) => {
                             <HeaderHumberNavigate
                                 icon={homeRouteLogo}
                                 navTo={"/"}
-                                title={"خانه"}
-                                note={"صفحه اصلی"}
+                                title={t("header.home")}
+                                note={t("header.homeNote")}
                             />
 
                             {/* courses */}
                             <HeaderHumberNavigate
                                 icon={courseRouteLogo}
                                 navTo={"/courses"}
-                                title={"دوره ها"}
-                                note={"تمامی دوره های برگزار شده یا درحال برگزاری"}
+                                title={t("header.courses")}
+                                note={t("header.coursesNote")}
                             />
 
                             {/* news */}
                             <HeaderHumberNavigate
                                 icon={newsRouteLogo}
                                 navTo={"/news"}
-                                title={"اخبار و مقالات"}
-                                note={"خبر های پژوهشگاه و مقالاتی مرتبط با برنامه نویسی و ..."}
+                                title={t("header.news")}
+                                note={t("header.newsNote")}
                             />
 
                             {/* contact us */}
                             <HeaderHumberNavigate
                                 icon={contactUsRouteLogo}
                                 navTo={"/contactUs"}
-                                title={"ارتباط باما"}
+                                title={t("header.contactUs")}
                                 note={""}
                             />
                         </div>

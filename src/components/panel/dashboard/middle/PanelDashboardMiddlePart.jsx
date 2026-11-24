@@ -12,8 +12,11 @@ import { PanelDashboardCommentsModal } from "./PanelDashboardCommentsModal"
 import { PanelDashboardProgress } from "./PanelDashboardProgress"
 import { CommentCard } from "../../../landing/coursesDetail/comments/CommentCard"
 import { NewsCommentCard } from "../../../landing/newsDetail/comments/NewsCommentCard"
+import { useTranslation } from "react-i18next"
 
 const PanelDashboardMiddlePart = ({profileCompletionPercentage}) => {
+
+        const { t, i18n } = useTranslation()
 
     const [showModal, setShowModal] = useState(false)
 
@@ -37,7 +40,7 @@ const PanelDashboardMiddlePart = ({profileCompletionPercentage}) => {
     }, [myNewsComments])
 
     return (
-        <div className="w-full flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 lg:gap-6">
+        <div className="w-full flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5 lg:gap-6" dir={i18n.dir()}>
 
             <PanelDashboardCommentsModal 
                 showModal={showModal}
@@ -58,7 +61,7 @@ const PanelDashboardMiddlePart = ({profileCompletionPercentage}) => {
 
                 {/* top */}
                 <div className="text-lg flex items-center justify-between w-19/20 mx-auto mt-2">
-                    نظرات‌ شما
+                    {t("panelCommentsMiddle.top.text1")}
                     <div 
                         onClick={() => setShowModal(true)}
                         className="
@@ -66,7 +69,7 @@ const PanelDashboardMiddlePart = ({profileCompletionPercentage}) => {
                             cursor-pointer flex items-center
                         "
                     >
-                        مشاهده همه
+                        {t("panelCommentsMiddle.top.text2")}
                         <img src={arrowIcon} className="h-5" />
                     </div>
                 </div>
@@ -76,7 +79,7 @@ const PanelDashboardMiddlePart = ({profileCompletionPercentage}) => {
 
                     {/* right */}
                     <div className="w-1/2 h-fit pl-4 border-l border-gray-200 dark:border-gray-700">
-                        <p className="text-sm text-(--color-body) mb-4"> دوره ها </p>
+                        <p className="text-sm text-(--color-body) mb-4">{t("panelCommentsMiddle.content.text1")}</p>
                         {myCoursesComments?.isPending ? 
                             <SmallLoading size={32} /> :
                             <div className="flex flex-col gap-4">
@@ -91,7 +94,7 @@ const PanelDashboardMiddlePart = ({profileCompletionPercentage}) => {
 
                     {/* left */}
                     <div className="w-1/2 h-fit pr-4">
-                        <p className="text-sm text-(--color-body) mb-4"> اخبار و مقالات </p>
+                        <p className="text-sm text-(--color-body) mb-4">{t("panelCommentsMiddle.content.text2")}</p>
                         {myNewsComments?.isPending ? 
                             <SmallLoading size={32} /> :
                             <div className="flex flex-col gap-4">

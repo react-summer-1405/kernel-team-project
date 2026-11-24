@@ -5,8 +5,11 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { changePasswordRequest } from "../../../../services/api/post-data/changePass"
 import { useEffect } from "react"
 import toast from "react-hot-toast"
+import { useTranslation } from "react-i18next"
 
 const PanelChangePass = () => {
+
+    const { t, i18n } = useTranslation()
 
     const queryClient = useQueryClient()
 
@@ -20,16 +23,16 @@ const PanelChangePass = () => {
     })
 
     useEffect(() => {
-        if (isPending) toast("در حال بار گذاری")
+        if (isPending) toast(t("security.toast.loading"))
         else if (isSuccess) {
-            toast.success("اطلاعات شما با موفقیت بروز شد")
+            toast.success(t("security.toast.success"))
         }
-        else if (isError) toast.error("مشکلی پیش آمده" + error.message)
+        else if (isError) toast.error(t("security.toast.error") + error.message)
     }, [isPending , isError , error , isSuccess])
 
     const validationSchema = Yup.object({
-        oldPassword: Yup.string().required("وارد کردن رمز عبور فعلی اجباری است"),
-        newPassword: Yup.string().required("رمز عبور اجباری است").min(6,"رمز عبور قوی تری انتخاب کنید").max(20,"رمز عبورتان طولانی است"),
+        oldPassword: Yup.string().required(t("security.oldPassword.required")),
+        newPassword: Yup.string().required(t("security.newPassword.required")).min(6,t("security.newPassword.min")).max(20,t("security.newPassword.max")),
     })
 
     return (
@@ -39,19 +42,19 @@ const PanelChangePass = () => {
             validationSchema={validationSchema}
         >
             <Form>
-                <div className="flex items-center justify-between gap-5 w-full">
+                <div className="flex items-center justify-between gap-5 w-full" dir={i18n.dir()}>
                     <PanelPassField 
-                        fieldId="changePassCurrent"  
-                        label="رمز عبور فعلی"  
-                        fieldName="oldPassword"  
-                        holder="رمز عبوری که در حال حاضر استفاده می کنید"
+                        fieldId={t("security.fieldPass.fieldId")}
+                        label={t("security.fieldPass.label")}
+                        fieldName={t("security.fieldPass.fieldName")} 
+                        holder={t("security.fieldPass.holder")}
                     />
 
                     <PanelPassField 
-                        fieldId="changePassNew"  
-                        label="رمز عبور جدید" 
-                        fieldName="newPassword"  
-                        holder="رمز عبور شامل ارقام و حروف"
+                        fieldId={t("security.fieldNewPass.fieldId")} 
+                        label={t("security.fieldNewPass.label")}
+                        fieldName={t("security.fieldNewPass.fieldName")} 
+                        holder={t("security.fieldNewPass.holder")}
                     />
                 </div>
                 
@@ -65,7 +68,7 @@ const PanelChangePass = () => {
                     type="submit"
                     disabled={isPending}
                 >
-                    تغییر رمز عبور
+                    {t("security.text3")}
                 </button>
             </Form>
         </Formik>

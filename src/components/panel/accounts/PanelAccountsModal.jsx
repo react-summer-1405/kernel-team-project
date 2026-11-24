@@ -6,6 +6,7 @@ import { Loading } from "../../common/loading/Loading"
 import { getMyAccounts } from "../../../services/api/get-data/GetMyAccounts"
 import { PanelAccountCard } from "./PanelAccountCard"
 import { PanelAddAccountForm } from "./PanelAddAccountForm"
+import { useTranslation } from "react-i18next"
 
 const addBtn = `
     h-11 px-5 rounded-xl
@@ -16,6 +17,8 @@ const addBtn = `
 `
 
 const PanelAccountsModal = ({showModal , setShowModal}) => {
+
+    const { t, i18n } = useTranslation()
 
     const navigate = useNavigate()
 
@@ -51,6 +54,7 @@ const PanelAccountsModal = ({showModal , setShowModal}) => {
                 ${showModal ? "opacity-100 visible" : "opacity-0 invisible"}
             `}
             onClick={handleClose}
+            dir={i18n.dir()}
         >
             <div
                 onClick={(e) => e.stopPropagation()}
@@ -66,7 +70,7 @@ const PanelAccountsModal = ({showModal , setShowModal}) => {
                 {/* header */}
                 <div className="flex items-center justify-between">
                     <h2 className="text-2xl">
-                        {showForm ? "افزودن حساب موجود" : "حساب های شما"}
+                        {showForm ? t("panelAccount.header.text1") : t("panelAccount.header.text2") }
                     </h2>
 
                     <button
@@ -91,9 +95,9 @@ const PanelAccountsModal = ({showModal , setShowModal}) => {
                             {isPending ? (
                                 <Loading hero={false} lines={3} />
                             ) : isError ? (
-                                <p className="text-xl text-(--color-danger) mx-auto my-6 w-fit">مشکلی پیش آمده است</p>
+                                <p className="text-xl text-(--color-danger) mx-auto my-6 w-fit">{t("panelAccount.accounts.error1")} </p>
                             ) : accounts.length === 0 ? (
-                                <p className="text-(--color-body) mx-auto my-6 w-fit">هنوز حسابی اضافه نکرده اید</p>
+                                <p className="text-(--color-body) mx-auto my-6 w-fit">{t("panelAccount.accounts.error2")}</p>
                             ) : (
                                 accounts.map((account) => (
                                     <PanelAccountCard key={account.id} account={account} handleClose={handleClose} />
@@ -105,12 +109,12 @@ const PanelAccountsModal = ({showModal , setShowModal}) => {
                         <div className="flex flex-wrap items-center gap-3">
                             <button onClick={handleNewAccount} className={addBtn} type="button">
                                 <span className="text-xl">+</span>
-                                افزودن حساب جدید
+                                {t("panelAccount.buttons.text1")}
                             </button>
 
                             <button onClick={() => setShowForm(true)} className={addBtn} type="button">
                                 <span className="text-xl">+</span>
-                                افزودن حسابی که وجود دارد
+                                {t("panelAccount.buttons.text2")}
                             </button>
                         </div>
                     </>

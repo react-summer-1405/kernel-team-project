@@ -1,6 +1,9 @@
 import { useFormikContext } from "formik"
+import { useTranslation } from "react-i18next"
 
 const PanelVerificationButton = ({ isPending }) => {
+
+    const { t, i18n } = useTranslation()
 
     const {values} = useFormikContext()
 
@@ -13,8 +16,9 @@ const PanelVerificationButton = ({ isPending }) => {
                 text-white transition-colors
             `}
             type="submit"
+            dir={i18n.dir()}
         >
-            ذخیره تنظیمات امینی
+            {t("security.text2")} 
         </button>
     )
 }

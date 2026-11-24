@@ -6,8 +6,11 @@ import { Loading } from "../../common/loading/Loading"
 import { getMyNotifications } from "../../../services/api/get-data/GetMyNotifications"
 import { getUnseenNotifications } from "../../../services/api/get-data/GetUnseenNotifications"
 import { PanelNotificationCard } from "./PanelNotificationCard"
+import { useTranslation } from "react-i18next"
 
 const PanelNotifications = () => {
+
+    const { t, i18n } = useTranslation()
 
     const [showList, setShowList] = useState(false)
 
@@ -23,9 +26,9 @@ const PanelNotifications = () => {
     })
 
     useEffect(() => {
-        if (unseenQuery.isError) toast.error("مشکلی در دریافت اعلان ها پیش آمده", { id: "unseenNotificationsError" })
-        if (isError) toast.error("مشکلی در دریافت لیست اعلان ها پیش آمده", { id: "myNotificationsError" })
-    }, [unseenQuery.isError , isError])
+        if (unseenQuery.isError) toast.error(t("panelNotifications.toast.unseenError"), { id: "unseenNotificationsError" })
+        if (isError) toast.error(t("panelNotifications.toast.listError"), { id: "myNotificationsError" })
+    }, [unseenQuery.isError , isError , t])
 
     const unseenData = unseenQuery.data
 
@@ -77,21 +80,21 @@ const PanelNotifications = () => {
                             w-80 max-w-[85vw] p-4
                             bg-white dark:bg-gray-900
                             shadow-[0_0_20px_#777] rounded-2xl
-                            absolute top-14 left-0 z-50
+                            absolute top-14 end-0 z-50
                             flex flex-col gap-3
                         "
-                        dir="rtl"
+                        dir={i18n.dir()}
                     >
 
                         {/* header */}
                         <div className="flex items-center justify-between">
                             <h2 className="text-xl">
-                                اعلان ها
+                                {t("panelNotifications.title")}
                             </h2>
 
                             {unseenCount > 0 && (
                                 <span className="text-sm text-(--color-primary)">
-                                    {unseenCount} خوانده نشده
+                                    {t("panelNotifications.unseen", { count: unseenCount })}
                                 </span>
                             )}
                         </div>
@@ -101,9 +104,9 @@ const PanelNotifications = () => {
                             {isPending ? (
                                 <Loading hero={false} lines={3} />
                             ) : isError ? (
-                                <p className="text-lg text-(--color-danger) mx-auto my-6 w-fit">مشکلی پیش آمده است</p>
+                                <p className="text-lg text-(--color-danger) mx-auto my-6 w-fit">{t("panelNotifications.error")}</p>
                             ) : notifications.length === 0 ? (
-                                <p className="text-(--color-body) mx-auto my-6 w-fit">هنوز اعلانی ندارید</p>
+                                <p className="text-(--color-body) mx-auto my-6 w-fit">{t("panelNotifications.empty")}</p>
                             ) : (
                                 notifications.map((notification) => (
                                     <PanelNotificationCard

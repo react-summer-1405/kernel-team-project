@@ -5,10 +5,13 @@ import { CoursePriceFilter } from "../../../../landing/courses/content/filter/pr
 import { CourseSearchFilter } from "../../../../landing/courses/content/filter/search/CourseSearchFilter"
 import { CourseTeacherFilter } from "../../../../landing/courses/content/filter/teacher/CourseTeacherFilter"
 import { setFromDate, setMaxPrice, setMinPrice, setSearchValue, setTeacherValue, setToDate } from "../../../../../hooks/redux/PanelDashboardSlice"
+import { useTranslation } from "react-i18next"
 
 const PanelDashboardCoursesFilter = () => {
 
-    // فقط برای موبایل: باز و بسته شدن فیلترها
+    const { t, i18n } = useTranslation()
+
+
     const [isOpen, setIsOpen] = useState(false)
 
     const dispatch = useDispatch()
@@ -42,13 +45,13 @@ const PanelDashboardCoursesFilter = () => {
     return (
         <div className="w-full">
 
-            {/* filter button (mobile) */}
+            {/* filter button */}
             <button
                 type="button"
                 onClick={() => setIsOpen(!isOpen)}
-                className="lg:hidden px-6 py-1.5 mb-3 rounded-4xl bg-(--color-primary) text-white cursor-pointer"
+                className="lg:hidden px-6 py-1.5 mb-3 rounded-4xl bg-(--color-primary) text-white cursor-pointer" dir={i18n.dir()}
             >
-                فیلتر
+                {t("PanelDashboardCoursesFilter.text1")}
             </button>
 
             <div 
