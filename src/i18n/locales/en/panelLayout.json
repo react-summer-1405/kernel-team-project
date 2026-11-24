@@ -1,0 +1,31 @@
+{
+    "textHeader": "Student",
+    "textError": "Something went wrong",
+    "note1": "Bahr Coding Academy",
+    "note2": "General",
+    "text": "User accounts",
+    "text1": "Log out",
+    "payMent": {
+        "text": "Financial",
+        "pay": "Payments"
+    },
+    "security": {
+        "security": "Security",
+        "SecuritySettings": "Security settings"
+    },
+    "textGender1": "Mr.",
+    "textGender2": "Ms.",
+    "PanelNavigates": {
+        "dashboard": "Dashboard",
+        "myCourses": "My courses",
+        "MyReservation": "My reservations",
+        "InterestOfTheCourse": "Favorite courses",
+        "ArticlesInterest": "Favorite articles",
+        "profile": "Profile"
+    },
+    "modal": {
+        "question": "Are you sure you want to log out?",
+        "note": "If you log out, you will be redirected from this page to the landing page and you will need to log in again",
+        "buttonsNote": "Log out"
+    }
+}

@@ -1,8 +1,14 @@
 {
-  "studentPanel": {
+    "studentPanel": {
     "title": "Dedicated student panel",
     "description": "Personal student panels for managing your courses and assignments",
-    "loginRequired": "Please log in first to access this section"
+    "loginRequired": "Please log in first to access this section",
+    "preview": {
+      "name": "Parsa Aghaei",
+      "firstName": "Parsa",
+      "commentDate": "May 16, 2024",
+      "commentText": "It was a great course, the instructor was very good"
+    }
   },
   "newCourses": {
     "title": "New summer courses!",

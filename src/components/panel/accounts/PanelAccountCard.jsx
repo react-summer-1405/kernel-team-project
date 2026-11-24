@@ -4,8 +4,11 @@ import userIcon from "../../../assets/icons/panel/user-circle-svgrepo-com.svg"
 import { setItem } from "../../../hooks/local-storage/index"
 import { getCurrentPicture } from "../../../hooks/profile-picture/Index"
 import { activeAccount, removeAccount } from "../../../services/api/patch-data/MultiAccount"
+import { useTranslation } from "react-i18next"
 
 const PanelAccountCard = ({account, handleClose}) => {
+
+    const { t, i18n } = useTranslation()
 
     const { id, fName, lName, gmail, phoneNumber, isActive } = account
 
@@ -19,23 +22,23 @@ const PanelAccountCard = ({account, handleClose}) => {
     const activeMutation = useMutation({
         mutationFn: activeAccount,
         onSuccess: (res) => {
-            toast.success("حساب فعال شد")
+            toast.success(t("panelAccount.toast.success"))
             handleNewToken(res)
             handleClose()
         },
         onError: (error) => {
-            toast.error("مشکلی پیش آمده " + error.message)
+            toast.error(t("panelAccount.toast.error") + error.message)
         },
     })
 
     const removeMutation = useMutation({
         mutationFn: removeAccount,
         onSuccess: (res) => {
-            toast.success("حساب با موفقیت حذف شد")
+            toast.success(t("panelAccount.toast.success1"))
             handleNewToken(res)
         },
         onError: (error) => {
-            toast.error("مشکلی پیش آمده " + error.message)
+            toast.error(t("panelAccount.toast.error") + error.message)
         },
     })
 
@@ -65,6 +68,7 @@ const PanelAccountCard = ({account, handleClose}) => {
                 }
                 ${activeMutation.isPending ? "opacity-60" : ""}
             `}
+            dir={i18n.dir()}
         >
 
             {/* picture */}
@@ -80,12 +84,12 @@ const PanelAccountCard = ({account, handleClose}) => {
 
                 <div className="flex items-center gap-2">
                     <span className="truncate text-base font-semibold">
-                        {fName ?? "بی نام"} {lName}
+                        {fName ?? t("panelAccount.textInfo")} {lName}
                     </span>
 
                     {isActive && (
                         <span className="shrink-0 px-2 py-0.5 rounded-full bg-(--color-confirmation) text-(--color-done2) text-xs">
-                            فعال
+                            {t("panelAccount.textActive")}
                         </span>
                     )}
                 </div>

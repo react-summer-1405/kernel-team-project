@@ -1,15 +1,18 @@
 import { Field } from "formik"
+import { useTranslation } from "react-i18next"
 
 const PanelEditRadioField = ({ label , fieldName , gender , setGender}) => {
 
+    const { t, i18n } = useTranslation()
+
     return (
-        <div className="flex flex-col gap-1 w-full md:w-fit">
+        <div className="flex flex-col gap-1 w-full md:w-fit" dir={i18n.dir()}>
             <label className=""> {label} </label>
 
             <div className="flex items-center gap-8 md:gap-15 h-12">
                 <div className="flex items-center gap-1">
                     <label htmlFor="userGender1" className="">
-                        آقا
+                        {t("panelEdit.textGender1")}
                     </label>
                     <Field 
                         type="radio"
@@ -22,7 +25,7 @@ const PanelEditRadioField = ({ label , fieldName , gender , setGender}) => {
                 </div>
                 <div className="flex items-center gap-1">
                     <label htmlFor="userGender2" className="">
-                        خانوم
+                        {t("panelEdit.textGender2")}
                     </label>
                     <Field 
                         type="radio"
@@ -34,7 +37,7 @@ const PanelEditRadioField = ({ label , fieldName , gender , setGender}) => {
                     />
                 </div>
 
-                <p className="text-(--color-primary)"> انتخاب کنید </p>
+                <p className="text-(--color-primary)">{t("panelEdit.textButton1")}</p>
             </div>
         </div>
     )

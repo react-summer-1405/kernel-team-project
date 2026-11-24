@@ -1,8 +1,9 @@
 import { useNavigate } from "react-router-dom"
-import panelPic from "../../../../assets/pictures/home/Frame.svg"
+// import panelPic from "../../../../assets/pictures/home/Frame.svg"
 import { getItem } from "../../../../hooks/local-storage/index";
 import toast from "react-hot-toast";
 import { useTranslation } from "react-i18next"
+import { LandingPanelPreview } from "./LandingPanelPreview"
 const LandingStudentPanel = () => {
 
     const { t } = useTranslation()
@@ -36,7 +37,7 @@ const LandingStudentPanel = () => {
                 </div>
             </div>
 
-            <img src={panelPic} className="absolute w-[85%] end-0 bottom-0"/>
+            <LandingPanelPreview />
         </div>
     )
 }

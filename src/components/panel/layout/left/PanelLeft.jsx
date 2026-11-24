@@ -13,8 +13,13 @@ import { useDispatch } from "react-redux"
 import { setUserInfo } from "../../../../hooks/redux/ProfileInfoSlice"
 import { getCurrentPicture } from "../../../../hooks/profile-picture/Index"
 import { PanelNotifications } from "../../notifications/PanelNotifications"
+import { useTranslation } from "react-i18next"
+import { LanguageSwitcher } from "../../../common/languageSwitcher/LanguageSwitcher"
 
 const PanelLeft = () => {
+
+    const { t, i18n } = useTranslation()
+
 
     const dispatch = useDispatch()
 
@@ -29,7 +34,7 @@ const PanelLeft = () => {
     }, [data , isPending , isError , dispatch])
 
     return (
-        <div className="w-full lg:w-[80%] 2xl:w-full">
+        <div className="w-full lg:w-[80%] 2xl:w-full" dir={i18n.dir()}>
 
             {/* header */}
             <div className="h-16 lg:h-20 px-3 bg-white rounded-2xl shadow dark:bg-gray-900 flex justify-between items-center">
@@ -65,7 +70,7 @@ const PanelLeft = () => {
                         <div className="text-xl text-center">
                             {data?.fName} {data?.lName}
                             <div className="text-[15px] text-(--color-body)">
-                                دانشجو
+                                {t("panelLayout.textHeader")} 
                             </div>
                         </div>
                     </div>
@@ -92,6 +97,7 @@ const PanelLeft = () => {
                     >
                     </Link>
                     <DarkModeBtn />
+                    <LanguageSwitcher />
                 </div>
             </div>
 
@@ -99,7 +105,7 @@ const PanelLeft = () => {
             {isPending ? 
                     <Loading /> : 
                 isError ? 
-                    <p className="text-3xl text-(--color-danger) mx-auto my-20 w-fit"> مشکلی پیش آمده است </p> :
+                    <p className="text-3xl text-(--color-danger) mx-auto my-20 w-fit">{t("panelLayout.textError")}</p> :
                 <Outlet />
             }
         </div>
