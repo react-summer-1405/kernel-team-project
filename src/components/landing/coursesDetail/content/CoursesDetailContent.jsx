@@ -5,6 +5,7 @@ import toast from "react-hot-toast"
 import { useEffect } from "react"
 import { useTranslation } from "react-i18next"
 import starIcon from "../../../../assets/icons/courses/star.svg"
+import DescriptionBlocks from "../../../common/descriptionBlocks/DescriptionBlocks"
 
 export const CoursesDetailContent = ({coursesData}) => {
 
@@ -39,9 +40,8 @@ export const CoursesDetailContent = ({coursesData}) => {
     return (
         <div dir={i18n.dir()} className="flex flex-col gap-6 text-sm leading-7  w-167">
 
-            <p> {coursesData?.describe} </p>
+            <DescriptionBlocks value={coursesData?.describe} />
 
-            {/* امتیاز */}
             <div dir={i18n.dir()} className="flex items-center gap-2">
 
                 <div className="flex flex-row items-center gap-1">
