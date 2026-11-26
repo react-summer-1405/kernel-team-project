@@ -25,6 +25,7 @@ const CoursePackage = ({courseDetail , coursesStyleType}) => {
     } = courseDetail
 
     const upperProps = {
+        courseId: courseId ,
         picture: imageAddress , 
         category: technologyList , 
         level: levelName , 

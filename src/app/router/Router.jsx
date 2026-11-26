@@ -38,6 +38,7 @@ import { TeachersPage } from "../../pages/teachers/TeachersPage";
 import { TeacherDetailPage } from "../../pages/teacherDetail/TeacherDetailPage";
 import { TicketsPage } from "../../pages/panel/tickets/TicketsPage";
 import { TicketDetailsPage } from "../../pages/panel/tickets/TicketDetailsPage";
+import { ComparePage } from "../../pages/compare/ComparePage";
 
 const PrivateRoute = () => {
   useLocation();
@@ -58,6 +59,7 @@ export const router = createBrowserRouter([
       { path: "/", element: <HomePage /> },
       { path: "/courses", element: <CoursesPage /> },
       { path: "/courses/:id", element: <CoursesDetailPage /> },
+      { path: "/compare/:firstId/:secondId", element: <ComparePage /> },
       { path: "/news", element: <NewsPage /> },
       { path: "/news/:id", element: <NewsDetailPage /> },
       { path: "/teachers", element: <TeachersPage /> },
