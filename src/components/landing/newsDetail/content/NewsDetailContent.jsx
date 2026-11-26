@@ -41,7 +41,6 @@ export const NewsDetailContent = ({newsData}) => {
 
             <p> {newsData?.describe} </p>
 
-            {/* امتیاز */}
             <div dir={i18n.dir()} className="flex items-center gap-2">
                 <div className="flex flex-row items-center gap-1">
 

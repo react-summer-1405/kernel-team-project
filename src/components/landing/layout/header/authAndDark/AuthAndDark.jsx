@@ -26,7 +26,6 @@ const AuthAndDark = ({parentStyle}) => {
     })
 
     useEffect(() => {
-        // if (isError && token) toast.error("خطایی در دریافت اطلاعات رخ داده است")
         if (data?.id) dispatch(setUserInfo(data))
     }, [isError , data , token , dispatch])
 
