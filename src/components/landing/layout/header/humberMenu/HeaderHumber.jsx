@@ -14,6 +14,7 @@ import { HeaderHumberNavigate } from "./humberNavigate/HeaderHumberNavigate"
 import { Link } from "react-router-dom"
 import { AuthAndDark } from "../authAndDark/AuthAndDark"
 import { LanguageSwitcher } from "../../../../common/languageSwitcher/LanguageSwitcher"
+import { PanelNotifications } from "../../../../panel/notifications/PanelNotifications"
 
 const HeaderHumber = ({isDark , setIsDark , academyLogo}) => {
 
@@ -66,6 +67,7 @@ const HeaderHumber = ({isDark , setIsDark , academyLogo}) => {
                                 setIsDark={setIsDark}
                                 parentStyle="flex items-center gap-3 scale-75 origin-left"
                             />
+                            <PanelNotifications />
 
                             <p
                                 onClick={() => setHumberMenu(false)}

@@ -4,6 +4,7 @@ import { HeaderNavigates } from "./headerNavigates/HeaderNavigates"
 import { HeaderHumber } from "./humberMenu/HeaderHumber"
 import { AuthAndDark } from "./authAndDark/AuthAndDark"
 import { LanguageSwitcher } from "../../../common/languageSwitcher/LanguageSwitcher"
+import { PanelNotifications } from "../../../panel/notifications/PanelNotifications"
 
 const Header = () => {
 
@@ -40,6 +41,7 @@ const Header = () => {
             </div>
 
             <div className="lg:flex hidden items-center gap-5">
+                <PanelNotifications />
                 <LanguageSwitcher />
                 <AuthAndDark parentStyle={"flex items-center gap-5"}/>
             </div>
