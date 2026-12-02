@@ -17,12 +17,14 @@ const PanelNotifications = () => {
     const unseenQuery = useQuery({
         queryKey: ["unseenNotifications"],
         queryFn: getUnseenNotifications,
+        refetchInterval: 10000,
     })
 
     const { data, isPending, isError } = useQuery({
         queryKey: ["myNotifications"],
         queryFn: getMyNotifications,
         enabled: showList,
+        refetchInterval: showList ? 10000 : false,
     })
 
     useEffect(() => {
@@ -34,7 +36,9 @@ const PanelNotifications = () => {
 
     const unseenNotifications = Array.isArray(unseenData) ? unseenData : (unseenData?.notifications ?? unseenData?.data ?? unseenData?.result ?? [])
 
-    const notifications = Array.isArray(data) ? data : (data?.notifications ?? data?.data ?? data?.result ?? [])
+    const notifications = (Array.isArray(data) ? data : (data?.notifications ?? data?.data ?? data?.result ?? []))
+        .slice()
+        .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
 
     const unseenIds = new Set(unseenNotifications.map((item) => item.id))
 
