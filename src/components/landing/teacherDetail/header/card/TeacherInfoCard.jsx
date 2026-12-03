@@ -3,11 +3,15 @@ import linkedinIcon from "../../../../../assets/icons/teacher/LinkedIn Icon.svg"
 import twitterIcon from "../../../../../assets/icons/teacher/Twitter Logo.svg"
 import facebookIcon from "../../../../../assets/icons/teacher/facebook-logo 1.svg"
 import teacherIcon from "../../../../../assets/pictures/home/teacher-svgrepo-com.svg"
+import { useTranslation } from "react-i18next"
 
 const TeacherInfoCard = ({teacherInfo}) => {
 
+    const { t } = useTranslation()
+
     const {
         fullName , 
+        teacherId ,
         pictureAddress , 
         courseCounts , 
         experience , 
@@ -19,9 +23,9 @@ const TeacherInfoCard = ({teacherInfo}) => {
     } = teacherInfo
 
     const infoRows = [
-        {title: "تعداد دوره ها" , value: courseCounts},
-        {title: "تجربه" , value: experience},
-        {title: "زبان مورد علاقه" , value: favoriteLanguage},
+        {title: t("teacherDetail.info.courseCount") , value: courseCounts},
+        {title: t("teacherDetail.info.experience") , value: experience},
+        {title: t("teacherDetail.info.favoriteLanguage") , value: favoriteLanguage},
     ]
 
     const socials = [
@@ -40,8 +44,9 @@ const TeacherInfoCard = ({teacherInfo}) => {
                 className="w-38 h-38 rounded-full object-cover"
             />
 
+
             <h2 className="text-base font-[iranYekanBold]">
-                {fullName}
+                {t(`teacherNames.${teacherId}` , {defaultValue: fullName})}
             </h2>
 
             <div className="w-full flex flex-col">
@@ -62,7 +67,7 @@ const TeacherInfoCard = ({teacherInfo}) => {
                 {activeSocials.length > 0 &&
                     <div className="flex justify-between items-center py-3 text-sm border-b border-(--color-body3)">
                         <span className="font-[iranYekanBold]">
-                            شبکه های اجتماعی
+                            {t("teacherDetail.info.socials")}
                         </span>
 
                         <div className="flex items-center gap-2">

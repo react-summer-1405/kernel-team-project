@@ -1,5 +1,5 @@
 import gsap from "gsap";
-import { MarqueeContent } from "./billboardContent/marqueeContent";
+import { MarqueeContent } from "./billboardContent/MarqueeContent";
 import { useEffect } from "react";
 
 const HomeBillboard = () => {

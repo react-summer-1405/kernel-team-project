@@ -2,10 +2,13 @@ import { Link } from "react-router-dom"
 import viewIcon from "../../../assets/icons/panel/FavCourse-FavNews/view-stroke-rounded 1.svg"
 import moneyIcon from "../../../assets/icons/panel/FavCourse-FavNews/money-add-02-stroke-rounded (1) 2.svg"
 import { gridCols } from "./myCourseGrid"
+import { useTranslation } from "react-i18next"
 
 const iconBtn = "w-9 h-9 lg:w-10 lg:h-10 shrink-0 rounded-full hover:bg-(--color-background3) flex items-center justify-center cursor-pointer transition-colors"
 
 const PanelMyCourseRow = ({course}) => {
+
+    const { t, i18n } = useTranslation()
 
     const {
         cost,
@@ -29,7 +32,7 @@ const PanelMyCourseRow = ({course}) => {
     }
 
     return (
-        <div className={`w-full flex items-center gap-3 py-2 lg:py-0 lg:h-16 ${gridCols}`}>
+        <div className={`w-full flex items-center gap-3 py-2 lg:py-0 lg:h-16 ${gridCols}`} dir={i18n.dir()}>
 
             <img
                 src={image}
@@ -51,12 +54,12 @@ const PanelMyCourseRow = ({course}) => {
                 </div>
 
                 <div className="truncate text-lg lg:text-xl font-semibold flex items-end justify-end" dir="ltr">
-                    <p className="text-sm lg:text-[15px]"> تومان </p>
+                    <p className="text-sm lg:text-[15px]">{t("panelMyCourseRow.text1")}</p>
                     {cost?.toLocaleString() ?? "-"}
                 </div>
 
                 <div className="text-sm font-semibold">
-                    پرداخت شده
+                    {t("panelMyCourseRow.text1")}
                 </div>
             </div>
 

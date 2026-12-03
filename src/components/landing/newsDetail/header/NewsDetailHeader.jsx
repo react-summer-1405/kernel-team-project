@@ -280,7 +280,7 @@ export const NewsDetailHeader = ({ newsData }) => {
           </div>
         </div>
 
-        <span className="text-xs text-[#787878] pt-8">منتشرکننده</span>
+        <span className="text-xs text-[#787878] pt-8">{t("newsDetail.header.publisher")}</span>
 
         <div className="flex flex-nowrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 sm:gap-3 min-w-0">

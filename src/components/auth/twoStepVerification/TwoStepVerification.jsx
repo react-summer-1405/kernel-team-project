@@ -3,8 +3,11 @@ import { VerificationField } from "../authSubmit/verificationField/VerificationF
 import timeIcon from "../../../assets/icons/auth/time-quarter-pass-stroke-rounded 1.svg"
 import { Link } from "react-router-dom"
 import { NormalField } from "../authSubmit/normalField/NormalField"
+import { useTranslation } from "react-i18next"
 
 const TwoStepVerification = ({authProps}) => {
+
+    const { t } = useTranslation()
 
     const {
         verificationField ,
@@ -50,7 +53,7 @@ const TwoStepVerification = ({authProps}) => {
                     {isPending ? (
                         <>
                             <span className="w-5 h-5 rounded-full border-2 border-white border-t-transparent animate-spin"></span>
-                            در حال ارسال...
+                            {t("auth.form.sending")}
                         </>
                     ) : buttonText}
                 </button>
@@ -65,22 +68,22 @@ const TwoStepVerification = ({authProps}) => {
                             '
                         >
                             <img src={timeIcon} alt="" />
-                            <span className="text-sm md:text-md text-[#3772FF] mr-auto font-bold text-center">
+                            <span className="text-sm md:text-md text-[#3772FF] ms-auto font-bold text-center">
                                 02:20
                             </span>
                         </div>
-                        <div className='mr-[2%] text-[#3772FF] underline font-bold cursor-pointer'>ارسال مجدد کد</div>
+                        <div className='ms-[2%] text-[#3772FF] underline font-bold cursor-pointer'>{t("auth.form.resendCode")}</div>
 
                     {linkTo && <Link
                         to={linkTo}
                         className='
                             flex justify-center items-center gap-2 
-                            mr-auto px-[3%] py-[1.5%] bg-[#3772FF3B] hover:bg-[#0b44c852]
+                            ms-auto px-[3%] py-[1.5%] bg-[#3772FF3B] hover:bg-[#0b44c852]
                             rounded-3xl cursor-pointer transition-all
                         '
                     >
                         <img src={linkIcon}/>
-                        <span className="text-sm md:text-md text-[#3772FF] mr-auto font-bold text-center">
+                        <span className="text-sm md:text-md text-[#3772FF] ms-auto font-bold text-center">
                             {linkNote}
                         </span>
                     </Link>}

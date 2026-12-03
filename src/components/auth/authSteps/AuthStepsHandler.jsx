@@ -5,8 +5,11 @@ import stepThreeIcon from "../../../assets/icons/authLayout/user-account-stroke-
 import stepThreeIconActive from "../../../assets/icons/authLayout/user-account-stroke-rounded 2(1).svg"
 import { AuthSteps } from "./authSteps/AuthSteps"
 import { useLocation } from "react-router-dom"
+import { useTranslation } from "react-i18next"
 
 const AuthStepsHandler = () => {
+
+    const { t } = useTranslation()
 
     const location = useLocation()
 
@@ -69,9 +72,9 @@ const AuthStepsHandler = () => {
             <AuthSteps 
                 icon={stepOneIconActive}
                 stepName={
-                    isLogin ? "وارد کردن شماره همراه یا ایمیل" :
-                    isRegister ? "وارد کردن ایمیل" :
-                    isForgetPassword && "وارد کردن ایمیل"
+                    isLogin ? t("auth.steps.enterPhoneOrEmail") :
+                    isRegister ? t("auth.steps.enterEmail") :
+                    isForgetPassword && t("auth.steps.enterEmail")
                 }  
                 iconStyle={iconStyle.active}  
                 textStyle={isStepOne ? textStyle.active : textStyle.pass}
@@ -84,11 +87,11 @@ const AuthStepsHandler = () => {
                 icon={isStepOne ? stepTwoIcon : stepTwoIconActive}
                 stepName={
                     isLogin ? <>
-                        تایید کد ارسال شده
-                        <span className="block text-xs md:hidden">( درصورتی که دو مرحله ای فعال باشد )</span>
+                        {t("auth.steps.verifyCode")}
+                        <span className="block text-xs md:hidden">{t("auth.steps.verifyCodeHint")}</span>
                     </> :
-                    isRegister ? "تایید کد ارسال شده به ایمیل" :
-                    isForgetPassword && "وارد کردن رمزعبور جدید"
+                    isRegister ? t("auth.steps.verifyEmailCode") :
+                    isForgetPassword && t("auth.steps.enterNewPassword")
                 }
                 iconStyle={isStepOne ? iconStyle.notActive : iconStyle.active}
                 textStyle={isStepOne ? textStyle.notActive : isStepTwo ? textStyle.active : isStepThree && textStyle.pass}
@@ -98,7 +101,7 @@ const AuthStepsHandler = () => {
             {/* step three */}
             {isRegister && <AuthSteps 
                 icon={isStepThree ? stepThreeIconActive : stepThreeIcon}
-                stepName={"وارد کردن اطلاعات حساب کاربری"}
+                stepName={t("auth.steps.enterAccountInfo")}
                 iconStyle={isStepThree ? iconStyle.active : iconStyle.notActive}
                 textStyle={isStepThree ? textStyle.active : textStyle.notActive}
             />}

@@ -3,8 +3,11 @@ import { buildStyles, CircularProgressbar } from "react-circular-progressbar"
 import { useGSAP } from "@gsap/react"
 import gsap from "gsap"
 import 'react-circular-progressbar/dist/styles.css';
+import { useTranslation } from "react-i18next";
 
 const PanelEditProcess = ({ userInfo }) => {
+
+    const { t, i18n } = useTranslation()
 
     const progress = userInfo
 
@@ -27,7 +30,7 @@ const PanelEditProcess = ({ userInfo }) => {
         <div className="panel-profile-process-in-edit px-3 py-3 w-full md:w-auto h-fit rounded-2xl flex flex-col items-center md:items-stretch gap-5 border-2 border-(--color-Footer)">
 
             <p className=""> 
-                وضعیت اطلاعات حساب
+                {t("panelEdit.textProgress")}
             </p>
 
             {/* Percent */}
@@ -52,7 +55,7 @@ const PanelEditProcess = ({ userInfo }) => {
                     progress > 79 ? "text-(--color-PartCard2)" : 
                     "text-(--color-accountStatus)"} 
                 `}>
-                {progress == 100 ? "پروفایل شما کامل است:)" : progress > 79 ? ` شما بیشتر از ${"%" + progress} پروفایل خود را تکمیل کرده اید ` : "برای شرکت در دوره ها باید حداقل ٪ ۸۰ از پروفایل خود را تکمیل کنید."}
+                {progress == 100 ? t("PanelDashboardProgress.progress.text1") : progress > 79 ? `${t("PanelDashboardProgress.progress.text2")} ${"%" + progress} ${t("PanelDashboardProgress.progress.text3")}` : t("PanelDashboardProgress.progress.text4") }
             </div>
         </div>
     )

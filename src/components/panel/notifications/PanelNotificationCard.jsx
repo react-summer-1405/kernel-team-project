@@ -1,8 +1,13 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import toast from "react-hot-toast"
 import { seeNotification } from "../../../services/api/patch-data/SeeNotification"
+import { useTranslation } from "react-i18next"
 
 const PanelNotificationCard = ({notification , isSeen}) => {
+
+    const { t, i18n } = useTranslation()
+
+    const isFa = i18n.resolvedLanguage === "fa"
 
     const { id, message, createdAt } = notification
 
@@ -15,7 +20,7 @@ const PanelNotificationCard = ({notification , isSeen}) => {
             queryClient.invalidateQueries({ queryKey: ["unseenNotifications"] })
         },
         onError: (error) => {
-            toast.error("مشکلی پیش آمده " + error.message)
+            toast.error(t("panelNotifications.toast.seeError") + error.message)
         },
     })
 
@@ -29,8 +34,8 @@ const PanelNotificationCard = ({notification , isSeen}) => {
         const parsed = new Date(date)
         if (isNaN(parsed.getTime())) return ""
 
-        return new Intl.DateTimeFormat("fa-IR", {
-            calendar: "persian",
+        return new Intl.DateTimeFormat(isFa ? "fa-IR" : "en-US", {
+            calendar: isFa ? "persian" : "gregory",
             year: "numeric",
             month: "long",
             day: "numeric",

@@ -9,8 +9,11 @@ import { getCoursesList } from "../../../../services/api/get-data/CoursesList"
 import { useQuery } from "@tanstack/react-query"
 import { PanelDashboardPagination } from "./pagination/PanelDashboardPagination"
 import { setTotalPages } from "../../../../hooks/redux/DashboardPaginationSlice"
+import { useTranslation } from "react-i18next"
 
 const PanelDashboardBottomPart = () => {
+
+    const { t, i18n } = useTranslation()
 
     const [isFullScreen, setIsFullScreen] = useState(false)
 
@@ -60,6 +63,7 @@ const PanelDashboardBottomPart = () => {
                 w-full transition-all shadow
                 rounded-2xl bg-white dark:bg-gray-900
             `}
+            dir={i18n.dir()}
         >
             
             <div 
@@ -69,7 +73,7 @@ const PanelDashboardBottomPart = () => {
                     ${isFullScreen ? "text-xl lg:text-3xl mb-5 lg:mb-8" : "text-lg"}
                 `}
             >
-                جدیدترین دوره ها
+                {t("PanelDashboardBottom.top.text1")}
                 <div 
                     onClick={() => setIsFullScreen(!isFullScreen)}
                     className={`
@@ -82,7 +86,7 @@ const PanelDashboardBottomPart = () => {
                     }
                     `}
                 >
-                    {isFullScreen ? "بستن" : " مشاهده همه "}
+                    {isFullScreen ? t("PanelDashboardBottom.top.text3") : t("PanelDashboardBottom.top.text2")}
                     {!isFullScreen && <img src={arrowIcon} className="h-5" />}
                 </div>
             </div>
@@ -101,23 +105,23 @@ const PanelDashboardBottomPart = () => {
             >
 
                 <div className="w-40">
-                    نام دوره
+                    {t("PanelDashboardBottom.list.text1")}
                 </div>
 
                 <div className="w-80">
-                    درباره دوره
+                    {t("PanelDashboardBottom.list.text2")}
                 </div>
 
                 <div className="w-45">
-                    اساتید دوره
+                    {t("PanelDashboardBottom.list.text3")}
                 </div>
 
                 <div className="w-45">
-                    تاریخ برگزاری
+                    {t("PanelDashboardBottom.list.text4")}
                 </div>
 
                 <div className="w-50">
-                    قیمت دوره
+                    {t("PanelDashboardBottom.list.text5")}
                 </div>
 
                 <div></div>
@@ -135,7 +139,7 @@ const PanelDashboardBottomPart = () => {
                 {isPending ? 
                     <Loading /> : 
                 isError ? 
-                    <p className="text-3xl text-(--color-danger) mx-auto my-20 w-fit"> مشکلی پیش آمده است </p> :
+                    <p className="text-3xl text-(--color-danger) mx-auto my-20 w-fit"> {t("PanelDashboardBottom.toast.errorText2")} </p> :
                 searchedCourses?.map((item) => (
                     <PanelCoursesPackage key={item?.courseId} course={item}/>
                 ))}

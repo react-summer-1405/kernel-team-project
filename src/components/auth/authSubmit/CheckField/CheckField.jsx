@@ -1,9 +1,12 @@
 import { Field, useFormikContext } from 'formik'
 import { Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import checkIcon from "../../../../assets/icons/auth/check-svgrepo-com.svg"
 import forgetPassIcon from "../../../../assets/icons/auth/security-password-stroke-rounded 1.svg"
 
 const CheckField = () => {
+
+    const { t } = useTranslation()
 
     const { values } = useFormikContext()
 
@@ -25,20 +28,20 @@ const CheckField = () => {
                 }}
                 />
             <label className='text-sm font-bold text-[#272727] p-[1%]'>
-                مرا به خاطر بسپار
+                {t("auth.form.rememberMe")}
             </label>
 
             <Link
                 to={"/auth/forgetPassword"}
                 className='
                     flex justify-center items-center gap-2 
-                    mr-auto px-[3%] py-[1.5%] bg-[#3772FF3B] hover:bg-[#0b44c852]
+                    ms-auto px-[3%] py-[1.5%] bg-[#3772FF3B] hover:bg-[#0b44c852]
                     rounded-3xl cursor-pointer transition-all
                 '
             >
                 <img src={forgetPassIcon} alt="" />
-                <span className="text-sm md:text-md text-[#3772FF] mr-auto font-bold text-center">
-                    {"فراموشی رمزعبور"}
+                <span className="text-sm md:text-md text-[#3772FF] ms-auto font-bold text-center">
+                    {t("auth.form.forgetPassword")}
                 </span>
             </Link>
         </div>

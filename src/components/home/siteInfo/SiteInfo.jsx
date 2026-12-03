@@ -5,8 +5,11 @@ import { LandingNewCoursesRoute } from "./newCourses/LandingNewCoursesRoute"
 import { LandingStudentPanel } from "./studentPanel/LandingStudentPanel"
 import toast from "react-hot-toast"
 import { useEffect } from "react"
+import { useTranslation } from "react-i18next"
 
 const SiteInfo = () => {
+
+    const { t, i18n } = useTranslation()
 
     const {data , isPending , isError} = useQuery({
         queryKey:["landingReport"],
@@ -14,12 +17,12 @@ const SiteInfo = () => {
     }) 
 
     useEffect(() => {
-        if (isError) toast.error("مشکلی در یافت اطلاعات مربوط به تعداد دانشجو ها پیش آمده") 
-    }, [isPending , isError])
+        if (isError) toast.error(t("homeSiteInfo.error")) 
+    }, [isPending , isError , t])
     
 
     return (
-        <div className="w-[90%] h-fit mx-auto flex flex-wrap justify-center items-center gap-5" dir="rtl">
+        <div className="w-[90%] h-fit mx-auto flex flex-wrap justify-center items-center gap-5" dir={i18n.dir()}>
 
             {/* student panel */}
             <LandingStudentPanel />

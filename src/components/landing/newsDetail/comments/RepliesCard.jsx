@@ -10,8 +10,13 @@ import { addCourseCommentDislike, addCourseCommentLike } from "../../../../servi
 import { deleteCourseCommentLike } from "../../../../services/api/delete-data/DeleteCourseLike"
 import { addCommentLikeNews } from "../../../../services/api/post-data/AddNewsLike"
 import { deleteCommentLikeNews } from "../../../../services/api/delete-data/DeleteNewsLike"
+import { useTranslation } from "react-i18next"
 
 const RepliesCard = (props) => {
+
+    const { t, i18n } = useTranslation()
+
+    const isFa = i18n.resolvedLanguage === "fa"
 
     const queryClient = useQueryClient()
 
@@ -33,8 +38,8 @@ const RepliesCard = (props) => {
     } = props
 
     const handleDate = (date) => {
-        return new Intl.DateTimeFormat("fa-IR", {
-            calendar: "persian",
+        return new Intl.DateTimeFormat(isFa ? "fa-IR" : "en-US", {
+            calendar: isFa ? "persian" : "gregory",
             year: "numeric",
             month: "long",
             day: "numeric",
@@ -47,29 +52,29 @@ const RepliesCard = (props) => {
     const courseCommentLike = useMutation({
         mutationFn: (params) => addCourseCommentLike(params),
         onSuccess: () => {
-            toast.success("نظر شما ثبت شد"),
+            toast.success(t("comments.voteSaved")),
             queryClient.invalidateQueries({
                 queryKey:["coursesList"]
             })
         },
         onError: (error) => {
-            toast.error("مشکلی پیش آمده " + error.message)
+            toast.error(`${t("comments.problem")} ${error.message}`)
         },
     }) 
 
     const deleteCoursesCommentLike = useMutation({
         mutationFn: (params) => deleteCourseCommentLike(params),
         onSuccess: () => {
-            toast.success("نظر شما حذف شد")
+            toast.success(t("comments.voteDeleted"))
             queryClient.invalidateQueries({ queryKey: ["coursesList"] })
         },
         onError: (error) => {
-            toast.error("مشکلی پیش آمده " + error.message)
+            toast.error(`${t("comments.problem")} ${error.message}`)
         },
     })
 
     useEffect(() => {
-        if (courseCommentLike.isPending) toast("در حال بار گذاری")
+        if (courseCommentLike.isPending) toast(t("comments.loading"))
     }, [courseCommentLike])
 
     const handleCourseLike = () => {
@@ -83,18 +88,18 @@ const RepliesCard = (props) => {
     const courseCommentDislike = useMutation({
         mutationFn: (params) => addCourseCommentDislike(params),
         onSuccess: () => {
-            toast.success("نظر شما ثبت شد"),
+            toast.success(t("comments.voteSaved")),
             queryClient.invalidateQueries({
                 queryKey:["coursesList"]
             })
         },
         onError: (error) => {
-            toast.error("مشکلی پیش آمده " + error.message)
+            toast.error(`${t("comments.problem")} ${error.message}`)
         },
     })
 
     useEffect(() => {
-        if (courseCommentDislike.isPending) toast("در حال بار گذاری")
+        if (courseCommentDislike.isPending) toast(t("comments.loading"))
     }, [courseCommentDislike])
 
     const handleCourseDislike = () => {
@@ -110,29 +115,29 @@ const RepliesCard = (props) => {
     const newsCommentLike = useMutation({
         mutationFn: ({like , CommentId}) => addCommentLikeNews(like , CommentId),
         onSuccess: () => {
-            toast.success("نظر شما ثبت شد"),
+            toast.success(t("comments.voteSaved")),
             queryClient.invalidateQueries({
                 queryKey:["newsList"]
             })
         },
         onError: (error) => {
-            toast.error("مشکلی پیش آمده " + error.message)
+            toast.error(`${t("comments.problem")} ${error.message}`)
         },
     }) 
 
     const deleteNewsCommentLike = useMutation({
         mutationFn: deleteCommentLikeNews,
         onSuccess: () => {
-            toast.success("نظر شما حذف شد")
+            toast.success(t("comments.voteDeleted"))
             queryClient.invalidateQueries({ queryKey: ["newsList"] })
         },
         onError: (error) => {
-            toast.error("مشکلی پیش آمده " + error.message)
+            toast.error(`${t("comments.problem")} ${error.message}`)
         },
     })
 
     useEffect(() => {
-        if (newsCommentLike.isPending || deleteNewsCommentLike.isPending) toast("در حال بار گذاری")
+        if (newsCommentLike.isPending || deleteNewsCommentLike.isPending) toast(t("comments.loading"))
     }, [newsCommentLike , deleteNewsCommentLike])
 
     const handleNewsLike = () => {
@@ -145,14 +150,14 @@ const RepliesCard = (props) => {
 
     const handleNewsDislike = () => {
         if (currentUserIsDissLike) {
-            toast.warning("شما قبلا نظرتون رو ثبت کردید")
+            toast(t("comments.alreadyVoted"))
         } else {
             newsCommentLike.mutate({like:false , CommentId:id})
         }
     }
 
     return (
-        <div className={`flex flex-col gap-2 pr-15`}>
+        <div className={`flex flex-col gap-2 ps-15`}>
 
             <img 
                 src={!pictureAddress ? userIcon : pictureAddress} 
@@ -160,23 +165,23 @@ const RepliesCard = (props) => {
             />
 
             <div className="flex flex-col">
-                <span className="text-sm">{author ? author : "نام کاربری نامشخص"}</span>
+                <span className="text-sm">{author ? author : t("comments.unknownUser")}</span>
                 <span className="text-xs text-[#787878]">
                     {inserDate ? handleDate(inserDate) : insertDate && handleDate(insertDate)}
                 </span>
             </div>
 
-            <h3 className="font-bold pr-18">{title}</h3>
-            <p className="text-sm pr-18">{describe}</p>
+            <h3 className="font-bold ps-18">{title}</h3>
+            <p className="text-sm ps-18">{describe}</p>
 
-            <div className="flex items-center gap-4 pr-18 text-xs ">
+            <div className="flex items-center gap-4 ps-18 text-xs ">
 
                 {/* like */}
                 <span className='flex items-center gap-1'>
                     <img 
                         onClick={isCourse ? handleCourseLike : handleNewsLike} 
                         src={currentUserIsLike ? likeIconActive : likeIcon}
-                        alt='لایک' 
+                        alt={t("comments.like")} 
                         className='w-5 h-5 cursor-pointer rounded-2xl'
                     />
                     {likeCount}
@@ -187,7 +192,7 @@ const RepliesCard = (props) => {
                     <img 
                         onClick={isCourse ? handleCourseDislike : handleNewsDislike} 
                         src={currentUserIsDissLike ? dislikeIconActive : dislikeIcon}
-                        alt='دیسلایک' 
+                        alt={t("comments.dislike")} 
                         className='w-5 h-5 cursor-pointer rounded-2xl'
                     />
                     {dissLikeCount ? dissLikeCount : disslikeCount}

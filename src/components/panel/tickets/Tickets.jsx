@@ -26,10 +26,14 @@ import "../../../assets/Styles/course-comments.scss";
 import "../../../assets/bootstrap-scoped.css";
 import { TicketModal } from "./TicketModal";
 import { TicketReviewModal } from "./TicketReviewModal";
+import { useTranslation } from "react-i18next";
 
 const PAGE_SIZES = [10, 20, 50];
 
 const Tickets = () => {
+
+  const { t, i18n } = useTranslation()
+
   const [pageSize, setPageSize] = useState(10);
   const [page, setPage] = useState(1);
   const [modalTarget, setModalTarget] = useState(null);
@@ -74,7 +78,7 @@ const Tickets = () => {
       ((queryClient.invalidateQueries({
         queryKey: ["tickets"],
       }),
-      toast.success("تیکت مورد نظر بسته شد")),
+      toast.success(t("panelTickets.toast.success"))),
         setTicketId(""));
     },
     onError: (error) => {
@@ -89,7 +93,7 @@ const Tickets = () => {
         style={{ backgroundColor: "#ef4444" }}
         pill
       >
-        بسته شده
+        {t("panelTickets.button.textClose1")}
       </Badge>
     ) : (
       <Badge
@@ -97,7 +101,7 @@ const Tickets = () => {
         style={{ backgroundColor: row.supporterId ? "#3b82f6" : "#f59e0b" }}
         pill
       >
-        {row.supporterId ? "درحال بررسی" : "درانتظار تایید"}
+        {row.supporterId ? t("panelTickets.supporterId.text1") : t("panelTickets.supporterId.text2")}
       </Badge>
     );
   };
@@ -118,7 +122,7 @@ const Tickets = () => {
         <tr>
           <td colSpan={5} className="py-2">
             <Alert color="danger" className="mb-0">
-              <div className="alert-body d-flex justify-content-between align-items-center">
+              <div className="alert-body d-flex justify-content-between align-items-center" dir={i18n.dir()}>
                 <span>{error?.message}</span>
                 <Button
                   size="sm"
@@ -127,7 +131,7 @@ const Tickets = () => {
                   disabled={isFetching}
                   onClick={refetch}
                 >
-                  تلاش مجدد
+                  {t("panelTickets.button.textTry")}
                 </Button>
               </div>
             </Alert>
@@ -140,7 +144,7 @@ const Tickets = () => {
       return (
         <tr>
           <td colSpan={5} className="text-center text-muted py-4">
-            تیکتی پیدا نشد
+            {t("panelTickets.textNotFound")}
           </td>
         </tr>
       );
@@ -151,7 +155,7 @@ const Tickets = () => {
         <tr>
           <td className="fw-bold">{c.title}</td>
           <td className="fw-bold">
-            {c.supporterId ?? "این تیکت پشتیبانی ندارد"}
+            {c.supporterId ?? t("panelTickets.supporterId.text3")}
           </td>
           <td className="text-muted">{ActiveDeActiveTickets(c)}</td>
           <td className="fw-bold">
@@ -167,7 +171,7 @@ const Tickets = () => {
                 <button
                   type="button"
                   id={`detail-${c.id}`}
-                  aria-label="جزییات"
+                  aria-label={t("panelTickets.textButton")}
                   onClick={() => {
                     navigate(`/panel/tickets/${c.id}`);
                   }}
@@ -178,7 +182,7 @@ const Tickets = () => {
               </>
 
               <UncontrolledTooltip target={`detail-${c.id}`}>
-                مشاهده جزئیات
+                {t("panelTickets.textButton1")}
               </UncontrolledTooltip>
 
               <Fragment>
@@ -187,7 +191,7 @@ const Tickets = () => {
                     disabled={closeTicket.isPending}
                     type="button"
                     id={`close-${c.id}`}
-                    aria-label={c.isDone ? "بازخورد" : "بستن"}
+                    aria-label={c.isDone ? t("panelTickets.button.text") : t("panelTickets.button.textClose2")}
                     onClick={() => {
                       if (c.isDone) {
                         setReviewTarget("open");
@@ -210,7 +214,7 @@ const Tickets = () => {
                 </>
 
                 <UncontrolledTooltip target={`close-${c.id}`}>
-                  {c.isDone ? "افزودن بازخورد" : "بستن"}
+                  {c.isDone ? t("panelTickets.button.textAdd") : t("panelTickets.button.textClose2")}
                 </UncontrolledTooltip>
               </Fragment>
             </div>
@@ -224,12 +228,12 @@ const Tickets = () => {
     <div className="bootstrap-scope">
       <Card className="course-comments my-tickets-list-page" style={{ marginBlock: "30px" }}>
         <CardTitle className="m-2 font-large-1" tag="h1">
-          لیست تیکت ها
+          {t("panelTickets.card.text1")}
         </CardTitle>
         <div className="course-comments__toolbar">
           <div className="course-comments__size">
             <Label for="comments-size" className="mb-0 fw-bold">
-              نمایش
+              {t("panelTickets.card.text2")}
             </Label>
             <Input
               id="comments-size"
@@ -252,14 +256,14 @@ const Tickets = () => {
               className="actions-right d-flex align-items-center justify-content-lg-end flex-lg-nowrap flex-wrap mt-lg-0 mt-1 pe-lg-1 p-0"
             >
               <div className="d-flex align-items-center">
-                <label htmlFor="search-invoice">جستوجو</label>
+                <label htmlFor="search-invoice">{t("panelTickets.search.text1")}</label>
                 <Input
                   id="search-invoice"
                   className="ms-50 me-2 w-100"
                   type="text"
                   value={value}
                   onChange={(e) => handleFilter(e.target.value)}
-                  placeholder="نام تیکت..."
+                  placeholder={t("panelTickets.search.text2")}
                 />
               </div>
             </Col>
@@ -273,7 +277,7 @@ const Tickets = () => {
             color="primary"
           >
             {" "}
-            اضافه کردن تیکت{" "}
+            {t("panelTickets.card.text4")}{" "}
           </Button>
         </div>
 
@@ -288,12 +292,12 @@ const Tickets = () => {
           >
             <thead>
               <tr>
-                <th>نام تیکت</th>
-                <th>آیدی پشتیبانی</th>
-                <th>وضعیت</th>
-                <th>آخرین بروزرسانی</th>
+                <th>{t("panelTickets.thead.text1")}</th>
+                <th>{t("panelTickets.thead.text2")}</th>
+                <th>{t("panelTickets.thead.text3")}</th>
+                <th>{t("panelTickets.thead.text4")}</th>
                 <th className="text-center mx-auto" style={{ width: "200px" }}>
-                  عملیات
+                  {t("panelTickets.thead.text5")}
                 </th>
               </tr>
             </thead>
@@ -302,7 +306,7 @@ const Tickets = () => {
         </div>
 
         <div className="course-comments__footer">
-          <small className="text-muted">{data?.length} تیکت</small>
+          <small className="text-muted">{data?.length} {t("panelTickets.textSmall")}</small>
           <Pagination className="mb-0">
             <PaginationItem disabled={current === 1}>
               <PaginationLink

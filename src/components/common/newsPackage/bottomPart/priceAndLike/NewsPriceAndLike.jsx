@@ -3,13 +3,19 @@ import likeIcon from "../../../../../assets/icons/newsdetail/like-svgrepo-com(3)
 import likeIconActive from "../../../../../assets/icons/newsdetail/like-svgrepo-comActive.svg"
 import dislikeIcon from "../../../../../assets/icons/newsdetail/dislike-svgrepo-com(1).svg"
 import dislikeIconActive from "../../../../../assets/icons/newsdetail/dislike-svgrepo-comActive.svg"
+import { useTranslation } from "react-i18next"
 
 const NewsPriceAndLike = ({id , like , dislike , userIsLiked , currentUserDissLike , coursesStyleType}) => {
+
+    const { t, i18n } = useTranslation()
+
+    const isFa = i18n.resolvedLanguage === "fa"
+
     return (
-        <div className="w-full flex items-center gap-1 justify-between text-lg" dir={coursesStyleType ? "ltr" : "rtl"}>
+        <div className="w-full flex items-center gap-1 justify-between text-lg" dir={isFa && !coursesStyleType ? "rtl" : "ltr"}>
             {/* right */}
             <Link to={`/news/${id}`} className="max-w-[55%] flex items-end text-[15px] p-2 rounded-4xl text-white truncate bg-[#3772FF]" dir="ltr">
-                <p> بیشتر بخوانید </p>
+                <p> {t("newsPackage.readMore")} </p>
             </Link>
 
             {/* left */}

@@ -5,9 +5,12 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { editProfileInfo } from "../../../../services/api/put-data/editProfile";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 const PanelEditLocation = () => {
   const navigate = useNavigate();
+
+  const { t, i18n } = useTranslation();
 
   const userInfo = useSelector((state) => state.profileInfo?.userInfo);
 
@@ -30,11 +33,11 @@ const PanelEditLocation = () => {
   });
 
   useEffect(() => {
-    if (isPending) toast("در حال بار گذاری");
+    if (isPending) toast(t("panelProfile.toast.loading"));
     else if (isSuccess) {
-      toast.success("لوکیشن شما با موفقیت بروز شد");
+      toast.success(t("panelProfile.toast.success"));
       navigate("/panel/profile/profileLinks");
-    } else if (isError) toast.error("مشکلی پیش آمده" + error.message);
+    } else if (isError) toast.error(t("panelProfile.toast.error") + error.message);
   }, [isPending, isError, error, isSuccess, navigate]);
 
   const handleConfirmLocation = () => {
@@ -51,13 +54,12 @@ const PanelEditLocation = () => {
   };
 
   return (
-    <div className="w-full h-fit py-10">
+    <div className="w-full h-fit py-10" dir={i18n.dir()}>
       <p className="text-[15px] text-(--color-primary)">
-        داخل نقشه موقعیت مکانی محل سکونت خود را انتخاب کنید
+        {t("panelProfile.text1")}
       </p>
 
       {/* location */}
-      {/* {userInfo && <LocationPicker setLocation={setLocation} coordinates={coordinates} userInfo={userInfo}/>} */}
       {userInfo && (
         <LocationPicker
           key="profile-location"
@@ -77,7 +79,7 @@ const PanelEditLocation = () => {
                     cursor-pointer transition-colors
                 "
       >
-        تایید موقعیت مکانی
+        {t("panelProfile.text2")}
       </button>
     </div>
   );

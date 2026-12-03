@@ -1,10 +1,13 @@
-import { Fragment, useRef } from "react"
+import { useRef } from "react"
 import { Header } from "../../landing/layout/header/Header"
 import { Link } from "react-router-dom"
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import { useTranslation } from "react-i18next";
 
 const NotFound = () => {
+
+    const { t, i18n } = useTranslation()
 
     const layoutRef = useRef(null);
 
@@ -29,14 +32,14 @@ const NotFound = () => {
                     mt-30 mx-auto 
                     text-(--color-primary) text-center
                 " 
-                dir="rtl"
+                dir={i18n.dir()}
             >
                 <h1 className="h-fit w-fit text-6xl font-bold">
                     404
                 </h1>
 
                 <span className="h-fit md:w-80 w-fit text-xl">
-                    ما صفحه‌ای که دنبالش هستی رو نتونستیم پیدا کنیم!
+                    {t("panelLayout.notFound.title")}
                 </span>
 
                 <Link 
@@ -47,7 +50,7 @@ const NotFound = () => {
                         transition-colors 
                         text-white rounded-4xl"
                 >
-                    صفحه اصلی
+                    {t("panelLayout.notFound.textButton")}
                 </Link>
             </div>
         </div>

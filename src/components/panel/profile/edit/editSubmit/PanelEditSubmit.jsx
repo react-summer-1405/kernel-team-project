@@ -9,8 +9,11 @@ import { editProfileInfo } from "../../../../../services/api/put-data/editProfil
 import toast from "react-hot-toast"
 import * as Yup from "yup"
 import { useNavigate } from "react-router-dom"
+import { useTranslation } from "react-i18next"
 
 const PanelEditSubmit = ({ userInfo }) => {
+
+    const { t, i18n } = useTranslation()
 
     const navigate = useNavigate()
 
@@ -46,22 +49,22 @@ const PanelEditSubmit = ({ userInfo }) => {
     }
 
     useEffect(() => {
-        if (isPending) toast("در حال بار گذاری")
+        if (isPending) toast(t("panelEdit.toast.loading"))
         else if (isSuccess) {
-            toast.success("اطلاعات شما با موفقیت بروز شد")
+            toast.success(t("panelEdit.toast.success3"))
             navigate("/panel/profile/profilePicture")
         }
-        else if (isError) toast.error("مشکلی پیش آمده" + error.message)
+        else if (isError) toast.error(t("panelEdit.toast.error") + error.message)
     }, [isPending , isError , error , isSuccess , navigate])
 
     const validationSchema = Yup.object({
-        firstName: Yup.string().required("وارد کردن نامتان اجباری است").min(3,"یکم به خودت زحمت بده").max(20 , "دیگه تومار ننویس که"),
-        lastName: Yup.string().required("وارد کردن نام خانوادگیتان اجباری است").min(3,"خسته نشی").max(20 , "چخبره؟"),
-        aboutMe: Yup.string().max(440 , "از رو نمیری نه؟"),
-        idNumber: Yup.string().max(10 , "شما کد ملی هاتون چند رقمیه مگه؟"),
-        birthday: Yup.date().required("وارد کردن تاریخ تولدتان اجباری است"),
+        firstName: Yup.string().required(t("panelEdit.firstName.required")).min(3,t("panelEdit.firstName.min")).max(20 , t("panelEdit.firstName.max")),
+        lastName: Yup.string().required(t("panelEdit.lastName.required")).min(3,t("panelEdit.lastName.min")).max(20 , t("panelEdit.lastName.max")),
+        aboutMe: Yup.string().max(440 , t("panelEdit.aboutMe.max")),
+        idNumber: Yup.string().max(10 , t("panelEdit.isNumber.max")),
+        birthday: Yup.date().required(t("panelEdit.birthday.required")),
         myGender: Yup.boolean(),
-        myLocation: Yup.string().max(50,"داری با خودت چیکار میکنی؟"),
+        myLocation: Yup.string().max(50,t("panelEdit.myLocation.max")),
     })
 
     return (
@@ -85,60 +88,60 @@ const PanelEditSubmit = ({ userInfo }) => {
             >
                 <Form>
 
-                    <div className="flex flex-wrap gap-x-12 gap-y-8">
+                    <div className="flex flex-wrap gap-x-12 gap-y-8" dir={i18n.dir()}>
 
                         {/* first name */}
                         <PanelEditShortField 
-                            label={"نام"} 
+                            label={t("panelEdit.fieldFirstName.label")} 
                             fieldName={"firstName"} 
                             fieldId={"userFname"} 
-                            holder={"نام خود را وارد کنید"}
+                            holder={t("panelEdit.fieldFirstName.holder")}
                         />
 
                         {/* last name */}
                         <PanelEditShortField 
-                            label={"نام خانوادگی"} 
+                            label={t("panelEdit.fieldLastName.label")} 
                             fieldName={"lastName"} 
                             fieldId={"userLname"} 
-                            holder={"نام خانوادگی خود را وارد کنید"}
+                            holder={t("panelEdit.fieldLastName.holder")}
                         />
 
                         {/* about me */}
                         <PanelEditBigField 
-                            label={"درباره من"} 
+                            label={t("panelEdit.fieldAboutMe.label")} 
                             fieldName={"aboutMe"} 
                             fieldId={"userAbout"} 
-                            holder={"یک متن درباره خود را وارد کنید"}
+                            holder={t("panelEdit.fieldAboutMe.holder")}
                         />
 
                         {/* phone */}
                         <PanelEditShortField 
-                            label={"شماره همراه"} 
+                            label={t("panelEdit.fieldPhone.label")} 
                             fieldName={"phoneNumber"} 
                             fieldId={"userPhoneNumber"} 
-                            holder={"شماره همراه خود را وارد کنید"}
+                            holder={t("panelEdit.fieldPhone.holder")}
                         />
 
                         {/* user id */}
                         <PanelEditShortField 
-                            label={"کد ملی"} 
+                            label={t("panelEdit.fieldUserId.label")} 
                             fieldName={"idNumber"} 
                             fieldId={"userId"} 
-                            holder={"کد ملی خود را وارد کنید"}
+                            holder={t("panelEdit.fieldUserId.holder")}
                         />
 
                         {/* birthday */}
                         <PanelEditShortField 
                             type={"date"}
-                            label={"تاریخ تولد"} 
+                            label={t("panelEdit.fieldBirthday.label")} 
                             fieldName={"birthday"} 
                             fieldId={"userBirthday"} 
-                            holder={"تاریخ تولد خود را وارد کنید"}
+                            holder={t("panelEdit.fieldBirthday.holder")}
                         />
 
                         {/* gender */}
                         <PanelEditRadioField 
-                            label={"جنسیت"} 
+                            label={t("panelEdit.fieldGender.label")} 
                             fieldName={"myGender"}
                             gender={gender}
                             setGender={setGender}
@@ -146,18 +149,18 @@ const PanelEditSubmit = ({ userInfo }) => {
 
                         {/* email */}
                         <PanelEditLongField
-                            label={"ایمیل"} 
+                            label={t("panelEdit.fieldEmail.label")} 
                             fieldName={"email"} 
                             fieldId={"userEmail"} 
-                            holder={"ایمیل خود را وارد کنید"}
+                            holder={t("panelEdit.fieldEmail.holder")}
                         />
 
                         {/* location */}
                         <PanelEditBigField 
-                            label={"آدرس سکونت"} 
+                            label={t("panelEdit.fieldLocation.label")} 
                             fieldName={"myLocation"} 
                             fieldId={"userLocation"} 
-                            holder={"آدرس سکونت خود را وارد کنید"}
+                            holder={t("panelEdit.fieldLocation.holder")}
                         />
                     </div>
 
@@ -171,7 +174,7 @@ const PanelEditSubmit = ({ userInfo }) => {
                         " 
                         type="submit"
                     > 
-                        اعمال تغییرات 
+                        {t("panelEdit.textButton")}
                     </button>
                 </Form>
             </Formik>}

@@ -26,6 +26,7 @@ const TeacherDetail = () => {
     if (isError || !data?.teacherId) return <Navigate to="/not-found" replace />
 
     const teacherInfo = {
+        teacherId: data.teacherId,
         fullName: data.fullName,
         pictureAddress: data.pictureAddress,
         courseCounts: data.courses?.length,

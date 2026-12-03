@@ -1,8 +1,12 @@
 import { Form, Formik } from "formik"
+import { useTranslation } from "react-i18next"
 import { ContactSubmitBigField } from "./fields/ContactSubmitBigField"
 import { ContactSubmitNormalField } from "./fields/ContactSubmitNormalField"
 
 const ContactUsSubmitMessage = () => {
+
+    const { t } = useTranslation()
+
     return (
         <Formik
             initialValues={{
@@ -18,9 +22,9 @@ const ContactUsSubmitMessage = () => {
                 <div className="w-550">
                     <ContactSubmitBigField 
                         fieldId="user-message" 
-                        label="برای ما پیام ارسال کنید" 
+                        label={t("contactUs.form.messageLabel")} 
                         fieldName="messageToUs" 
-                        holder="آدرس ایمیل شما منتشر نخواهد شد. فیلدهای الزامی علامت گذاری شده اند *"
+                        holder={t("contactUs.form.messagePlaceholder")}
                     />
                 </div>
 
@@ -29,23 +33,23 @@ const ContactUsSubmitMessage = () => {
 
                     <ContactSubmitNormalField 
                         fieldId="user-name" 
-                        label="نام" 
+                        label={t("contactUs.form.nameLabel")} 
                         fieldName="messageWithName" 
-                        holder="نام خود را وارد کنید"
+                        holder={t("contactUs.form.namePlaceholder")}
                     />
 
                     <ContactSubmitNormalField 
                         fieldId="user-email" 
-                        label="ایمیل"
+                        label={t("contactUs.form.emailLabel")}
                         fieldName="messageWithEmail" 
-                        holder="ایمیل خود را وارد کنید"
+                        holder={t("contactUs.form.emailPlaceholder")}
                     />
 
                     <ContactSubmitNormalField 
                         fieldId="user-link" 
-                        label="شماره همراه" 
+                        label={t("contactUs.form.phoneLabel")} 
                         fieldName="messageWithLink" 
-                        holder=" شماره همراه خود را وارد کنید "
+                        holder={t("contactUs.form.phonePlaceholder")}
                     />
                 </div>
                 
@@ -53,7 +57,7 @@ const ContactUsSubmitMessage = () => {
                     className="py-2 px-4 rounded-4xl bg-(--color-primary) hover:bg-(--color-primary2) transition-colors cursor-pointer text-white"
                     type="submit"
                 >
-                    ارسال کنید
+                    {t("contactUs.form.submit")}
                 </button>
             </Form>
         </Formik>

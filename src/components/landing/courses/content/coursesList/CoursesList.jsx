@@ -6,9 +6,12 @@ import { getCoursesList } from "../../../../../services/api/get-data/CoursesList
 import toast from "react-hot-toast"
 import { useDispatch, useSelector } from "react-redux"
 import { setTotalPages } from "../../../../../hooks/redux/PaginationSlice"
+import { useTranslation } from "react-i18next"
 // import { setCoursesData } from "../../../../../hooks/redux/CourseSlice"
 
 const CoursesList = ({coursesStyleType}) => {
+
+    const { t } = useTranslation()
 
     const dispatch = useDispatch()
 
@@ -43,9 +46,9 @@ const CoursesList = ({coursesStyleType}) => {
     })
 
     useEffect(() => {
-        if (isError) return toast.error("خطایی رخ داده است")
+        if (isError) return toast.error(t("courses.errors.generic"))
         console.log(data , isPending , isError , courseFilter?.categoryValue)
-    }, [isPending , isError , data , courseFilter])
+    }, [isPending , isError , data , courseFilter , t])
     
 
     useEffect(() => {
@@ -76,7 +79,7 @@ const CoursesList = ({coursesStyleType}) => {
         <Fragment>
             {isPending ? <CardsLoading count={9} /> :
             isError ? 
-                <div className="text-(--color-danger) text-xl text-center my-10">مشکلی در دریافت لیست دوره ها بوجود آمده است {error?.message}</div> :
+                <div className="text-(--color-danger) text-xl text-center my-10">{t("courses.errors.list")} {error?.message}</div> :
 
             <div 
                 className={`

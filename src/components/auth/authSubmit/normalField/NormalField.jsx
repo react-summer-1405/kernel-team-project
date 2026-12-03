@@ -14,7 +14,7 @@ const NormalField = ({canILook , setCanILook , fieldDetails}) => {
                 {canILook != undefined && <img 
                     onClick={() => setCanILook(!canILook)} 
                     src={eyeLight}
-                    className='w-[5%] absolute left-[3%] top-[57%] cursor-pointer'
+                    className='w-[5%] absolute rtl:left-[3%] ltr:right-[3%] top-[57%] cursor-pointer'
                 />}
             </div>
             <ErrorMessage name={fieldDetails.name} className='text-red-600' component={"span"}/>

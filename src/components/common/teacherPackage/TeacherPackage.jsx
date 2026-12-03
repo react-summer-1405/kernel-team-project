@@ -1,9 +1,12 @@
 import { useNavigate } from "react-router-dom"
 import defaultTeacher from "../../../assets/pictures/teacher/Rectangle-5122-1 1.png"
+import { useTranslation } from "react-i18next"
 
 const TeacherPackage = ({teacherInfo}) => {
 
     const {teacherId , pictureAddress , fullName , license , courseCounts} = teacherInfo
+
+    const { t } = useTranslation()
 
     const navigate = useNavigate()
 
@@ -29,7 +32,7 @@ const TeacherPackage = ({teacherInfo}) => {
             </div>
 
             <h2 className="mt-3 text-2xl font-[iranYekanBold] truncate w-full">
-                {fullName}
+                {t(`teacherNames.${teacherId}` , {defaultValue: fullName})}
             </h2>
 
             {license && 
@@ -39,7 +42,7 @@ const TeacherPackage = ({teacherInfo}) => {
             }
 
             <span className="text-lg">
-                تعداد دوره ها : {courseCounts} دوره
+                {t("teacherPackage.courseCount" , {count: courseCounts})}
             </span>
         </div>
     )

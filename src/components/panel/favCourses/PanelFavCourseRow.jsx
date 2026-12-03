@@ -7,10 +7,13 @@ import viewIcon from "../../../assets/icons/panel/dashboard/view-stroke-rounded 
 import { favCoursesGrid } from "../common/listGrid/listGrid"
 import { addCourseReserve } from "../../../services/api/post-data/AddCourseReserve"
 import { deleteCourseFavorite } from "../../../services/api/delete-data/DeleteCourseFavorite"
+import { useTranslation } from "react-i18next"
 
 const iconBtn = "w-9 h-9 lg:w-10 lg:h-10 shrink-0 rounded-full hover:bg-(--color-background3) flex items-center justify-center cursor-pointer transition-colors"
 
 const PanelFavCourseRow = ({course}) => {
+
+    const { t, i18n } = useTranslation()
 
     const {
         courseId,
@@ -28,11 +31,11 @@ const PanelFavCourseRow = ({course}) => {
     const reserveMutation = useMutation({
         mutationFn: addCourseReserve,
         onSuccess: () => {
-            toast.success("دوره با موفقیت رزرو شد")
+            toast.success(t("panelFavCoursesRow.toast.success1"))
             queryClient.invalidateQueries({ queryKey: ["courseReserve"] })
         },
         onError: (error) => {
-            toast.error("مشکلی پیش آمده " + error.message)
+            toast.error(t("panelFavCoursesRow.toast.error")+ error.message)
         },
     })
 
@@ -43,12 +46,12 @@ const PanelFavCourseRow = ({course}) => {
     const deleteMutation = useMutation({
         mutationFn: deleteCourseFavorite,
         onSuccess: () => {
-            toast.success("از علاقه‌مندی‌ها حذف شد")
+            toast.success(t("panelFavCoursesRow.toast.success2"))
             queryClient.invalidateQueries({ queryKey: ["favCourses"] })
             queryClient.invalidateQueries({ queryKey: ["coursesList"] })
         },
         onError: (error) => {
-            toast.error("مشکلی پیش آمده " + error.message)
+            toast.error(t("panelFavCoursesRow.toast.error") + error.message)
         },
     })
 
@@ -71,7 +74,7 @@ const PanelFavCourseRow = ({course}) => {
     }
 
     return (
-        <div className={`w-full flex items-center gap-3 py-2 lg:py-0 lg:h-16 ${favCoursesGrid}`}>
+        <div className={`w-full flex items-center gap-3 py-2 lg:py-0 lg:h-16 ${favCoursesGrid}`} dir={i18n.dir()}>
 
             {imageAddress ? (
                 <img
@@ -97,7 +100,7 @@ const PanelFavCourseRow = ({course}) => {
                 </div>
 
                 <div className="truncate text-lg lg:text-xl font-semibold flex items-end justify-end" dir="ltr">
-                    <p className="text-sm lg:text-[15px]"> تومان </p>
+                    <p className="text-sm lg:text-[15px]">{t("panelFavCoursesRow.money")}</p>
                     {cost?.toLocaleString() ?? "-"}
                 </div>
             </div>

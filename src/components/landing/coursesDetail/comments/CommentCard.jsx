@@ -16,18 +16,23 @@ import * as Yup from "yup"
 import { addCourseReply } from "../../../../services/api/post-data/AddComment"
 import { addCourseCommentDislike, addCourseCommentLike } from "../../../../services/api/post-data/CourseLikeDislike"
 import { deleteCourseCommentLike } from "../../../../services/api/delete-data/DeleteCourseLike"
-
-const handleDate = (date) => {
-    return new Intl.DateTimeFormat("fa-IR", {
-        calendar: "persian",
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-        timeZone: "Asia/Tehran",
-    }).format(new Date(date))
-}
+import { useTranslation } from "react-i18next"
 
 const CommentCard = (props) => {
+
+    const { t, i18n } = useTranslation()
+
+    const isFa = i18n.resolvedLanguage === "fa"
+
+    const handleDate = (date) => {
+        return new Intl.DateTimeFormat(isFa ? "fa-IR" : "en-US", {
+            calendar: isFa ? "persian" : "gregory",
+            year: "numeric",
+            month: "long",
+            day: "numeric",
+            timeZone: "Asia/Tehran",
+        }).format(new Date(date))
+    }
 
     const {
         id , 
@@ -55,7 +60,7 @@ const CommentCard = (props) => {
     })
 
     useEffect(() => {
-        if (commentReplies.isError) return toast.error("خطایی رخ داده است" + commentReplies.error.message)
+        if (commentReplies.isError) return toast.error(`${t("comments.genericError")} ${commentReplies.error.message}`)
         // console.log(commentReplies.data , commentReplies.isPending , commentReplies.isError )
     }, [commentReplies])
 
@@ -64,24 +69,30 @@ const CommentCard = (props) => {
     const createCourseReply = useMutation({
         mutationFn: addCourseReply,
         onSuccess: () => {
-            toast.success("نظر شما در انتظار تایید است"),
+            toast.success(t("comments.awaitingApproval")),
             queryClient.invalidateQueries({
                 queryKey:["coursesList"]
             })
         },
         onError: (error) => {
-            toast.error("مشکلی پیش آمده " + error.message)
+            toast.error(`${t("comments.problem")} ${error.message}`)
         },
     })
 
     useEffect(() => {
-        if (createCourseReply.isPending) toast("در حال بارگذاری...")
+        if (createCourseReply.isPending) toast(t("comments.loading"))
     }, [createCourseReply])
     
 
     const validationSchema = Yup.object({
-        title: Yup.string().required("وارد کردن عنوان اجباریه").min(3,"یکم به خودت زحمت بده").max(20 , "دیگه تومار ننویس که"),
-        describe: Yup.string().required("اگه نمیخوای نظر بدی وقت مارو نگیر").min(3,"خسته نشی").max(80 , "چخبره؟"),
+        title: Yup.string()
+            .required(t("comments.validation.titleRequired"))
+            .min(3 , t("comments.validation.titleMin"))
+            .max(20 , t("comments.validation.titleMax")),
+        describe: Yup.string()
+            .required(t("comments.validation.bodyRequired"))
+            .min(3 , t("comments.validation.bodyMin"))
+            .max(80 , t("comments.validation.bodyMax")),
     })
 
     const handleReplySubmit = (values) => {
@@ -100,29 +111,29 @@ const CommentCard = (props) => {
     const commentLike = useMutation({
         mutationFn: (params) => addCourseCommentLike(params),
         onSuccess: () => {
-            toast.success("نظر شما ثبت شد"),
+            toast.success(t("comments.voteSaved")),
             queryClient.invalidateQueries({
                 queryKey:["coursesList"]
             })
         },
         onError: (error) => {
-            toast.error("مشکلی پیش آمده " + error.message)
+            toast.error(`${t("comments.problem")} ${error.message}`)
         },
     }) 
 
     const deleteCommentLike = useMutation({
         mutationFn: (params) => deleteCourseCommentLike(params),
         onSuccess: () => {
-            toast.success("نظر شما حذف شد")
+            toast.success(t("comments.voteDeleted"))
             queryClient.invalidateQueries({ queryKey: ["coursesList"] })
         },
         onError: (error) => {
-            toast.error("مشکلی پیش آمده " + error.message)
+            toast.error(`${t("comments.problem")} ${error.message}`)
         },
     })
 
     useEffect(() => {
-        if (commentLike.isPending) toast("در حال بار گذاری")
+        if (commentLike.isPending) toast(t("comments.loading"))
     }, [commentLike])
 
     const handleLike = () => {
@@ -137,18 +148,18 @@ const CommentCard = (props) => {
     const commentDislike = useMutation({
         mutationFn: (params) => addCourseCommentDislike(params),
         onSuccess: () => {
-            toast.success("نظر شما ثبت شد"),
+            toast.success(t("comments.voteSaved")),
             queryClient.invalidateQueries({
                 queryKey:["coursesList"]
             })
         },
         onError: (error) => {
-            toast.error("مشکلی پیش آمده " + error.message)
+            toast.error(`${t("comments.problem")} ${error.message}`)
         },
     })
 
     useEffect(() => {
-        if (commentDislike.isPending) toast("در حال بار گذاری")
+        if (commentDislike.isPending) toast(t("comments.loading"))
     }, [commentDislike])
 
     const handleDislike = () => {
@@ -161,7 +172,7 @@ const CommentCard = (props) => {
 
     return (
         <Fragment>
-            <div className={`flex flex-col gap-2 ${isReply ? "pr-15" : ""}`}>
+            <div className={`flex flex-col gap-2 ${isReply ? "ps-15" : ""}`}>
 
                 <img src={!pictureAddress ? userIcon : pictureAddress} className="w-10 h-10 rounded-full bg-gray-300" />
                     <div className="flex flex-col">
@@ -170,17 +181,17 @@ const CommentCard = (props) => {
                     </div>
 
 
-                <h3 className="font-bold pr-18">{title}</h3>
-                <p className="text-sm pr-18">{describe}</p>
+                <h3 className="font-bold ps-18">{title}</h3>
+                <p className="text-sm ps-18">{describe}</p>
 
 
-                <div className={`flex ${showReply && "flex-col"} items-center gap-4 pr-18 text-xs`}>
+                <div className={`flex ${showReply && "flex-col"} items-center gap-4 ps-18 text-xs`}>
                     {!isDashboard && <button 
                         onClick={() => setShowReply(!showReply)}
                         className="flex items-center gap-1 bg-[#D6E0FF] text-[#3772FF] px-3 py-1 rounded-full cursor-pointer"
                     >
                         <img src={replyIcon} alt="" className="w-4 h-4 bg-[#a7a7a7] rounded-2xl" />
-                        {showReply ? "بستن" : "جواب دادن"}
+                        {showReply ? t("comments.closeReply") : t("comments.reply")}
                     </button>}
 
 
@@ -197,14 +208,14 @@ const CommentCard = (props) => {
 
                                 <Field 
                                     name="title" 
-                                    placeholder="عنوان نظر را وارد کنید" 
+                                    placeholder={t("comments.titlePlaceholder")} 
                                     className="w-1/2 h-8 text-[12px] bg-(--color-body3) p-2 rounded-2xl"
                                 />
                                 <ErrorMessage name="title" className='text-red-600' component={"span"}/>
 
                                 <Field 
                                     name="describe" 
-                                    placeholder=" نظر خود را بنویسید"
+                                    placeholder={t("comments.bodyPlaceholder")}
                                     className="w-full h-30 text-[12px] bg-(--color-body3) p-2 rounded-2xl resize-none"
                                     as="textarea"
                                 />
@@ -218,7 +229,7 @@ const CommentCard = (props) => {
                                         text-white text-[14px] cursor-pointer
                                     "
                                 > 
-                                    ثبت نظر 
+                                    {t("comments.submit")}
                                 </button>
                             </Form>
                         </Formik>
@@ -230,7 +241,7 @@ const CommentCard = (props) => {
                             <img 
                                 onClick={handleLike}
                                 src={currentUserIsLike ? likeIconActive : likeIcon}
-                                alt='لایک' 
+                                alt={t("comments.like")} 
                                 className='w-5 h-5 cursor-pointer rounded-2xl'
                             />
                             {likeCount}
@@ -241,7 +252,7 @@ const CommentCard = (props) => {
                             <img 
                                 onClick={handleDislike}
                                 src={currentUserIsDissLike ? dislikeIconActive : dislikeIcon} 
-                                alt='دیسلایک' 
+                                alt={t("comments.dislike")} 
                                 className='w-5 h-5 rounded-2xl cursor-pointer'
                             />
                             {disslikeCount}
@@ -255,9 +266,9 @@ const CommentCard = (props) => {
                 commentReplies.isPending ? 
                 <SmallLoading size={40} /> : (
                 <>
-                <div className="absolute right-5 top-10 w-10 h-[calc(100%-9.5rem)] border-r-2 border-b-2 border-gray-300 rounded-br-2xl" />
+                <div className="absolute start-5 top-10 w-10 h-[calc(100%-9.5rem)] border-s-2 border-b-2 border-gray-300 rounded-es-2xl" />
                 {commentReplies?.data && commentReplies?.data.map((replies) => (
-                    <RepliesCard {...replies} isReply isCourse />
+                    <RepliesCard key={replies?.id} {...replies} isReply isCourse />
                 ))}
                 </>
             )}

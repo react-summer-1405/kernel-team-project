@@ -4,8 +4,11 @@ import { MastersPackage } from "./mastersPackage/MastersPackage"
 import { getAllTeachers } from "../../../services/api/get-data/GetAllTeachers"
 import { useEffect } from "react"
 import toast from "react-hot-toast"
+import { useTranslation } from "react-i18next"
 
 const HomeMastersList = () => {
+
+    const { t, i18n } = useTranslation()
 
     const {data , isPending , isError} = useQuery({
         queryKey:["allTeachersList"],
@@ -13,22 +16,22 @@ const HomeMastersList = () => {
     }) 
 
     useEffect(() => {
-        if (isError) toast.error("مشکلی در یافت لیست اساتید پیش آمده") 
+        if (isError) toast.error(t("homeMasters.error")) 
         console.log(data)
-    }, [isPending , isError , data])
+    }, [isPending , isError , data , t])
 
     // const topThree = [...data].sort((a , b) => b.rate - a.rate).slice(0 , 3)
     // console.log(topThree)
 
     return (
-        <div className="w-full h-fit flex flex-col items-center gap-20 my-30" dir="rtl">
+        <div className="w-full h-fit flex flex-col items-center gap-20 my-30" dir={i18n.dir()}>
             
             <div className="flex flex-col items-center gap-4">
                 <h1 className="text-4xl font-bold">
-                    برترین اساتید هفته
+                    {t("homeMasters.title")}
                 </h1>
                 <span className="text-[#787878]">
-                    اساتیدی که با نظرسنجی در دوره ها به انها بیشترین رای مثبت را دادند
+                    {t("homeMasters.subtitle")}
                 </span>
             </div>
 

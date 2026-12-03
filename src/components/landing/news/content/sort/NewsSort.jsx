@@ -9,8 +9,11 @@ import { useEffect, useState } from "react"
 import { useDispatch } from "react-redux"
 import { setSortType } from "../../../../../hooks/redux/CourseSortSlice"
 import { setSearchValue } from "../../../../../hooks/redux/CourseFilterSlice"
+import { useTranslation } from "react-i18next"
 
 const NewsSort = ({coursesStyleType , setCoursesStyleType}) => {
+
+    const { t } = useTranslation()
 
     const [radioSelected, setRadioSelected] = useState("")
 
@@ -51,12 +54,12 @@ const NewsSort = ({coursesStyleType , setCoursesStyleType}) => {
             {/* radio */}
             <div className="flex justify-center items-center gap-2">
 
-                <span className="text-(--color-body)">ترتیب</span>
+                <span className="text-(--color-body)">{t("news.sort.order")}</span>
 
                 <CoursesSortRadio 
                     id={"courseSort1"} 
                     value={"currentView"} 
-                    label={"پربیننده ترین"}
+                    label={t("news.sort.mostViewed")}
                     selected={radioSelected} 
                     setSelected={setRadioSelected}
                 />
@@ -64,7 +67,7 @@ const NewsSort = ({coursesStyleType , setCoursesStyleType}) => {
                 <CoursesSortRadio 
                     id={"courseSort2"} 
                     value={"currentLikeCount"} 
-                    label={"محبوب ‌ترین"} 
+                    label={t("news.sort.mostLiked")} 
                     selected={radioSelected} 
                     setSelected={setRadioSelected}
                 />
@@ -72,7 +75,7 @@ const NewsSort = ({coursesStyleType , setCoursesStyleType}) => {
                 <CoursesSortRadio 
                     id={"courseSort3"} 
                     value={"newsRate"} 
-                    label={"پرامتیاز ترین"} 
+                    label={t("news.sort.topRated")} 
                     selected={radioSelected} 
                     setSelected={setRadioSelected}
                 />
@@ -90,7 +93,7 @@ const NewsSort = ({coursesStyleType , setCoursesStyleType}) => {
                 "
             >
                 <img src={cancelIcon} className="h-[70%]"/>
-                حذف
+                {t("news.sort.clear")}
             </button>}
 
             {/* search */}
@@ -100,16 +103,16 @@ const NewsSort = ({coursesStyleType , setCoursesStyleType}) => {
                     name="searchQuery" 
                     id="searchBox" 
                     onChange={(e) => dispatch(setSearchValue(e.target.value))}
-                    placeholder=" جست جو کنید ... "
+                    placeholder={t("news.sort.searchPlaceholder")}
                     className={`
                         bg-(--color-background2) dark:bg-(--color-squareFooter2) transition-all
-                        ${searchIsActive ? "w-full" : "w-0"} md:h-12 h-full rounded-r-lg indent-5 md:text-[15px] text-[12px]
+                        ${searchIsActive ? "w-full" : "w-0"} md:h-12 h-full rounded-s-lg indent-5 md:text-[15px] text-[12px]
                     `}
                 />
                 <img 
                     onClick={() => setSearchIsActive(!searchIsActive)}
                     src={searchIconLight} 
-                    className={`h-full px-0.5 py-1 ${searchIsActive ? "shadow-[-2px_0_1px_#efefef]" : "shadow-none"} rounded-l-lg cursor-pointer`}
+                    className={`h-full px-0.5 py-1 ${searchIsActive ? "shadow-[-2px_0_1px_#efefef]" : "shadow-none"} rounded-e-lg cursor-pointer`}
                 />
             </div>
         </div>
