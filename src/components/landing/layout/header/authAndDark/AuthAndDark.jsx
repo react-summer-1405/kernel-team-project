@@ -4,7 +4,7 @@ import { DarkModeBtn } from "./DarkModeBtn"
 import { useQuery } from "@tanstack/react-query";
 import { getProfileInfo } from "../../../../../services/api/get-data/GetProfileInfo";
 import { useEffect } from "react";
-// import toast from "react-hot-toast";
+import toast from "react-hot-toast";
 import userIcon from "../../../../../assets/icons/panel/user-circle-svgrepo-com.svg"
 import { useDispatch } from "react-redux";
 import { useTranslation } from "react-i18next";
@@ -23,10 +23,11 @@ const AuthAndDark = ({parentStyle}) => {
     const {data , isPending , isError , } = useQuery({
         queryKey:["profileInfo"],
         queryFn:getProfileInfo,
+        enabled: token ? true : false
     })
 
     useEffect(() => {
-        // if (isError && token) toast.error("خطایی در دریافت اطلاعات رخ داده است")
+        if (isError && token) toast.error("خطایی در دریافت اطلاعات رخ داده است")
         if (data?.id) dispatch(setUserInfo(data))
     }, [isError , data , token , dispatch])
 

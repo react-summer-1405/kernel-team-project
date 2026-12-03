@@ -226,7 +226,7 @@ const Tickets = () => {
 
   return (
     <div className="bootstrap-scope">
-      <Card className="course-comments" style={{ marginBlock: "30px" }}>
+      <Card className="course-comments my-tickets-list-page" style={{ marginBlock: "30px" }}>
         <CardTitle className="m-2 font-large-1" tag="h1">
           {t("panelTickets.card.text1")}
         </CardTitle>
@@ -270,6 +270,7 @@ const Tickets = () => {
           </div>
 
           <Button
+            className="add-ticket-btn"
             onClick={() => {
               setModalTarget("open");
             }}
@@ -287,7 +288,7 @@ const Tickets = () => {
           <Table
             hover
             responsive={false}
-            className="course-comments__table mb-0"
+            className="course-comments__table mb-0 my-tickets-list-and-details"
           >
             <thead>
               <tr>

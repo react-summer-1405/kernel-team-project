@@ -11,7 +11,7 @@ const ProfileUserInfo = ({fName, lName, phoneNumber, gmail, nationalCode, userAb
     const { t, i18n } = useTranslation()
 
     return (
-        <div className="w-[94%] mx-auto flex flex-col gap-5 md:flex-row md:justify-between" dir={i18n.dir()}>
+        <div className="panel-my-important-info w-[94%] mx-auto flex flex-col gap-5 md:flex-row md:justify-between" dir={i18n.dir()}>
             
             {/* right */}
             <div className="w-full md:w-[50%] h-fit">

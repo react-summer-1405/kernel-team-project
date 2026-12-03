@@ -44,7 +44,7 @@ const PanelActiveVerification = () => {
             onSubmit={(values) => mutate(values)}
             validationSchema={validationSchema}
         >
-            <Form>
+            <Form className="panel-two-step-setting">
                 <div className="flex items-center justify-between gap-5 w-full" dir={i18n.dir()}>
                     <PanelActiveTwoStepField 
                         fieldId={t("security.fieldEmail.fieldId")}

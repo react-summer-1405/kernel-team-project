@@ -43,7 +43,7 @@ const PanelFavCourses = () => {
     return (
         <div className="w-full h-fit py-4 mt-5 flex flex-col gap-5" dir={i18n.dir()}>
 
-            <div className="w-full lg:p-4">
+            <div className="my-fav-curses-page w-full lg:p-4">
 
                 <PanelFilterBox title={t("panelFavCourses.textTop")}>
                     <div className="w-full lg:w-80">
@@ -74,7 +74,7 @@ const PanelFavCourses = () => {
                         <div></div>
                     </div>
 
-                    <div className="flex flex-col gap-3 lg:gap-2 lg:mt-4">
+                    <div className="my-fav-curses-list flex flex-col gap-3 lg:gap-2 lg:mt-4">
                         {isPending ? (
                             <Loading />
                         ) : isError ? (

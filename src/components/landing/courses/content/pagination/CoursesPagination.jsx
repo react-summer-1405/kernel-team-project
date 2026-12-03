@@ -13,7 +13,6 @@ const CoursesPagination = () => {
 
     const handlePageClick = (event) => {
         dispatch(setPageNumber(event.selected + 1))
-        console.log(totalPages) 
 
         document.getElementById("coursesWrapper")?.scrollIntoView({
             behavior: "smooth",

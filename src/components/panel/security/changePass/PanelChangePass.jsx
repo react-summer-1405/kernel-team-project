@@ -41,7 +41,7 @@ const PanelChangePass = () => {
             onSubmit={(values) =>  mutate(values)}
             validationSchema={validationSchema}
         >
-            <Form>
+            <Form className="panel-change-pass">
                 <div className="flex items-center justify-between gap-5 w-full" dir={i18n.dir()}>
                     <PanelPassField 
                         fieldId={t("security.fieldPass.fieldId")}

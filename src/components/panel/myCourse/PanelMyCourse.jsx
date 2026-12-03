@@ -44,8 +44,6 @@ const PanelMyCourse = () => {
         queryFn: () => getMyCourses(params),
     })
 
-    console.log(data)
-
     const currentCourses = data?.listOfMyCourses ?? []
     const pageCount = Math.ceil((data?.totalCount ?? 0) / perPage)
 
@@ -96,7 +94,7 @@ const PanelMyCourse = () => {
     return (
         <div className="w-full h-fit py-4 mt-5 flex flex-col gap-5" dir={i18n.dir()}>
 
-            <div className="w-full lg:p-4">
+            <div className="all-of-my-courses-page w-full lg:p-4">
 
                 <PanelFilterBox title={t("panelMyCourse.textTop")}>
                     <div className="w-full lg:w-80">
@@ -128,7 +126,7 @@ const PanelMyCourse = () => {
                         <div></div>
                     </div>
 
-                    <div className="flex flex-col gap-3 lg:gap-2 lg:mt-4">
+                    <div className="my-courses-list flex flex-col gap-3 lg:gap-2 lg:mt-4">
                         {isPending ? (
                             <Loading />
                         ) : isError ? (

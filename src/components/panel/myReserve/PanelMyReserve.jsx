@@ -80,7 +80,7 @@ const reserveList = (data ?? []).map((item) => ({
     return (
         <div className="w-full h-fit py-4 mt-5 flex flex-col gap-5" dir={i18n.dir()}>
 
-            <div className="w-full lg:p-4">
+            <div className="my-reserved-courses w-full lg:p-4">
 
                 <PanelFilterBox title={t("PanelMyReserve.textTop")}>
                     <div className="w-full lg:w-80">
@@ -146,7 +146,7 @@ const reserveList = (data ?? []).map((item) => ({
                         <div></div>
                     </div>
 
-                    <div className="flex flex-col gap-3 lg:gap-2 lg:mt-4">
+                    <div className="my-reserved-courses-list flex flex-col gap-3 lg:gap-2 lg:mt-4">
                         {isPending ? (
                             <Loading />
                         ) : isError ? (

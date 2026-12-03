@@ -6,6 +6,21 @@ import { AuthAndDark } from "./authAndDark/AuthAndDark"
 import { LanguageSwitcher } from "../../../common/languageSwitcher/LanguageSwitcher"
 
 const Header = () => {
+  return (
+    <div
+      id="head-of-layout"
+      className="lg:w-[95%] md:w-[97%] w-full h-fit lg:mx-auto py-[1%] flex justify-between items-center relative"
+      dir="rtl"
+    >
+      {/* logo */}
+      <div className="flex items-center gap-5">
+        {/* logo */}
+        <img src={academyLogo} className="w-10" />
+
+        {/* note */}
+        <div className="text-[#3772FF] text-lg font-bold hidden lg:block">
+          آکادمی کدنویسی بحر
+        </div>
 
     const { t, i18n } = useTranslation()
 
@@ -44,10 +59,10 @@ const Header = () => {
                 <AuthAndDark parentStyle={"flex items-center gap-5"}/>
             </div>
 
-            {/* humber menu */}
-            <HeaderHumber academyLogo={academyLogo}/>
-        </div>
-    )
-}
+      {/* humber menu */}
+      <HeaderHumber academyLogo={academyLogo} />
+    </div>
+  );
+};
 
-export {Header}
+export { Header };

@@ -47,6 +47,7 @@ const PanelNotifications = () => {
             <div
                 onClick={() => setShowList(!showList)}
                 className="
+                    handle-notice-btn
                     w-12 h-12 rounded-full
                     shadow-[0px_0px_2px_#ccc] hover:shadow-[0px_0px_6px_#aaa]
                     dark:shadow-[0px_0px_2px_#eee] dark:hover:shadow-[0px_0px_6px_#fff]

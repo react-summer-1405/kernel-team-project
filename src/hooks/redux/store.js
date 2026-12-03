@@ -6,6 +6,7 @@ import courseSortSlice from "./CourseSortSlice";
 import dashboardFilterSlice from "./PanelDashboardSlice";
 import dashboardPaginationSlice from "./DashboardPaginationSlice";
 import profileIInfoSlice from "./ProfileInfoSlice";
+import currentSlice from "./CurrentContentSlice"
 
 export const store = configureStore({
     reducer:{
@@ -16,5 +17,6 @@ export const store = configureStore({
         dashboardFilter: dashboardFilterSlice,
         dashboardPagination: dashboardPaginationSlice,
         profileInfo: profileIInfoSlice,
+        currentSlice: currentSlice
     }
 })
