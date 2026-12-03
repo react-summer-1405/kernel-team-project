@@ -7,6 +7,8 @@ const PanelDashboardUpperPart = ({userFName , gender}) => {
 
     const { t, i18n } = useTranslation()
 
+    const isFa = i18n.resolvedLanguage === "fa"
+
     const [systemTime, setSystemTime] = useState(new Date())
 
     useEffect(() => {
@@ -57,7 +59,7 @@ const PanelDashboardUpperPart = ({userFName , gender}) => {
                     {/* clock */}
                     <div className="text-sm lg:text-base font-bold text-shadow-lg">
                         <p className="text-(--color-body) font-normal"> {t("panelHeader.date")} </p>
-                        {systemTime.toLocaleDateString("fa-IR-u-ca-persian-nu-latn" , {
+                        {systemTime.toLocaleDateString(isFa ? "fa-IR-u-ca-persian-nu-latn" : "en-US" , {
                             year: "numeric",
                             month: "long",
                             day: "2-digit"

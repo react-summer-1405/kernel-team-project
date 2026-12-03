@@ -5,6 +5,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { addNewsRate } from "../../../../services/api/post-data/AddRate"
 import starIcon from "../../../../assets/icons/courses/star.svg"
 import { useTranslation } from "react-i18next"
+import DescriptionBlocks from "../../../common/descriptionBlocks/DescriptionBlocks"
 
 export const NewsDetailContent = ({newsData}) => {
 
@@ -39,9 +40,8 @@ export const NewsDetailContent = ({newsData}) => {
     return (
         <article dir={i18n.dir()} className="flex flex-col gap-6 text-sm leading-7 w-full lg:w-167">
 
-            <p> {newsData?.describe} </p>
+            <DescriptionBlocks value={newsData?.describe} />
 
-            {/* امتیاز */}
             <div dir={i18n.dir()} className="flex items-center gap-2">
                 <div className="flex flex-row items-center gap-1">
 

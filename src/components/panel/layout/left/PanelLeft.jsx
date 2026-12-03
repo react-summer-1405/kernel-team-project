@@ -1,4 +1,5 @@
 import { Loading } from "../../../common/loading/Loading";
+import { useTranslation } from "react-i18next";
 import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 import academyLogo from "../../../../assets/icons/authLayout/authLogo.svg";
 import editIcon from "../../../../assets/icons/panel/pencil-edit-01-stroke-rounded 1.svg";
@@ -25,8 +26,10 @@ import {
 } from "../../../../configs/tours/MyProfileTour";
 import { myTicketsSteps } from "../../../../configs/tours/MyTicketsTour";
 import { mySecuritySteps } from "../../../../configs/tours/MySecurityTour";
+import { LanguageSwitcher } from "../../../common/languageSwitcher/LanguageSwitcher";
 
 const PanelLeft = () => {
+  const { t } = useTranslation();
   const dispatch = useDispatch();
   const location = useLocation();
   const navigate = useNavigate();
@@ -99,7 +102,7 @@ const PanelLeft = () => {
 
             <div className="text-xl text-center">
               {data?.fName} {data?.lName}
-              <div className="text-[15px] text-(--color-body)">دانشجو</div>
+              <div className="text-[15px] text-(--color-body)">{t("panelLayout.textHeader")}</div>
             </div>
           </div>
         </div>
@@ -109,6 +112,7 @@ const PanelLeft = () => {
           {handleSteps.currentLocation && (
             <PageTour steps={handleSteps.currentLocation} />
           )}
+          <LanguageSwitcher/>
           <PanelNotifications />
           <Link
             to={"/"}
@@ -136,7 +140,7 @@ const PanelLeft = () => {
       ) : isError ? (
         <p className="text-3xl text-(--color-danger) mx-auto my-20 w-fit">
           {" "}
-          مشکلی پیش آمده است{" "}
+          {t("panelLayout.textError")}{" "}
         </p>
       ) : (
         <Outlet />

@@ -44,7 +44,7 @@ const PanelDashboardBottomPart = () => {
     })
 
     useEffect(() => {
-        if (isError) return toast.error("خطایی رخ داده است")
+        if (isError) return toast.error(t("PanelDashboardBottom.toast.errorText1"))
     }, [isPending , isError , data , courseFilter])
 
     useEffect(() => {

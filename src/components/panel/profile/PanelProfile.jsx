@@ -6,12 +6,14 @@ import { useSelector } from "react-redux";
 import userIcon from "../../../assets/icons/panel/user-circle-svgrepo-com.svg";
 import { Fragment } from "react";
 import { getCurrentPicture } from "../../../hooks/profile-picture/Index";
+import { useTranslation } from "react-i18next";
 
 const PanelProfile = () => {
+  const { t, i18n } = useTranslation()
   const userInfo = useSelector((state) => state.profileInfo?.userInfo);
 
   return (
-    <div className="pt-30 bg-(--color-primary) w-full h-fit rounded-2xl mt-5 shadow-lg overflow-hidden">
+    <div className="pt-30 bg-(--color-primary) w-full h-fit rounded-2xl mt-5 shadow-lg overflow-hidden" dir={i18n.dir()}>
       <div className="my-profile-info-page w-full py-4 bg-white dark:bg-gray-800 flex flex-col gap-5">
         {/* profile pic */}
         <div
@@ -61,24 +63,24 @@ const PanelProfile = () => {
           <div className="w-[94%] mx-auto flex items-center gap-6 md:gap-15 overflow-x-auto [scrollbar-width:none]">
             <ProfileNavigates
               navTo={"/panel/profile/editProfile"}
-              note={"اطلاعات شخصی"}
+              note={t("panelProfile.navigates.note1")}
               classTour="panel-my-edit-profile"
             />
             <ProfileNavigates
               navTo={"/panel/profile/profilePicture"}
-              note={"عکس پروفایل"}
+              note={t("panelProfile.navigates.note2")}
               classTour="panel-my-edit-pic"
             />
             {userInfo?.birthDay && (
               <Fragment>
                 <ProfileNavigates
                   navTo={"/panel/profile/profileLocation"}
-                  note={"آدرس سکونت"}
+                  note={t("panelProfile.navigates.note3")}
                   classTour="panel-my-edit-loc"
                 />
                 <ProfileNavigates
                   navTo={"/panel/profile/profileLinks"}
-                  note={"لینک ها"}
+                  note={t("panelProfile.navigates.note4")}
                   classTour="panel-my-edit-links"
                 />
               </Fragment>

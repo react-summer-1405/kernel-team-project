@@ -72,7 +72,7 @@ const PanelRight = () => {
         </div>
 
         <div className="panel-layout-navigates w-[85%] mt-8 flex flex-col gap-2">
-          <span className="text-(--color-body) text-[14px]">عمومی</span>
+          <span className="text-(--color-body) text-[14px]">{t("panelLayout.note2")}</span>
 
           <PanelNavigates
             navigateTo={"/panel/dashboard"}

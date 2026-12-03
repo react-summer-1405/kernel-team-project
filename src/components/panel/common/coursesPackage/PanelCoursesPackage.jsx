@@ -1,7 +1,12 @@
 import { Link } from "react-router-dom"
+import { useTranslation } from "react-i18next"
 import viewIcon from "../../../../assets/icons/panel/dashboard/view-stroke-rounded 1.svg"
 
 const PanelCoursesPackage = ({course}) => {
+
+    const { t, i18n } = useTranslation()
+
+    const isFa = i18n.resolvedLanguage === "fa"
 
     const {
         courseId,
@@ -13,8 +18,8 @@ const PanelCoursesPackage = ({course}) => {
     } = course
 
     const handleDate = (date) => {
-        return new Intl.DateTimeFormat("fa-IR" , {
-            calendar: "persian",
+        return new Intl.DateTimeFormat(isFa ? "fa-IR" : "en-US" , {
+            calendar: isFa ? "persian" : "gregory",
             year: "numeric",
             month: "long",
             day: "numeric",
@@ -25,7 +30,6 @@ const PanelCoursesPackage = ({course}) => {
     return (
         <div className="w-full flex items-center justify-between gap-2 py-3 lg:py-0 lg:h-13 border-b border-(--color-Footer) last:border-b-0 lg:border-b-0">
 
-            {/* texts (mobile: stacked / desktop: separate columns) */}
             <div className="flex-1 min-w-0 flex flex-col gap-1 lg:contents">
                 <div className="lg:w-40 truncate text-base lg:text-xl font-semibold">
                     {title}
@@ -43,9 +47,8 @@ const PanelCoursesPackage = ({course}) => {
                     {handleDate(startTime)}
                 </div>
 
-                {/* price (desktop only) */}
                 <div className="hidden lg:flex w-50 truncate text-xl font-semibold items-end justify-end" dir="ltr">
-                    <p className="text-[15px]"> تومان </p>
+                    <p className="text-[15px]"> {t("coursePackage.currency")} </p>
                     {cost?.toLocaleString() ?? "-"}
                 </div>
 

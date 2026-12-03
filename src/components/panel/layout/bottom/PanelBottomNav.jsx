@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { NavLink } from "react-router-dom"
+import { useTranslation } from "react-i18next"
 import dashboardIcon from "../../../../assets/icons/panel/dashboard-circle-stroke-rounded 1.svg"
 import myCourseIcon from "../../../../assets/icons/panel/book-02-stroke-rounded 1.svg"
 import myReserveIcon from "../../../../assets/icons/panel/time-setting-03-stroke-rounded 1.svg"
@@ -18,13 +19,15 @@ const mainLinks = [
 ]
 
 const moreLinks = [
-    { to: "/panel/myFavCourses", note: "علاقه‌مندی دوره", icon: myCourseFavIcon },
-    { to: "/panel/myFavNews", note: "علاقه‌مندی مقالات", icon: myNewsFavIcon },
-    { to: "/panel/payments", note: "پرداخت ها", icon: paymentIcon },
-    { to: "/panel/security", note: "تنظیمات امنیتی", icon: securityIcon },
+    { to: "/panel/myFavCourses", note: "panelLayout.PanelNavigates.InterestOfTheCourse", icon: myCourseFavIcon },
+    { to: "/panel/myFavNews", note: "panelLayout.PanelNavigates.ArticlesInterest", icon: myNewsFavIcon },
+    { to: "/panel/payments", note: "panelLayout.payMent.pay", icon: paymentIcon },
+    { to: "/panel/security", note: "panelLayout.security.SecuritySettings", icon: securityIcon },
 ]
 
 const PanelBottomNav = () => {
+
+    const { t } = useTranslation()
 
     const [isMoreOpen, setIsMoreOpen] = useState(false)
 
@@ -47,7 +50,7 @@ const PanelBottomNav = () => {
                             className="flex items-center gap-2 h-11 px-3 rounded-2xl text-[15px] hover:bg-(--color-background3)"
                         >
                             <img src={item.icon} className="h-[55%]" />
-                            {item.note}
+                            {t(item.note)}
                         </NavLink>
                     ))}
                 </div>

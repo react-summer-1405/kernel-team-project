@@ -12,6 +12,7 @@ const PanelFavNewsRow = ({news}) => {
 
     const { t, i18n } = useTranslation()
 
+    const isFa = i18n.resolvedLanguage === "fa"
 
     const {
         favoriteId,
@@ -28,12 +29,12 @@ const PanelFavNewsRow = ({news}) => {
     const deleteMutation = useMutation({
         mutationFn: deleteFavoriteNews,
         onSuccess: () => {
-            toast.success(t("panelFavNews.toast.success"))
+            toast.success(t("panelFavNewsRow.toast.success"))
             queryClient.invalidateQueries({ queryKey: ["favNews"] })
             queryClient.invalidateQueries({ queryKey: ["coursesList"] })
         },
         onError: (error) => {
-            toast.error(t("panelFavNews.toast.error") + error.message)
+            toast.error(`${t("panelFavNewsRow.toast.error")} ${error.message}`)
         },
     })
 
@@ -43,8 +44,8 @@ const PanelFavNewsRow = ({news}) => {
 
     const handleDate = (date) => {
         if (!date) return ""
-        return new Intl.DateTimeFormat("fa-IR", {
-            calendar: "persian",
+        return new Intl.DateTimeFormat(isFa ? "fa-IR" : "en-US", {
+            calendar: isFa ? "persian" : "gregory",
             year: "numeric",
             month: "long",
             day: "numeric",

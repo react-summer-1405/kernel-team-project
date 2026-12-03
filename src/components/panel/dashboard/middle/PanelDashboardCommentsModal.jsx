@@ -35,12 +35,12 @@ const PanelDashboardCommentsModal = (props) => {
     const validationSchema = Yup.object({
         title: Yup.string()
         .required(t("panelCommentsModal.titleYup.required"))
-        .min(3,t("panelCommentsModal.titleYup.required"))
+        .min(3,t("panelCommentsModal.titleYup.min"))
         .max(20 , t("panelCommentsModal.titleYup.max")),
 
         describe: Yup.string()
         .required(t("panelCommentsModal.describeYup.required"))
-        .min(3,t("panelCommentsModal.titleYup.required"))
+        .min(3,t("panelCommentsModal.describeYup.min"))
         .max(80 , t("panelCommentsModal.describeYup.max")),
     })
 
@@ -114,7 +114,7 @@ const PanelDashboardCommentsModal = (props) => {
                     shadow-[0_0_30px_#777] rounded-2xl
                     flex flex-col gap-4
                 "
-                dir="rtl"
+                dir={i18n.dir()}
             >
 
                 <div className="flex items-center justify-between">

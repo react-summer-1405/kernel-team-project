@@ -11,5 +11,8 @@
         "text4": "Upload Date",
         "text5": "Course Price"
     },
-    "errorText": "Something went wrong"
+    "toast": {
+        "errorText1": "Something went wrong",
+        "errorText2": "A problem occurred"
+    }
 }

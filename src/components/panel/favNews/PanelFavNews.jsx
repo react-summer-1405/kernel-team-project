@@ -82,7 +82,7 @@ const PanelFavNews = () => {
                             <p className="text-lg text-(--color-body) mx-auto my-20 w-fit">{t("panelFavNews.loadingError.text2")}</p>
                         ) : (
                             currentNews.map((item) => (
-                                <PanelFavNewsRow key={item.id} course={item}/>
+                                <PanelFavNewsRow key={item.id} news={item}/>
                             ))
                         )}
                     </div>
