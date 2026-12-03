@@ -1,4 +1,5 @@
 import { configureStore } from "@reduxjs/toolkit";
+
 import paginationSlice from "./PaginationSlice";
 import courseSlice from "./CourseSlice";
 import courseFilterSlice from "./CourseFilterSlice";
@@ -6,10 +7,11 @@ import courseSortSlice from "./CourseSortSlice";
 import dashboardFilterSlice from "./PanelDashboardSlice";
 import dashboardPaginationSlice from "./DashboardPaginationSlice";
 import profileIInfoSlice from "./ProfileInfoSlice";
-import currentSlice from "./CurrentContentSlice"
+import currentSlice from "./CurrentContentSlice";
+import compareSlice from "./CompareSlice";
 
 export const store = configureStore({
-    reducer:{
+    reducer: {
         pagination: paginationSlice,
         courses: courseSlice,
         courseFilter: courseFilterSlice,
@@ -17,6 +19,7 @@ export const store = configureStore({
         dashboardFilter: dashboardFilterSlice,
         dashboardPagination: dashboardPaginationSlice,
         profileInfo: profileIInfoSlice,
-        currentSlice: currentSlice
+        currentSlice: currentSlice,
+        compare: compareSlice
     }
-})
+});

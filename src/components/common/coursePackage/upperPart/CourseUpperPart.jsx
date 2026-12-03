@@ -1,17 +1,48 @@
 import courseIcon from "../../../../assets/icons/courses/course-svgrepo-com.svg"
 import { useTranslation } from "react-i18next"
+import { useDispatch, useSelector } from "react-redux"
+import { useNavigate } from "react-router-dom"
+import toast from "react-hot-toast"
+import { clearCompare, toggleCompare } from "../../../../hooks/redux/CompareSlice"
 
 const CourseUpperPart = ({upperProps , coursesStyleType}) => {
 
     const { t } = useTranslation()
 
+    const dispatch = useDispatch()
+
+    const navigate = useNavigate()
+
+    const compareIds = useSelector((state) => state.compare.compareIds)
+
     const {
+        courseId ,
         picture , 
         category , 
         level , 
         courseLvlId ,
         isLive
     } = upperProps
+
+    const isSelected = compareIds.includes(courseId)
+
+    const handleCompare = (e) => {
+        e.stopPropagation()
+
+        if (isSelected) {
+            dispatch(toggleCompare(courseId))
+            return
+        }
+
+        if (compareIds.length === 1) {
+            navigate(`/compare/${compareIds[0]}/${courseId}`)
+            dispatch(clearCompare())
+            return
+        }
+
+        dispatch(toggleCompare(courseId))
+        toast(t("compare.selectOneMore") , { id: "compare" })
+    }
 
     return (
         <div 
@@ -24,6 +55,23 @@ const CourseUpperPart = ({upperProps , coursesStyleType}) => {
                 shadow-[inset_0_-20px_15px_#5454541A]
             `}
         >
+
+            {/* compare */}
+            <button
+                type="button"
+                title={t("compare.title")}
+                onClick={handleCompare}
+                className={`
+                    w-8 h-8 z-10 cursor-pointer transition-all
+                    flex items-center justify-center rounded-full
+                    absolute top-3 left-3
+                    ${isSelected ? "bg-(--color-primary) text-white" : "bg-white/80 text-(--color-heading)"}
+                `}
+            >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M7 7h13M16 3l4 4-4 4M17 17H4M8 13l-4 4 4 4" />
+                </svg>
+            </button>
 
             <img src={picture == "" ? courseIcon : picture} className="w-[90%]"/>
 

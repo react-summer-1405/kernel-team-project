@@ -41,7 +41,7 @@ const Header = () => {
             </div>
 
             <div className="lg:flex hidden items-center gap-5">
-                <PanelNotifications/>
+                <PanelNotifications />
                 <LanguageSwitcher />
                 <AuthAndDark parentStyle={"flex items-center gap-5"}/>
             </div>

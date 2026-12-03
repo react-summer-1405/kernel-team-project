@@ -11,6 +11,10 @@ const PanelNotificationCard = ({notification , isSeen}) => {
 
     const { id, message, createdAt } = notification
 
+    const meetUrl = message?.match(/https?:\/\/\S+/)?.[0]
+
+    const text = meetUrl ? message.replace(meetUrl, "").trim() : message
+
     const queryClient = useQueryClient()
 
     const seeMutation = useMutation({
@@ -71,8 +75,19 @@ const PanelNotificationCard = ({notification , isSeen}) => {
             <div className="flex-1 min-w-0 flex flex-col gap-1">
 
                 <span className={`text-[15px] wrap-break-word ${isSeen ? "text-(--color-body)" : "font-semibold"}`}>
-                    {message}
+                    {text}
                 </span>
+
+                {meetUrl && (
+                    <a
+                        href={meetUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="w-fit px-3 py-1 rounded-lg bg-(--color-primary) text-white text-sm"
+                    >
+                        {t("panelNotifications.joinMeet")}
+                    </a>
+                )}
 
                 <span className="text-sm text-(--color-body)">
                     {handleDate(createdAt)}

@@ -57,10 +57,7 @@ export const CoursesDetailContent = ({coursesData}) => {
                         readOnly={coursesData?.currentUserRateNumber != null && true}
                         size={24}
                         isHalf={true}
-                        emptyIcon={<i className="far fa-star"></i>}
-                        halfIcon={<i className="fa fa-star-half-alt"></i>}
-                        filledIcon={<i className="fa fa-star"></i>}
-                        activeColor="#ffd700"
+                        primaryColor="#ffd700"
                     />
                 </div>
                 <span>{t("coursesDetail.content.rateIt")}</span>

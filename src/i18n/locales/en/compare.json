@@ -1,0 +1,22 @@
+{
+  "title": "Compare Courses",
+  "feature": "Feature",
+  "back": "Back to courses",
+  "selectOneMore": "Pick one more course to compare",
+  "error": "Something went wrong while loading the courses",
+  "technologies": "Course Technologies",
+  "noTechnologies": "Nothing found!",
+  "rows": {
+    "teacher": "Teacher",
+    "price": "Price",
+    "level": "Level",
+    "status": "Status",
+    "capacity": "Capacity",
+    "students": "Students",
+    "rate": "Rate",
+    "like": "Likes",
+    "dislike": "Dislikes",
+    "start": "Start",
+    "end": "End"
+  }
+}

@@ -35,7 +35,7 @@ const PanelMyCourseRow = ({course}) => {
         <div className={`w-full flex items-center gap-3 py-2 lg:py-0 lg:h-16 ${gridCols}`} dir={i18n.dir()}>
 
             <img
-                src={image}
+                src={image || undefined}
                 className="w-16 h-16 lg:w-20 lg:h-14 shrink-0 rounded-lg object-cover bg-(--color-background2)"
             />
 
