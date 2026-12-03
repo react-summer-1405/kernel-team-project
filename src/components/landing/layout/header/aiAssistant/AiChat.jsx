@@ -3,7 +3,7 @@ import { sendMessageToAi } from "../../../../../services/ai";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { getItem } from "../../../../../hooks/local-storage";
-import { Mic, Send, Trash, X } from "react-feather";
+import { MessageCircle, Mic, Send, Trash, X } from "react-feather";
 import { useSelector } from "react-redux";
 import { useActions } from "../../../../../hooks/aiActions/useActions";
 import {
@@ -18,6 +18,7 @@ const AiChat = () => {
   const currentPage = location.pathname;
 
   const [message, setMessage] = useState("");
+  const [isOpen, setIsOpen] = useState(true);
   const [messageHistory, setMessageHistory] = useState(() => {
     return JSON.parse(localStorage.getItem("chatWithAiHistory") || "[]");
   });
@@ -594,7 +595,20 @@ const AiChat = () => {
 
     nextPlayTimeRef.current = 0;
   };
-
+  const handleClose = () => {
+    if (isVoiceChat) handleStopVoiceChat();
+    setIsOpen(false);
+  };
+  if (!isOpen) {
+    return (
+      <button
+        className="fixed bottom-5 left-5 z-50 p-3 rounded-full bg-blue-500 text-white cursor-pointer shadow-lg"
+        onClick={() => setIsOpen(true)}
+      >
+        <MessageCircle size={22} />
+      </button>
+    );
+  }
   return (
     <div className="m-5 bg-[#e0e0e0] rounded-2xl absolute top-0 z-50 min-h-120 max-h-120 overflow-y-auto shadow-lg w-100">
       <p className="flex items-center justify-between gap-1 sticky top-0 bg-[#fefdffac] w-full p-2 rounded-b-2xl">
@@ -624,6 +638,7 @@ const AiChat = () => {
           text-(--color-danger) hover:text-white
           text-[15px] flex justify-between items-center gap-1
         "
+        onClick={handleClose}
         >
           بستن
           <X size={18} />
