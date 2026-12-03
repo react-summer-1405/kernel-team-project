@@ -9,6 +9,7 @@ import { Provider } from "react-redux";
 import { store } from "./hooks/redux/store.js";
 import { TourProvider } from "@reactour/tour";
 import { disableBodyScroll, enableBodyScroll } from "body-scroll-lock";
+import { ActionProvider } from "./context/ActionProvider.jsx";
 
 const tourStyles = {
   popover: (base) => ({
@@ -23,8 +24,8 @@ const tourStyles = {
   }),
   maskWrapper: (base) => ({
     ...base,
-    color: "rgba(0,0,0,0.6)"
-  })
+    color: "rgba(0,0,0,0.6)",
+  }),
 };
 
 const queryClient = new QueryClient();
@@ -32,20 +33,22 @@ createRoot(document.getElementById("root")).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
       <Provider store={store}>
-        <Toaster />
-        <TourProvider
-          steps={[]}
-          rtl
-          scrollSmooth
-          showBadge
-          showCloseButton
-          disableInteraction
-          afterOpen={() => disableBodyScroll(document.body)}
-          beforeClose={() => enableBodyScroll(document.body)}
-          styles={tourStyles}
-        >
-          <App />
-        </TourProvider>
+        <ActionProvider>
+          <Toaster />
+          <TourProvider
+            steps={[]}
+            rtl
+            scrollSmooth
+            showBadge
+            showCloseButton
+            disableInteraction
+            afterOpen={() => disableBodyScroll(document.body)}
+            beforeClose={() => enableBodyScroll(document.body)}
+            styles={tourStyles}
+          >
+            <App />
+          </TourProvider>
+        </ActionProvider>
       </Provider>
     </QueryClientProvider>
   </StrictMode>,

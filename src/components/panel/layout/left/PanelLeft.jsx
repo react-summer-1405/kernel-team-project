@@ -19,7 +19,10 @@ import { myCoursesSteps } from "../../../../configs/tours/MyCoursesTour";
 import { myReservesSteps } from "../../../../configs/tours/MyReservesTour";
 import { myFavoriteCorsesSteps } from "../../../../configs/tours/MyFavoriteCoursesTour";
 import { myFavoriteNewsSteps } from "../../../../configs/tours/MyFavoriteNewsTour";
-import { myProfileSteps } from "../../../../configs/tours/MyProfileTour";
+import {
+  myProfileSteps,
+  myProfileStepsComplete,
+} from "../../../../configs/tours/MyProfileTour";
 import { myTicketsSteps } from "../../../../configs/tours/MyTicketsTour";
 import { mySecuritySteps } from "../../../../configs/tours/MySecurityTour";
 
@@ -28,7 +31,7 @@ const PanelLeft = () => {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const userInfo = useSelector((state) => state.profileInfo?.userInfo)
+  const userInfo = useSelector((state) => state.profileInfo?.userInfo);
 
   const handleSteps = {
     currentLocation:
@@ -43,7 +46,9 @@ const PanelLeft = () => {
               : location.pathname == "/panel/myFavNews"
                 ? myFavoriteNewsSteps
                 : location.pathname == "/panel/profile/editProfile"
-                  ? myProfileSteps(navigate , userInfo?.profileCompletionPercentage)
+                  ? (userInfo?.profileCompletionPercentage >= 80
+                    ? myProfileStepsComplete(navigate)
+                    : myProfileSteps(navigate))
                   : location.pathname == "/panel/tickets"
                     ? myTicketsSteps
                     : location.pathname == "/panel/security"
@@ -58,7 +63,6 @@ const PanelLeft = () => {
 
   useEffect(() => {
     dispatch(setUserInfo(data));
-    // console.log(data , isPending , isError)
   }, [data, isPending, isError, dispatch]);
 
   return (

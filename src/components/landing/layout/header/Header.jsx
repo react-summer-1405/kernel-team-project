@@ -2,6 +2,7 @@ import academyLogo from "../../../../assets/icons/authLayout/authLogo.svg";
 import { HeaderNavigates } from "./headerNavigates/HeaderNavigates";
 import { HeaderHumber } from "./humberMenu/HeaderHumber";
 import { AuthAndDark } from "./authAndDark/AuthAndDark";
+import { AiChat } from "./aiAssistant/AiChat";
 
 const Header = () => {
   return (
@@ -19,6 +20,8 @@ const Header = () => {
         <div className="text-[#3772FF] text-lg font-bold hidden lg:block">
           آکادمی کدنویسی بحر
         </div>
+
+        <AiChat />
       </div>
 
       {/* navigates */}

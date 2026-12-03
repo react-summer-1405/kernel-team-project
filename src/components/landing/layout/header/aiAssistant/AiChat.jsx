@@ -1,0 +1,705 @@
+import { useMutation } from "@tanstack/react-query";
+import { sendMessageToAi } from "../../../../../services/ai";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { getItem } from "../../../../../hooks/local-storage";
+import { Mic, Send, Trash, X } from "react-feather";
+import { useSelector } from "react-redux";
+import { useActions } from "../../../../../hooks/aiActions/useActions";
+import {
+  createLiveSession,
+  updateLiveContext,
+} from "../../../../../services/ai/Live";
+
+const AiChat = () => {
+  const token = getItem("token");
+  const location = useLocation();
+
+  const currentPage = location.pathname;
+
+  const [message, setMessage] = useState("");
+  const [messageHistory, setMessageHistory] = useState(() => {
+    return JSON.parse(localStorage.getItem("chatWithAiHistory") || "[]");
+  });
+
+  const [isVoiceChat, setIsVoiceChat] = useState(false);
+
+  const wsRef = useRef(null);
+  const micStreamRef = useRef(null);
+  const audioContextRef = useRef(null);
+  const workletRef = useRef(null);
+  const nextPlayTimeRef = useRef(null);
+  const audioSourcesRef = useRef(new Set());
+  const assistanceTranscriptRef = useRef("");
+  const sessionInitializedRef = useRef(false);
+  const contextRequestIdRef = useRef(0);
+
+  const navigate = useNavigate();
+
+  const { executeAction } = useActions();
+
+  const currentPageData = useSelector((state) => state.currentSlice);
+
+  const userInfo = useSelector((state) => state.profileInfo?.userInfo);
+
+  const userProfileInfo = useMemo(() => {
+    token
+      ? {
+          firstName: userInfo?.fName,
+          lastName: userInfo?.lName,
+          userName: userInfo?.userName,
+          userAbout: userInfo?.userAbout,
+          twoStepVerificationStatus: userInfo?.twoStepAuth,
+          receiveMessageEventStatus: userInfo?.receiveMessageEvent,
+          gender: userInfo?.gender ? "Male" : "Female",
+          insertDate: userInfo?.insertDate,
+          profileCompletionPercentage: userInfo?.profileCompletionPercentage,
+        }
+      : null;
+  }, [userInfo, token]);
+
+  const handleNavigate = ({ page }) => {
+    const isAuth = page.includes("auth");
+    const isPanel = page.includes("panel");
+
+    if (isAuth && !token) {
+      navigate(`${page}`);
+      return true;
+    } else if (isPanel && token) {
+      navigate(`${page}`);
+      return true;
+    } else if (!isAuth && !isPanel) {
+      navigate(`${page}`);
+      return true;
+    }
+
+    return false;
+  };
+
+  const { mutate, isPending, isError, error } = useMutation({
+    mutationFn: ({
+      messageHistory,
+      toolResult,
+      currentPage,
+      currentPageData,
+      userProfileInfo,
+    }) =>
+      sendMessageToAi(
+        messageHistory,
+        toolResult,
+        currentPage,
+        currentPageData,
+        userProfileInfo,
+      ),
+    onSuccess: async (response, variables) => {
+      if (response.type === "action") {
+        const { name, arguments: rwaArgs } = response.toolCall.function;
+
+        const toolCallId = response?.toolCall.id;
+        const assistantMessage = response?.assistantMessage;
+
+        let success = false;
+
+        const args = JSON.parse(rwaArgs);
+
+        try {
+          if (name === "navigateToPage") {
+            success = handleNavigate(args);
+          } else {
+            if (!token) {
+              throw new Error("ابتدا وارد حساب خود شوید");
+            }
+            await executeAction(name, args);
+            success = true;
+          }
+        } catch (error) {
+          console.log("انجام عملیت با شکست مواجه شد:", error);
+        }
+
+        setMessageHistory((prev) => {
+          const lastMessage = prev[prev.length - 1];
+
+          if (lastMessage.content === "درحال انجام درخواست شما") {
+            return prev;
+          }
+
+          return [
+            ...prev,
+            {
+              role: "assistant",
+              content: "درحال انجام درخواست شما",
+            },
+          ];
+        });
+
+        mutate({
+          messageHistory: variables.messageHistory,
+          toolResult: {
+            assistantMessage,
+            toolCallId,
+            success,
+          },
+          currentPage: variables.currentPage,
+          currentPageData: variables.currentPageData,
+          userProfileInfo: variables.userProfileInfo,
+        });
+
+        return;
+      }
+
+      const reply = response.assistantMessage?.content;
+
+      if (variables.toolResult) {
+        setMessageHistory((prev) => [
+          ...prev.slice(0, -1),
+          {
+            role: "assistant",
+            content: reply,
+          },
+        ]);
+
+        return;
+      }
+
+      setMessageHistory((prev) => [
+        ...prev,
+        {
+          role: "assistant",
+          content: reply,
+        },
+      ]);
+    },
+  });
+
+  useEffect(() => {
+    localStorage.setItem("chatWithAiHistory", JSON.stringify(messageHistory));
+  }, [messageHistory]);
+
+  const handleChat = () => {
+    if (!message.trim() || isPending) return;
+
+    const userMessage = {
+      role: "user",
+      content: message.trim(),
+    };
+
+    const updateHistory = [...messageHistory, userMessage];
+
+    setMessageHistory(updateHistory);
+
+    mutate({
+      messageHistory: updateHistory,
+      currentPage: currentPage,
+      currentPageData: currentPageData,
+      userProfileInfo: userProfileInfo,
+    });
+    setMessage("");
+  };
+
+  const handleDeleteHistory = () => {
+    setMessageHistory([]);
+    localStorage.removeItem("chatWithAiHistory");
+  };
+
+  // voice chat
+  const liveSession = useMutation({
+    mutationFn: createLiveSession,
+  });
+
+  // update data for voice assistant
+  const updateContext = useMutation({
+    mutationFn: updateLiveContext,
+  });
+
+  useEffect(() => {
+    if (
+      !isVoiceChat ||
+      !wsRef.current ||
+      wsRef.current?.readyState !== WebSocket.OPEN
+    )
+      return;
+
+    const requestId = ++contextRequestIdRef.current;
+
+    updateContext
+      .mutateAsync({
+        currentPage,
+        currentPageData,
+        userProfileInfo,
+        isAuthenticated: !!token,
+      })
+      .then((data) => {
+        if (
+          wsRef.current?.readyState !== WebSocket.OPEN ||
+          requestId !== contextRequestIdRef.current
+        )
+          return;
+        wsRef.current.send(
+          JSON.stringify({
+            type: "session.update",
+            session: {
+              type: "realtime",
+              instructions: data.instructions,
+            },
+          }),
+        );
+      })
+      .catch((error) => {
+        console.error("Failed to update Live context:", error);
+      });
+  }, [isVoiceChat, currentPage, currentPageData, userProfileInfo, token]);
+
+  // user voice
+  const startMicrophone = async () => {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          channelCount: 1,
+          echoCancellation: true,
+          noiseSuppression: true,
+          autoGainControl: true,
+        },
+      });
+
+      micStreamRef.current = stream;
+
+      const audioContext = new AudioContext({
+        sampleRate: 24000,
+      });
+      console.log("Audio sample rate:", audioContext.sampleRate);
+
+      audioContextRef.current = audioContext;
+
+      await audioContext.audioWorklet.addModule("/audio-processor.js");
+
+      const source = audioContext.createMediaStreamSource(stream);
+
+      const worklet = new AudioWorkletNode(audioContext, "audio-processor");
+
+      workletRef.current = worklet;
+
+      worklet.port.onmessage = (event) => {
+        const ws = wsRef.current;
+        if (!ws || ws.readyState !== WebSocket.OPEN) return;
+
+        const pcm16 = new Int16Array(event.data);
+
+        const bytes = new Uint8Array(pcm16.buffer);
+        let binary = "";
+
+        for (let index = 0; index < bytes.length; index++) {
+          binary += String.fromCharCode(bytes[index]);
+        }
+
+        const base64Audio = btoa(binary);
+
+        ws.send(
+          JSON.stringify({
+            type: "input_audio_buffer.append",
+            audio: base64Audio,
+          }),
+        );
+      };
+
+      const gain = audioContext.createGain();
+      gain.gain.value = 0;
+
+      source.connect(worklet);
+      worklet.connect(gain);
+      gain.connect(audioContext.destination);
+
+      await audioContext.resume();
+
+      console.log("Microphone started");
+    } catch (error) {
+      console.error("Microphone error", error);
+    }
+  };
+
+  // AI voice
+  const playAssistantAudio = (base64Audio) => {
+    const audioContext = audioContextRef.current;
+
+    if (!audioContext) return;
+
+    const binary = atob(base64Audio);
+    const bytes = new Uint8Array(binary.length);
+
+    for (let index = 0; index < binary.length; index++) {
+      bytes[index] = binary.charCodeAt(index);
+    }
+
+    const pcm16 = new DataView(bytes.buffer);
+    const audioBuffer = audioContext.createBuffer(1, bytes.length / 2, 24000);
+
+    const channelData = audioBuffer.getChannelData(0);
+
+    for (let index = 0; index < channelData.length; index++) {
+      channelData[index] = pcm16.getInt16(index * 2, true) / 32768;
+    }
+
+    const source = audioContext.createBufferSource();
+    source.buffer = audioBuffer;
+    source.connect(audioContext.destination);
+
+    audioSourcesRef.current.add(source);
+
+    source.onended = () => {
+      audioSourcesRef.current.delete(source);
+    };
+
+    const startAt = Math.max(audioContext.currentTime, nextPlayTimeRef.current);
+
+    source.start(startAt);
+
+    nextPlayTimeRef.current = startAt + audioBuffer.duration;
+  };
+
+  const stopAudioPlayback = () => {
+    audioSourcesRef.current.forEach((source) => {
+      source.stop();
+    });
+
+    audioSourcesRef.current.clear();
+    nextPlayTimeRef.current = 0;
+  };
+
+  // start voice btn
+  const handleStartVoiceChat = async () => {
+    try {
+      const session = await liveSession.mutateAsync({
+        messageHistory,
+        currentPage,
+        currentPageData,
+        userProfileInfo,
+      });
+
+      sessionInitializedRef.current = false;
+      contextRequestIdRef.current++;
+
+      const ws = new WebSocket(
+        `${session.url}?client_secret=${session.client_secret.value}`,
+      );
+      wsRef.current = ws;
+
+      ws.onopen = () => {
+        console.log("WebSocket connected");
+
+        setIsVoiceChat(true);
+
+        ws.send(
+          JSON.stringify({
+            type: "session.update",
+
+            session: {
+              type: "realtime",
+              instructions: session.voiceContext.instructions,
+              tools: session.voiceContext.tools,
+              tool_choice: "auto",
+              audio: {
+                input: {
+                  format: {
+                    type: "audio/pcm",
+                    rate: 24000,
+                  },
+                  transcription: {
+                    model: "whisper-1",
+                  },
+                  turn_detection: {
+                    type: "server_vad",
+                    threshold: 0.8,
+                    prefix_padding_ms: 500,
+                    silence_duration_ms: 1200,
+                    interrupt_response: true,
+                  },
+                },
+                output: {
+                  format: {
+                    type: "audio/pcm",
+                    rate: 24000,
+                  },
+                  voice: "alloy",
+                },
+              },
+            },
+          }),
+        );
+      };
+
+      ws.onmessage = async (event) => {
+        const data = JSON.parse(event.data);
+
+        if (data.type === "response.function_call_arguments.done") {
+          let success = false;
+          let message = "";
+
+          try {
+            const args = JSON.parse(data.arguments);
+
+            if (data.name === "navigateToPage") {
+              success = handleNavigate(args);
+            } else {
+              if (!token) {
+                throw new Error("ابتدا وارد حساب خود شوید");
+              }
+
+              await executeAction(data.name, args);
+              success = true;
+            }
+
+            message = success
+              ? "Action completed successfully"
+              : "Action failed";
+          } catch (error) {
+            console.error("Voice action error:", error);
+            message = error.message || "Action failed";
+          }
+
+          ws.send(
+            JSON.stringify({
+              type: "conversation.item.create",
+              item: {
+                type: "function_call_output",
+                call_id: data.call_id,
+                output: JSON.stringify({ success, message }),
+              },
+            }),
+          );
+
+          ws.send(JSON.stringify({ type: "response.create" }));
+
+          return;
+        }
+
+        // console.log("Live event:", data);
+
+        if (data.type === "session.updated") {
+          if (sessionInitializedRef.current) return;
+
+          sessionInitializedRef.current = true;
+
+          const history = session.voiceContext.messageHistory || [];
+
+          history
+            .filter(
+              (item) =>
+                ["user", "assistant"].includes(item.role) &&
+                typeof item.content === "string" &&
+                item.content !== "در حال انجام درخواست شما",
+            )
+            .forEach((item) => {
+              ws.send(
+                JSON.stringify({
+                  type: "conversation.item.create",
+                  item: {
+                    type: "message",
+                    role: item.role,
+                    content: [
+                      {
+                        type:
+                          item.role === "user" ? "input_text" : "output_text",
+                        text: item.content,
+                      },
+                    ],
+                  },
+                }),
+              );
+            });
+
+          startMicrophone();
+        }
+
+        if (data.type === "input_audio_buffer.speech_started") {
+          console.log("Audio chunk received:", performance.now());
+          stopAudioPlayback();
+        }
+
+        if (data.type === "response.created") {
+          assistanceTranscriptRef.current = "";
+        }
+
+        if (data.type === "response.output_audio.delta") {
+          playAssistantAudio(data.delta);
+        }
+
+        if (
+          data.type === "conversation.item.input_audio_transcription.completed"
+        ) {
+          const userMessage = {
+            role: "user",
+            content: data.transcript,
+          };
+          setMessageHistory((prev) => [...prev, userMessage]);
+        }
+
+        if (data.type === "response.output_audio_transcript.delta") {
+          assistanceTranscriptRef.current += data.delta;
+        }
+
+        if (data.type === "response.output_audio_transcript.done") {
+          const assistanceFullResponse = assistanceTranscriptRef.current.trim();
+
+          if (assistanceFullResponse) {
+            const assistantMessage = {
+              role: "assistant",
+              content: assistanceFullResponse,
+            };
+            setMessageHistory((prev) => [...prev, assistantMessage]);
+          }
+
+          assistanceTranscriptRef.current = "";
+        }
+      };
+
+      ws.onerror = (error) => {
+        console.log("WebSocket error:", error);
+      };
+
+      ws.onclose = () => {
+        console.log("WebSocket disconnected");
+        wsRef.current = null;
+        setIsVoiceChat(false);
+        sessionInitializedRef.current = false;
+        contextRequestIdRef.current++;
+      };
+    } catch (error) {
+      console.log("Live session error:", error);
+    }
+  };
+
+  // stop voice chat
+  const stopMicrophone = () => {
+    micStreamRef.current?.getTracks().forEach((track) => {
+      track.stop();
+    });
+
+    micStreamRef.current = null;
+
+    workletRef.current?.disconnect();
+    workletRef.current = null;
+
+    audioContextRef.current?.close();
+    audioContextRef.current = null;
+  };
+
+  const handleStopVoiceChat = () => {
+    stopAudioPlayback();
+    stopMicrophone();
+
+    if (wsRef.current) {
+      wsRef.current.close();
+      wsRef.current = null;
+    }
+    setIsVoiceChat(false);
+
+    nextPlayTimeRef.current = 0;
+  };
+
+  return (
+    <div className="m-5 bg-[#e0e0e0] rounded-2xl absolute top-0 z-50 min-h-120 max-h-120 overflow-y-auto shadow-lg w-100">
+      <p className="flex items-center justify-between gap-1 sticky top-0 bg-[#fefdffac] w-full p-2 rounded-b-2xl">
+        <button
+          title="حذف تاریخچه"
+          disabled={!messageHistory}
+          className="
+            cursor-pointer py-1 px-3
+            border-2 border-(--color-danger) 
+            bg-[#e0e0e0b0] hover:bg-(--color-danger) 
+            transition-colors rounded-2xl hover:shadow
+            text-(--color-danger) hover:text-white
+            text-[15px] flex justify-between items-center gap-1
+          "
+          onClick={handleDeleteHistory}
+        >
+          حذف تاریخچه
+          <Trash size={18} />
+        </button>
+
+        <button
+          className="
+          cursor-pointer py-1 px-3
+          border-2 border-(--color-danger) 
+          bg-[#e0e0e0b0] hover:bg-(--color-danger) 
+          transition-colors rounded-2xl hover:shadow
+          text-(--color-danger) hover:text-white
+          text-[15px] flex justify-between items-center gap-1
+        "
+        >
+          بستن
+          <X size={18} />
+        </button>
+      </p>
+      {isError ? (
+        <p>{error?.message}</p>
+      ) : (
+        <div className="flex flex-col gap-3 m-3 min-h-87">
+          {messageHistory?.map((item, index) => (
+            <p
+              className={`
+                ${
+                  item?.role === "user"
+                    ? "self-end text-left bg-(--color-primary)"
+                    : "self-start text-right bg-(--color-body2)"
+                } 
+                max-w-60 min-w-60 p-3 rounded-2xl text-white
+                shadow flex flex-col
+              `}
+              key={index}
+            >
+              <strong className="">
+                {item?.role === "user" ? "you" : "Kian"}
+              </strong>
+              {item?.content}
+            </p>
+          ))}
+        </div>
+      )}
+
+      <div className="flex items-start gap-1 sticky bottom-0 bg-[#fefdffac] w-full p-2 rounded-t-2xl">
+        <textarea
+          className="p-2 bg-[#ccc] w-80 max-h-10 min-h-10 focus:max-h-30 focus:min-h-30 resize-none rounded-2xl transition-all"
+          value={message}
+          onChange={(e) => setMessage(e.target.value)}
+          placeholder="AI..."
+        />
+
+        <div className="flex flex-col justify-end items-end gap-1 text-white absolute left-2 bottom-2">
+          <button
+            title={
+              isVoiceChat
+                ? "بستن ویس چت"
+                : !message.trim()
+                  ? "شروع ویس چت"
+                  : "ارسال"
+            }
+            disabled={isPending || liveSession?.isPending}
+            className="
+              p-2.5 rounded-full
+              bg-blue-500 disabled:bg-blue-900 
+              cursor-pointer disabled:cursor-not-allowed
+            "
+            onClick={
+              isVoiceChat
+                ? handleStopVoiceChat
+                : !message.trim()
+                  ? handleStartVoiceChat
+                  : handleChat
+            }
+          >
+            {isPending || liveSession?.isPending ? (
+              <div className="border-b-2 border-white animate-spin w-5 h-5 rounded-full"></div>
+            ) : isVoiceChat ? (
+              <X size={22} />
+            ) : !message.trim() ? (
+              <Mic size={22} />
+            ) : (
+              <Send size={22} />
+            )}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export { AiChat };
