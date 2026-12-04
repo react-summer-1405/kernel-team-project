@@ -18,7 +18,7 @@ const AiChat = () => {
   const currentPage = location.pathname;
 
   const [message, setMessage] = useState("");
-  const [isOpen, setIsOpen] = useState(true);
+  const [isOpen, setIsOpen] = useState(false);
   const [messageHistory, setMessageHistory] = useState(() => {
     return JSON.parse(localStorage.getItem("chatWithAiHistory") || "[]");
   });
