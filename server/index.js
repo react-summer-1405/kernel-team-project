@@ -690,6 +690,11 @@ app.post("/api/chat", async (req, res) => {
   }
 });
 
-app.listen(3000, () => {
-  console.log("AI server running on port 3000");
+app.listen(3001, (error) => {
+  if (error) {
+    console.error("Server failed to start:", error.message);
+    return;
+  }
+
+  console.log("AI server running on port 3001");
 });
