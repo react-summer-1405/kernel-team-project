@@ -18,7 +18,7 @@ const AiChat = () => {
   const currentPage = location.pathname;
 
   const [message, setMessage] = useState("");
-  const [isOpen, setIsOpen] = useState(true);
+  const [isOpen, setIsOpen] = useState(false);
   const [messageHistory, setMessageHistory] = useState(() => {
     return JSON.parse(localStorage.getItem("chatWithAiHistory") || "[]");
   });
@@ -397,6 +397,7 @@ const AiChat = () => {
               instructions: session.voiceContext.instructions,
               tools: session.voiceContext.tools,
               tool_choice: "auto",
+              parallel_tool_calls: false,
               audio: {
                 input: {
                   format: {
