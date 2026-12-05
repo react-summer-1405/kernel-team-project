@@ -397,6 +397,7 @@ const AiChat = () => {
               instructions: session.voiceContext.instructions,
               tools: session.voiceContext.tools,
               tool_choice: "auto",
+              parallel_tool_calls: false,
               audio: {
                 input: {
                   format: {
