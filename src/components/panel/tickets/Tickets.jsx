@@ -1,365 +1,118 @@
-import { Fragment, useState } from "react";
-import {
-  Alert,
-  Badge,
-  Button,
-  Card,
-  CardTitle,
-  Col,
-  Input,
-  Label,
-  Pagination,
-  PaginationItem,
-  PaginationLink,
-  Spinner,
-  Table,
-  UncontrolledTooltip,
-} from "reactstrap";
-import { CheckSquare, Eye, PlusCircle } from "react-feather";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useNavigate } from "react-router-dom";
-import toast from "react-hot-toast";
-import { getMyTicketsUser } from "../../../services/api/get-data/GetTicket";
-import { patchCloseTicketUser } from "../../../services/api/patch-data/PatchTickets";
-
-import "../../../assets/Styles/course-comments.scss";
-import "../../../assets/bootstrap-scoped.css";
-import { TicketModal } from "./TicketModal";
-import { TicketReviewModal } from "./TicketReviewModal";
-import { useTranslation } from "react-i18next";
-
-const PAGE_SIZES = [10, 20, 50];
+import { useState } from "react"
+import { useQuery } from "@tanstack/react-query"
+import { useTranslation } from "react-i18next"
+import { PanelSearchFilter } from "../common/searchFilter/PanelSearchFilter"
+import { PanelFilterBox } from "../common/filterBox/PanelFilterBox"
+import { ListsPagination } from "../../common/pagination/ListsPagination"
+import { ticketGrid } from "../common/listGrid/listGrid"
+import { TicketRow } from "./TicketRow"
+import { TicketModal } from "./TicketModal"
+import { TicketReviewModal } from "./TicketReviewModal"
+import { getMyTicketsUser } from "../../../services/api/get-data/GetTicket"
+import { Loading } from "../../common/loading/Loading"
 
 const Tickets = () => {
 
-  const { t, i18n } = useTranslation()
+    const { t, i18n } = useTranslation()
 
-  const [pageSize, setPageSize] = useState(10);
-  const [page, setPage] = useState(1);
-  const [modalTarget, setModalTarget] = useState(null);
-  const [reviewTarget, setReviewTarget] = useState(null);
-  const [value, setValue] = useState("");
-  const [ticketId, setTicketId] = useState("");
-
-  const navigate = useNavigate();
-
-  const params = {
-    perPage: pageSize,
-  };
-
-  const {
-    data = [],
-    isPending,
-    isError,
-    error,
-    isFetching,
-    refetch,
-  } = useQuery({
-    queryKey: ["tickets", params],
-    queryFn: () => getMyTicketsUser(params),
-    retry: false,
-  });
-
-  const pageCount = Math.max(1, Math.ceil(data?.length / pageSize));
-  const current = Math.min(page, pageCount);
-  const rows = data
-    .slice((current - 1) * pageSize, current * pageSize)
-    .filter((item) => item.title.toLowerCase().includes(value.toLowerCase()));
-
-  const handleFilter = (val) => {
-    setValue(val);
-  };
-
-  const queryClient = useQueryClient();
-
-  const closeTicket = useMutation({
-    mutationFn: patchCloseTicketUser,
-    onSuccess: () => {
-      ((queryClient.invalidateQueries({
+    const { data, isPending, isError } = useQuery({
         queryKey: ["tickets"],
-      }),
-      toast.success(t("panelTickets.toast.success"))),
-        setTicketId(""));
-    },
-    onError: (error) => {
-      (toast.error(error.message), setTicketId(""));
-    },
-  });
+        queryFn: () => getMyTicketsUser(),
+    })
 
-  const ActiveDeActiveTickets = (row) => {
-    return row?.isDone ? (
-      <Badge
-        color={row.supporterId ? "light-danger" : "light-success"}
-        style={{ backgroundColor: "#ef4444" }}
-        pill
-      >
-        {t("panelTickets.button.textClose1")}
-      </Badge>
-    ) : (
-      <Badge
-        color={row.supporterId ? "#3b82f6" : "#f59e0b"}
-        style={{ backgroundColor: row.supporterId ? "#3b82f6" : "#f59e0b" }}
-        pill
-      >
-        {row.supporterId ? t("panelTickets.supporterId.text1") : t("panelTickets.supporterId.text2")}
-      </Badge>
-    );
-  };
+    const [searchValue, setSearchValue] = useState("")
 
-  const renderBody = () => {
-    if (isPending) {
-      return (
-        <tr>
-          <td colSpan={5} className="text-center py-4">
-            <Spinner color="primary" />
-          </td>
-        </tr>
-      );
+    const ticketsList = (data ?? []).filter((item) => item.title?.toLowerCase().includes(searchValue.toLowerCase()))
+
+    const perPage = 5
+    const [pageNumber, setPageNumber] = useState(0)
+
+    const pageCount = Math.ceil(ticketsList.length / perPage)
+    const currentTickets = ticketsList.slice(pageNumber * perPage, (pageNumber + 1) * perPage)
+
+    const handlePageClick = (event) => {
+        setPageNumber(event.selected)
     }
 
-    if (isError) {
-      return (
-        <tr>
-          <td colSpan={5} className="py-2">
-            <Alert color="danger" className="mb-0">
-              <div className="alert-body d-flex justify-content-between align-items-center" dir={i18n.dir()}>
-                <span>{error?.message}</span>
-                <Button
-                  size="sm"
-                  color="danger"
-                  outline
-                  disabled={isFetching}
-                  onClick={refetch}
-                >
-                  {t("panelTickets.button.textTry")}
-                </Button>
-              </div>
-            </Alert>
-          </td>
-        </tr>
-      );
+    const handleSearchValue = (value) => {
+        setSearchValue(value)
+        setPageNumber(0)
     }
 
-    if (data?.length === 0) {
-      return (
-        <tr>
-          <td colSpan={5} className="text-center text-muted py-4">
-            {t("panelTickets.textNotFound")}
-          </td>
-        </tr>
-      );
-    }
+    const [showAddModal, setShowAddModal] = useState(false)
+    const [reviewTicketId, setReviewTicketId] = useState(null)
 
-    return rows?.map((c) => (
-      <Fragment key={c.id}>
-        <tr>
-          <td className="fw-bold">{c.title}</td>
-          <td className="fw-bold">
-            {c.supporterId ?? t("panelTickets.supporterId.text3")}
-          </td>
-          <td className="text-muted">{ActiveDeActiveTickets(c)}</td>
-          <td className="fw-bold">
-            {new Date(c.updateDate).toLocaleDateString("fa-IR-u-nu-latn", {
-              year: "numeric",
-              month: "long",
-              day: "numeric",
-            })}
-          </td>
-          <td>
-            <div className="course-comments__actions">
-              <>
-                <button
-                  type="button"
-                  id={`detail-${c.id}`}
-                  aria-label={t("panelTickets.textButton")}
-                  onClick={() => {
-                    navigate(`/panel/tickets/${c.id}`);
-                  }}
-                >
-                  <Eye size={16} />
-                </button>
-                <span className="course-comments__slot" aria-hidden="true" />
-              </>
+    return (
+        <div className="w-full h-fit py-4 mt-5 flex flex-col gap-5" dir={i18n.dir()}>
 
-              <UncontrolledTooltip target={`detail-${c.id}`}>
-                {t("panelTickets.textButton1")}
-              </UncontrolledTooltip>
+            <div className="my-tickets w-full lg:p-4">
 
-              <Fragment>
-                <>
-                  <button
-                    disabled={closeTicket.isPending}
-                    type="button"
-                    id={`close-${c.id}`}
-                    aria-label={c.isDone ? t("panelTickets.button.text") : t("panelTickets.button.textClose2")}
-                    onClick={() => {
-                      if (c.isDone) {
-                        setReviewTarget("open");
-                        setTicketId(c.id);
-                      } else {
-                        closeTicket.mutate(c.id);
-                        setTicketId(c.id);
-                      }
-                    }}
-                  >
-                    {closeTicket.isPending && c.id == ticketId ? (
-                      <Spinner size={12} />
-                    ) : c.isDone ? (
-                      <PlusCircle size={16} />
-                    ) : (
-                      <CheckSquare size={16} />
-                    )}
-                  </button>
-                  <span className="course-comments__slot" aria-hidden="true" />
-                </>
+                <PanelFilterBox title={t("panelTickets.card.text1")}>
+                    <div className="w-full lg:w-80">
+                        <PanelSearchFilter label={t("panelTickets.search.text1")} handleSearchValue={handleSearchValue} />
+                    </div>
+                </PanelFilterBox>
 
-                <UncontrolledTooltip target={`close-${c.id}`}>
-                  {c.isDone ? t("panelTickets.button.textAdd") : t("panelTickets.button.textClose2")}
-                </UncontrolledTooltip>
-              </Fragment>
+                <div className="w-full bg-white dark:bg-gray-900 rounded-2xl p-3 lg:p-4 mt-5">
+
+                    <div className="flex justify-end mb-3 lg:mb-4">
+                        <button
+                            type="button"
+                            onClick={() => setShowAddModal(true)}
+                            className="h-10 px-5 rounded-full bg-(--color-primary) text-white text-sm cursor-pointer"
+                        >
+                            {t("panelTickets.card.text4")}
+                        </button>
+                    </div>
+
+                    <div
+                        className={`
+                            hidden
+                            w-full h-13
+                            bg-(--color-background2) dark:bg-(--color-primary-soft) text-(--color-body)
+                            rounded-2xl
+                            ${ticketGrid}
+                        `}
+                    >
+                        <div>{t("panelTickets.thead.text1")}</div>
+                        <div>{t("panelTickets.thead.text2")}</div>
+                        <div>{t("panelTickets.thead.text3")}</div>
+                        <div>{t("panelTickets.thead.text4")}</div>
+                        <div></div>
+                    </div>
+
+                    <div className="my-tickets-list flex flex-col gap-3 lg:gap-2 lg:mt-4">
+                        {isPending ? (
+                            <Loading />
+                        ) : isError ? (
+                            <p className="text-3xl text-(--color-danger) mx-auto my-20 w-fit">{t("panelTickets.textError")}</p>
+                        ) : currentTickets.length === 0 ? (
+                            <p className="text-xl text-(--color-body) mx-auto my-20 w-fit">{t("panelTickets.textNotFound")}</p>
+                        ) : (
+                            currentTickets.map((item) => (
+                                <TicketRow key={item.id} ticket={item} handleReview={setReviewTicketId} />
+                            ))
+                        )}
+                    </div>
+
+                    <div className="flex justify-center">
+                        <ListsPagination key={searchValue} pageCount={pageCount} handlePageClick={handlePageClick} />
+                    </div>
+                </div>
             </div>
-          </td>
-        </tr>
-      </Fragment>
-    ));
-  };
 
-  return (
-    <div className="bootstrap-scope">
-      <Card className="course-comments my-tickets-list-page" style={{ marginBlock: "30px" }}>
-        <CardTitle className="m-2 font-large-1" tag="h1">
-          {t("panelTickets.card.text1")}
-        </CardTitle>
-        <div className="course-comments__toolbar">
-          <div className="course-comments__size">
-            <Label for="comments-size" className="mb-0 fw-bold">
-              {t("panelTickets.card.text2")}
-            </Label>
-            <Input
-              id="comments-size"
-              type="select"
-              value={pageSize}
-              onChange={(e) => {
-                setPageSize(Number(e.target.value));
-                setPage(1);
-              }}
-            >
-              {PAGE_SIZES.map((s) => (
-                <option key={s} value={s}>
-                  {s}
-                </option>
-              ))}
-            </Input>
+            {showAddModal && (
+                <TicketModal handleClose={() => setShowAddModal(false)} />
+            )}
 
-            <Col
-              lg="8"
-              className="actions-right d-flex align-items-center justify-content-lg-end flex-lg-nowrap flex-wrap mt-lg-0 mt-1 pe-lg-1 p-0"
-            >
-              <div className="d-flex align-items-center">
-                <label htmlFor="search-invoice">{t("panelTickets.search.text1")}</label>
-                <Input
-                  id="search-invoice"
-                  className="ms-50 me-2 w-100"
-                  type="text"
-                  value={value}
-                  onChange={(e) => handleFilter(e.target.value)}
-                  placeholder={t("panelTickets.search.text2")}
+            {reviewTicketId && (
+                <TicketReviewModal
+                    ticketId={reviewTicketId}
+                    handleClose={() => setReviewTicketId(null)}
                 />
-              </div>
-            </Col>
-          </div>
-
-          <Button
-            className="add-ticket-btn"
-            onClick={() => {
-              setModalTarget("open");
-            }}
-            color="primary"
-          >
-            {" "}
-            {t("panelTickets.card.text4")}{" "}
-          </Button>
+            )}
         </div>
+    )
+}
 
-        <div
-          className="course-comments__table-wrap"
-          style={{ opacity: isFetching && !isPending ? 0.6 : 1 }}
-        >
-          <Table
-            hover
-            responsive={false}
-            className="course-comments__table mb-0 my-tickets-list-and-details"
-          >
-            <thead>
-              <tr>
-                <th>{t("panelTickets.thead.text1")}</th>
-                <th>{t("panelTickets.thead.text2")}</th>
-                <th>{t("panelTickets.thead.text3")}</th>
-                <th>{t("panelTickets.thead.text4")}</th>
-                <th className="text-center mx-auto" style={{ width: "200px" }}>
-                  {t("panelTickets.thead.text5")}
-                </th>
-              </tr>
-            </thead>
-            <tbody>{renderBody()}</tbody>
-          </Table>
-        </div>
-
-        <div className="course-comments__footer">
-          <small className="text-muted">{data?.length} {t("panelTickets.textSmall")}</small>
-          <Pagination className="mb-0">
-            <PaginationItem disabled={current === 1}>
-              <PaginationLink
-                previous
-                href="#"
-                onClick={(e) => {
-                  e.preventDefault();
-                  setPage(current - 1);
-                }}
-              />
-            </PaginationItem>
-            {Array.from({ length: pageCount }, (_, i) => i + 1).map((n) => (
-              <PaginationItem key={n} active={n === current}>
-                <PaginationLink
-                  href="#"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    setPage(n);
-                  }}
-                >
-                  {n}
-                </PaginationLink>
-              </PaginationItem>
-            ))}
-            <PaginationItem disabled={current === pageCount}>
-              <PaginationLink
-                next
-                href="#"
-                onClick={(e) => {
-                  e.preventDefault();
-                  setPage(current + 1);
-                }}
-              />
-            </PaginationItem>
-          </Pagination>
-        </div>
-
-        <TicketModal
-          isOpen={!!modalTarget}
-          toggle={() => setModalTarget(null)}
-          loading={isPending}
-        />
-
-        <TicketReviewModal
-          isOpen={!!reviewTarget}
-          toggle={() => setReviewTarget(null)}
-          loading={isPending}
-          ticketId={ticketId} 
-          setTicketId={setTicketId}
-        />
-      </Card>
-    </div>
-  );
-};
-
-export { Tickets };
+export { Tickets }

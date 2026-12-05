@@ -1,158 +1,100 @@
-// ** React Imports
-import { useEffect, useRef } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { useForm } from "react-hook-form"
+import { yupResolver } from "@hookform/resolvers/yup"
+import * as yup from "yup"
+import toast from "react-hot-toast"
+import { useTranslation } from "react-i18next"
+import { createBase } from "../../../services/api/post-data/PostTickets"
 
-// ** Third Party
-import * as yup from "yup";
-import { useForm, Controller } from "react-hook-form";
-import { yupResolver } from "@hookform/resolvers/yup";
-import {
-  Modal,
-  ModalHeader,
-  ModalBody,
-  Form,
-  Label,
-  Input,
-  Button,
-  FormFeedback,
-  Spinner,
-} from "reactstrap";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
-import toast from "react-hot-toast";
-import { createBase } from "../../../services/api/post-data/PostTickets";
-import "../../../assets/bootstrap-scoped.css";
-import { useTranslation } from "react-i18next";
+const fieldClass = "w-full rounded-xl bg-(--color-body3) dark:bg-(--color-primary-soft) shadow px-3"
 
-const TicketModal = (props) => {
+const TicketModal = ({ handleClose }) => {
 
-  const { t, i18n } = useTranslation()
+    const { t, i18n } = useTranslation()
 
-  const { isOpen, toggle, loading } = props;
+    const schema = yup.object().shape({
+        problem: yup.string().trim().required(t("panelTickets.problem.required")),
+        describe: yup.string().trim().required(t("panelTickets.describe.required")),
+    })
 
-  const scopeRef = useRef(null);
+    const { register, handleSubmit, formState: { errors } } = useForm({
+        defaultValues: { problem: "", describe: "" },
+        resolver: yupResolver(schema),
+    })
 
-  const defaultValues = { problem: "", describe: "" };
+    const queryClient = useQueryClient()
 
-  const buildingSchema = yup.object().shape({
-    problem: yup.string().trim().required(t("panelTickets.problem.required")),
-    describe: yup.string().trim().required(t("panelTickets.describe.required")),
-  });
+    const { mutate, isPending } = useMutation({
+        mutationFn: createBase,
+        onSuccess: () => {
+            toast.success(t("panelTickets.toast.success2"))
+            queryClient.invalidateQueries({ queryKey: ["tickets"] })
+            handleClose()
+        },
+        onError: (error) => {
+            toast.error(error.message)
+        },
+    })
 
-  const queryClient = useQueryClient();
-
-  const createTicket = useMutation({
-    mutationFn: createBase,
-    onSuccess: () => {
-      (queryClient.invalidateQueries({ queryKey: ["tickets"] }),
-        toast.success(t("panelTickets.toast.success2")),
-        toggle());
-    },
-    onError: (error) => {
-      toast.error(error.message);
-    },
-  });
-
-  const handleOnSubmit = (values) => {
-    createTicket.mutate({
-      ...values,
-    });
-  };
-
-  const {
-    control,
-    handleSubmit,
-    reset,
-    formState: { errors },
-  } = useForm({ defaultValues, resolver: yupResolver(buildingSchema) });
-
-  useEffect(() => {
-    if (!isOpen) {
-      reset(defaultValues);
+    const handleOnSubmit = (values) => {
+        mutate(values)
     }
-  }, [isOpen, reset]);
 
-  return (
-    <div className="bootstrap-scope" ref={scopeRef} dir={i18n.dir()}>
-      <Modal
-        isOpen={isOpen}
-        toggle={toggle}
-        centered
-        container={() => scopeRef.current}
-      >
-        <ModalHeader toggle={toggle}>
-          {t("panelTickets.modal.textHeader1")}
-        </ModalHeader>
-        <ModalBody>
-          <Form onSubmit={handleSubmit(handleOnSubmit)}>
-            <div className="mb-1">
-              <Label className="form-label" for="ticket-problem">
-                {t("panelTickets.modal.text2")}
-              </Label>
-              <Controller
-                name="problem"
-                control={control}
-                render={({ field }) => (
-                  <Input
-                    id="ticket-problem"
-                    placeholder={t("panelTickets.modal.placeholder1")}
-                    invalid={!!errors.problem}
-                    {...field}
-                  />
-                )}
-              />
-              {errors.problem && (
-                <FormFeedback>{errors.problem.message}</FormFeedback>
-              )}
-            </div>
+    return (
+        <div
+            className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4"
+            onClick={handleClose}
+        >
+            <form
+                className="w-full max-w-md bg-white dark:bg-gray-900 rounded-2xl p-6 flex flex-col gap-5"
+                dir={i18n.dir()}
+                onClick={(e) => e.stopPropagation()}
+                onSubmit={handleSubmit(handleOnSubmit)}
+            >
+                <h2 className="font-semibold">{t("panelTickets.modal.textHeader1")}</h2>
 
-            <div className="mb-3">
-              <Label className="form-label" for="ticket-describe">
-                {t("panelTickets.modal.text3")}
-              </Label>
-              <Controller
-                name="describe"
-                control={control}
-                render={({ field }) => (
-                  <Input
-                    id="ticket-describe"
-                    type="textarea"
-                    placeholder={t("panelTickets.modal.placeholder2")}
-                    invalid={!!errors.describe}
-                    {...field}
-                    className="max-h-50 min-h-15"
-                  />
-                )}
-              />
-              {errors.describe && (
-                <FormFeedback>{errors.describe.message}</FormFeedback>
-              )}
-            </div>
+                <div className="flex flex-col gap-1">
+                    <label htmlFor="ticket-problem">{t("panelTickets.modal.text2")}</label>
+                    <input
+                        id="ticket-problem"
+                        placeholder={t("panelTickets.modal.placeholder1")}
+                        className={`h-12 ${fieldClass}`}
+                        {...register("problem")}
+                    />
+                    {errors.problem && <span className="text-sm text-red-600">{errors.problem.message}</span>}
+                </div>
 
-            <div className="d-flex justify-content-between">
-              <Button
-                type="submit"
-                color="primary"
-                disabled={loading || createTicket.isPending}
-              >
-                {(loading || createTicket.isPending) && (
-                  <Spinner size="sm" className="me-50" />
-                )}
-                {t("panelTickets.modal.text")}
-              </Button>
-              <Button
-                type="button"
-                color="secondary"
-                outline
-                onClick={toggle}
-                disabled={loading}
-              >
-                {t("panelTickets.textBack")}
-              </Button>
-            </div>
-          </Form>
-        </ModalBody>
-      </Modal>
-    </div>
-  );
-};
+                <div className="flex flex-col gap-1">
+                    <label htmlFor="ticket-describe">{t("panelTickets.modal.text3")}</label>
+                    <textarea
+                        id="ticket-describe"
+                        placeholder={t("panelTickets.modal.placeholder2")}
+                        className={`min-h-32 max-h-60 py-3 ${fieldClass}`}
+                        {...register("describe")}
+                    />
+                    {errors.describe && <span className="text-sm text-red-600">{errors.describe.message}</span>}
+                </div>
 
-export { TicketModal };
+                <div className="flex items-center justify-between">
+                    <button
+                        type="submit"
+                        disabled={isPending}
+                        className="px-6 h-10 rounded-full bg-(--color-primary) text-white cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                    >
+                        {t("panelTickets.modal.text")}
+                    </button>
+
+                    <button
+                        type="button"
+                        onClick={handleClose}
+                        className="px-6 h-10 rounded-full border border-(--color-body) text-(--color-body) cursor-pointer"
+                    >
+                        {t("panelTickets.textBack")}
+                    </button>
+                </div>
+            </form>
+        </div>
+    )
+}
+
+export { TicketModal }
