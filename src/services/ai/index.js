@@ -2,7 +2,7 @@ import axios from "axios";
 import { getItem } from "../../hooks/local-storage";
 
 const api = axios.create({
-  baseURL: "http://localhost:3000",
+  baseURL: "http://localhost:3001",
 });
 
 export const sendMessageToAi = async (messageHistory, toolResult = null, currentPage, currentPageData, userProfileInfo) => {

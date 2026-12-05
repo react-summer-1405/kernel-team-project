@@ -90,6 +90,11 @@ const PanelRight = () => {
             icon={myReserveIcon}
           />
           <PanelNavigates
+            navigateTo={"/panel/myHomework"}
+            note={t("panelLayout.PanelNavigates.MyHomework")}
+            icon={myCourseIcon}
+          />
+          <PanelNavigates
             navigateTo={"/panel/myFavCourses"}
             note={t("panelLayout.PanelNavigates.InterestOfTheCourse")}
             icon={myCourseFavIcon}

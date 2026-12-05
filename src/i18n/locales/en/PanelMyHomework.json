@@ -1,0 +1,32 @@
+{
+    "textTop": "My homework",
+    "empty": "No homework to show",
+    "top": {
+        "text1": "Search homework"
+    },
+    "content": {
+        "text1": "Title",
+        "text2": "Description",
+        "text3": "Group",
+        "text4": "Date"
+    },
+    "toast": {
+        "success": "Your homework was submitted and the file uploaded",
+        "error": "Failed to submit homework: "
+    },
+    "loadingError": {
+        "text1": "Failed to load data"
+    },
+    "detail": {
+        "title": "Homework title",
+        "description": "Homework description",
+        "group": "Group name",
+        "date": "Homework date"
+    },
+    "upload": {
+        "title": "Send homework file",
+        "ready": "Ready to send",
+        "submit": "Submit",
+        "submitting": "Sending..."
+    }
+}

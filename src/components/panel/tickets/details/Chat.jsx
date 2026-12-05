@@ -82,7 +82,7 @@ const ChatLog = (props) => {
 
   useEffect(() => {
     ticketMessages?.forEach((msg) => {
-      if (msg.IsSeen === false && msg.isSupport === false) {
+      if (msg.IsSeen === false && msg.isSupport === true) {
         seenMessage.mutate(msg.id);
       }
     });

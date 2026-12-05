@@ -19,6 +19,7 @@ const mainLinks = [
 ]
 
 const moreLinks = [
+    { to: "/panel/myHomework", note: "panelLayout.PanelNavigates.MyHomework", icon: myCourseIcon },
     { to: "/panel/myFavCourses", note: "panelLayout.PanelNavigates.InterestOfTheCourse", icon: myCourseFavIcon },
     { to: "/panel/myFavNews", note: "panelLayout.PanelNavigates.ArticlesInterest", icon: myNewsFavIcon },
     { to: "/panel/payments", note: "panelLayout.payMent.pay", icon: paymentIcon },

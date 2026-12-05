@@ -40,6 +40,7 @@ import { TeacherDetailPage } from "../../pages/teacherDetail/TeacherDetailPage";
 import { TicketsPage } from "../../pages/panel/tickets/TicketsPage";
 import { TicketDetailsPage } from "../../pages/panel/tickets/TicketDetailsPage";
 import { ComparePage } from "../../pages/compare/ComparePage";
+import { MyHomeworkPage } from "../../pages/panel/myHomework/myHomeworkPage";
 
 const PrivateRoute = () => {
   useLocation();
@@ -104,6 +105,7 @@ export const router = createBrowserRouter([
               { path: "/panel/myFavCourses", element: <PanelFavCoursesPage /> },
               { path: "/panel/myFavNews", element: <PanelFavNewsPage /> },
               { path: "/panel/myCourses", element: <MyCoursePage /> },
+              { path: "/panel/myHomework", element: <MyHomeworkPage /> },
               {
                 path: "/panel/myReserveCourses",
                 element: <MyReserveCoursesPage />,

@@ -23,7 +23,8 @@
         "InterestOfTheCourse": "علاقه‌مندی دوره",
         "ArticlesInterest": "علاقه‌مندی مقالات",
         "profile": "پروفایل",
-        "tickets": "تیکت های من"
+        "tickets": "تیکت های من",
+        "MyHomework": "تکالیف من"
     },
     "modal": {
         "question": "آیا از خروج خود مطمئن هستید؟",
