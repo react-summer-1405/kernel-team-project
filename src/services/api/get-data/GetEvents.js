@@ -45,7 +45,9 @@ export const getMyRegistrations = async (userId) => {
     response.map(async (registrations) => {
       const { data } = await api.get(`/events/${registrations.eventId}`);
 
-      return data;
+      const eventsWithRegisterId = {data: data, registrationsId: registrations.id}
+
+      return eventsWithRegisterId;
     }),
   );
 
