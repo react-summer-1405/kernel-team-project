@@ -9,11 +9,12 @@ const EventsPagination = () => {
 
     const totalPages = useSelector((state) => state.pagination.totalPages)
 
-    const courseFilter = useSelector((state) => state.courseFilter)
+    const pageNumber = useSelector((state) => state.pagination.pageNumber)
+
+    const eventFilter = useSelector((state) => state.eventFilter)
 
     const handlePageClick = (event) => {
         dispatch(setPageNumber(event.selected + 1))
-        console.log(totalPages) 
 
         document.getElementById("coursesWrapper")?.scrollIntoView({
             behavior: "smooth",
@@ -23,15 +24,15 @@ const EventsPagination = () => {
 
     useEffect(() => {
         dispatch(setPageNumber(1))
-    }, [courseFilter , dispatch])
-    
+    }, [eventFilter , dispatch])
 
     return (
         <Fragment>
-            {totalPages !== 0 && <div>
+            {totalPages > 0 && <div>
                 <ListsPagination
                     handlePageClick={handlePageClick}
                     pageCount={totalPages}
+                    forcePage={pageNumber - 1}
                 />
             </div>}
         </Fragment>

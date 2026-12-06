@@ -1,7 +1,7 @@
 import ReactPaginateModule from "react-paginate" 
 
 const ReactPaginate = ReactPaginateModule.default ?? ReactPaginateModule
-const ListsPagination=({ pageCount , handlePageClick })=>{
+const ListsPagination=({ pageCount , handlePageClick, forcePage })=>{
 
     return(
         <>
@@ -13,6 +13,7 @@ const ListsPagination=({ pageCount , handlePageClick })=>{
                     onPageChange={handlePageClick}
                     pageRangeDisplayed={3}
                     pageCount={pageCount}
+                    forcePage={forcePage}
                     renderOnZeroPageCount={null}
                     containerClassName="flex justify-center items-center my-10 mx-5 w-fit bg-(--color-background2) dark:bg-(--color-body) rounded-lg"
                     pageClassName="flex hover:text-(--color-primary) justify-center items-center w-10 h-12"

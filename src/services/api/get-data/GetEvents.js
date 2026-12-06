@@ -38,14 +38,14 @@ export const getCheckRegistrations = async (eventId, userId) => {
 // my events
 export const getMyRegistrations = async (userId) => {
   const { data: response } = await api.get(
-    `/registrations?userId=${userId}&isRegistered=true`,
+    `/registrations?userId=${userId}`,
   );
 
   const events = await Promise.all(
     response.map(async (registrations) => {
       const { data } = await api.get(`/events/${registrations.eventId}`);
 
-      const eventsWithRegisterId = {data: data, registrationsId: registrations.id}
+      const eventsWithRegisterId = {data: data, registrations: registrations}
 
       return eventsWithRegisterId;
     }),

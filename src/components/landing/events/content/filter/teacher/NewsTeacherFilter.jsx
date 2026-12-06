@@ -20,6 +20,7 @@ const NewsTeacherFilter = () => {
             >
                 <option value="" className="text-(--color-body)"> انتخاب کنید </option>
                 <option value="1"> محمدرضا ساداتی </option>
+                <option value="1"> محمد حسنی </option>
             </select>
         </div>
     )
