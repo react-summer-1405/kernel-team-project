@@ -1,4 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { sendMessageToAi } from "../../../../../services/ai";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -13,6 +14,9 @@ import {
 
 const AiChat = () => {
   const token = getItem("token");
+  const { i18n } = useTranslation();
+  const dir = i18n.dir();
+  const isRtl = dir === "rtl";
   const location = useLocation();
 
   const currentPage = location.pathname;
@@ -604,7 +608,7 @@ const AiChat = () => {
     return (
       <button
         title="چت با کیان"
-        className="fixed bottom-5 left-5 z-50 p-3 rounded-full bg-blue-500 text-white cursor-pointer shadow-lg"
+        className={`fixed bottom-5 ${isRtl ? "left-5" : "right-5"} z-50 p-3 rounded-full bg-blue-500 text-white cursor-pointer shadow-lg`}
         onClick={() => setIsOpen(true)}
       >
         <Cpu size={22} />
@@ -612,8 +616,11 @@ const AiChat = () => {
     );
   }
   return (
-    <div className="m-5 bg-[#e0e0e0] rounded-2xl absolute top-0 z-50 min-h-120 max-h-120 overflow-y-auto shadow-lg w-100" dir="rtl">
-      <p className="flex items-center justify-between gap-1 sticky top-0 bg-[#fefdffac] w-full p-2 rounded-b-2xl">
+        <div
+          className={`m-5 bg-[#e0e0e0] rounded-2xl absolute top-0 ${isRtl ? "left-0" : "right-0"} z-50 min-h-120 max-h-120 overflow-y-auto shadow-lg w-100`}
+          dir={dir}
+        > 
+        <p className="flex items-center justify-between gap-1 sticky top-0 bg-[#fefdffac] w-full p-2 rounded-b-2xl">
         <button
           title="حذف تاریخچه"
           disabled={!messageHistory}
