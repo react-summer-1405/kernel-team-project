@@ -3,7 +3,7 @@ import { sendMessageToAi } from "../../../../../services/ai";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { getItem } from "../../../../../hooks/local-storage";
-import { MessageCircle, Mic, Send, Trash, X } from "react-feather";
+import { Mic, Send, Trash, X, Cpu } from "react-feather";
 import { useSelector } from "react-redux";
 import { useActions } from "../../../../../hooks/aiActions/useActions";
 import {
@@ -603,15 +603,16 @@ const AiChat = () => {
   if (!isOpen) {
     return (
       <button
+        title="چت با کیان"
         className="fixed bottom-5 left-5 z-50 p-3 rounded-full bg-blue-500 text-white cursor-pointer shadow-lg"
         onClick={() => setIsOpen(true)}
       >
-        <MessageCircle size={22} />
+        <Cpu size={22} />
       </button>
     );
   }
   return (
-    <div className="m-5 bg-[#e0e0e0] rounded-2xl absolute top-0 z-50 min-h-120 max-h-120 overflow-y-auto shadow-lg w-100">
+    <div className="m-5 bg-[#e0e0e0] rounded-2xl absolute top-0 z-50 min-h-120 max-h-120 overflow-y-auto shadow-lg w-100" dir="rtl">
       <p className="flex items-center justify-between gap-1 sticky top-0 bg-[#fefdffac] w-full p-2 rounded-b-2xl">
         <button
           title="حذف تاریخچه"
