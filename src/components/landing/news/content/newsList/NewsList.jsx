@@ -24,8 +24,6 @@ const NewsList = ({coursesStyleType}) => {
 
     const params = {
         RowsOfPage : RowsOfPage? RowsOfPage : undefined,
-        // SortingCol : SortingCol? SortingCol : undefined,
-        // SortType : courseSort? courseSort: undefined,
         Query : courseFilter?.searchValue ? courseFilter?.searchValue: undefined,
         PageNumber : pageNumber ? pageNumber: undefined,
         NewsCategoryId : courseFilter?.categoryValue ? courseFilter?.categoryValue: undefined,

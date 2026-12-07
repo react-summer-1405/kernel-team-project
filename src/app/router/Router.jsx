@@ -41,6 +41,9 @@ import { TicketsPage } from "../../pages/panel/tickets/TicketsPage";
 import { TicketDetailsPage } from "../../pages/panel/tickets/TicketDetailsPage";
 import { ComparePage } from "../../pages/compare/ComparePage";
 import { MyHomeworkPage } from "../../pages/panel/myHomework/myHomeworkPage";
+import { EventsPage } from "../../pages/events/EventsPage";
+import { EventsDetailPage } from "../../pages/eventsDetail/EventsDetailPage";
+import { MyEventsPage } from "../../pages/panel/myEvents/MyEventsPage";
 
 const PrivateRoute = () => {
   useLocation();
@@ -71,6 +74,8 @@ export const router = createBrowserRouter([
           { path: "/compare/:firstId/:secondId", element: <ComparePage /> },
           { path: "/aboutUs", element: <AboutUsPage /> },
           { path: "/contactUs", element: <ContactUsPage /> },
+          { path: "/events", element: <EventsPage /> },
+          { path: "/events/:id", element: <EventsDetailPage /> },
         ],
       },
       {
@@ -140,6 +145,10 @@ export const router = createBrowserRouter([
               {
                 path: "/panel/tickets/:ticketId",
                 element: <TicketDetailsPage />,
+              },
+              {
+                path: "/panel/myEvents",
+                element: <MyEventsPage />
               },
             ],
           },

@@ -16,7 +16,7 @@ import { removeItem } from "../../../../hooks/local-storage/index";
 import modalIcon from "../../../../assets/icons/authLayout/user-story-stroke-rounded (1) 1.svg";
 import { NavLink, useNavigate } from "react-router-dom";
 import { PanelAccountsModal } from "../../accounts/PanelAccountsModal";
-import { Mail } from "react-feather";
+import { Mail, Watch } from "react-feather";
 import { useTranslation } from "react-i18next";
 
 const PanelRight = () => {
@@ -123,6 +123,21 @@ const PanelRight = () => {
             >
               <Mail size={"20"} />
               {t("panelLayout.PanelNavigates.tickets")}
+            </NavLink>
+          </div>
+          <div className="flex items-center w-full h-11 rounded-4xl text-[15px]">
+            <NavLink
+              to="/panel/myEvents"
+              className={({ isPending }) =>
+                location.pathname.startsWith("/panel/myEvents")
+                  ? "w-full h-full rounded-4xl bg-(--color-primary) flex items-center gap-2 px-3 text-white transition-colors shadow-md"
+                  : isPending
+                    ? "w-full h-full rounded-4xl flex items-center gap-2 px-3"
+                    : "w-full h-full rounded-4xl flex items-center gap-2 px-3 transition-colors"
+              }
+            >
+              <Watch size={"20"} />
+              {t("رویداد های من")}
             </NavLink>
           </div>
         </div>

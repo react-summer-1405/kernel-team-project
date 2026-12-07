@@ -3,13 +3,14 @@ import { sendMessageToAi } from "../../../../../services/ai";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { getItem } from "../../../../../hooks/local-storage";
-import { MessageCircle, Mic, Send, Trash, X } from "react-feather";
+import { Mic, Send, Trash, X, Cpu } from "react-feather";
 import { useSelector } from "react-redux";
 import { useActions } from "../../../../../hooks/aiActions/useActions";
 import {
   createLiveSession,
   updateLiveContext,
 } from "../../../../../services/ai/Live";
+import { handleCompareCourses, handleNavigate, handleSearchCourses, handleSearchNews } from "./AiActions";
 
 const AiChat = () => {
   const token = getItem("token");
@@ -37,7 +38,7 @@ const AiChat = () => {
 
   const navigate = useNavigate();
 
-  const { executeAction } = useActions();
+  const { registerAction, executeAction } = useActions();
 
   const currentPageData = useSelector((state) => state.currentSlice);
 
@@ -59,23 +60,28 @@ const AiChat = () => {
       : null;
   }, [userInfo, token]);
 
-  const handleNavigate = ({ page }) => {
-    const isAuth = page.includes("auth");
-    const isPanel = page.includes("panel");
+  useEffect(() => {
+    return registerAction("searchCourses", handleSearchCourses);
+  }, [registerAction]);
 
-    if (isAuth && !token) {
-      navigate(`${page}`);
-      return true;
-    } else if (isPanel && token) {
-      navigate(`${page}`);
-      return true;
-    } else if (!isAuth && !isPanel) {
-      navigate(`${page}`);
-      return true;
-    }
+  useEffect(() => {
+    return registerAction("searchNews", handleSearchNews);
+  }, [registerAction]);
+  
+  const handleCompareCourseAction = (args) => handleCompareCourses(args, navigate)
+  useEffect(() => {
+    return registerAction("compareCourses", handleCompareCourseAction)
+  }, [registerAction, navigate])
 
-    return false;
-  };
+  const authRequiredActions = [
+    "courseReserve",
+    "courseLike",
+    "courseDislike",
+    "courseFavorite",
+    "newsLike",
+    "newsDislike",
+    "newsFavorite",
+  ];
 
   const { mutate, isPending, isError, error } = useMutation({
     mutationFn: ({
@@ -100,21 +106,23 @@ const AiChat = () => {
         const assistantMessage = response?.assistantMessage;
 
         let success = false;
+        let result = null;
 
         const args = JSON.parse(rwaArgs);
 
         try {
           if (name === "navigateToPage") {
-            success = handleNavigate(args);
+            success = handleNavigate(args, navigate, token);
           } else {
-            if (!token) {
+            if (authRequiredActions.includes(name) && !token) {
               throw new Error("ابتدا وارد حساب خود شوید");
             }
-            await executeAction(name, args);
+            result = await executeAction(name, args);
             success = true;
           }
         } catch (error) {
           console.log("انجام عملیت با شکست مواجه شد:", error);
+          result = { error: error.message };
         }
 
         setMessageHistory((prev) => {
@@ -139,6 +147,7 @@ const AiChat = () => {
             assistantMessage,
             toolCallId,
             success,
+            result,
           },
           currentPage: variables.currentPage,
           currentPageData: variables.currentPageData,
@@ -433,19 +442,20 @@ const AiChat = () => {
 
         if (data.type === "response.function_call_arguments.done") {
           let success = false;
+          let result = null;
           let message = "";
 
           try {
             const args = JSON.parse(data.arguments);
 
             if (data.name === "navigateToPage") {
-              success = handleNavigate(args);
+              success = handleNavigate(args, navigate, token);
             } else {
-              if (!token) {
+              if (authRequiredActions.includes(data.name) && !token) {
                 throw new Error("ابتدا وارد حساب خود شوید");
               }
 
-              await executeAction(data.name, args);
+              result = await executeAction(data.name, args);
               success = true;
             }
 
@@ -455,6 +465,7 @@ const AiChat = () => {
           } catch (error) {
             console.error("Voice action error:", error);
             message = error.message || "Action failed";
+            result = { error: error.message };
           }
 
           ws.send(
@@ -463,7 +474,7 @@ const AiChat = () => {
               item: {
                 type: "function_call_output",
                 call_id: data.call_id,
-                output: JSON.stringify({ success, message }),
+                output: JSON.stringify({ success, message, result }),
               },
             }),
           );
@@ -603,15 +614,19 @@ const AiChat = () => {
   if (!isOpen) {
     return (
       <button
+        title="چت با کیان"
         className="fixed bottom-5 left-5 z-50 p-3 rounded-full bg-blue-500 text-white cursor-pointer shadow-lg"
         onClick={() => setIsOpen(true)}
       >
-        <MessageCircle size={22} />
+        <Cpu size={22} />
       </button>
     );
   }
   return (
-    <div className="m-5 bg-[#e0e0e0] rounded-2xl absolute top-0 z-50 min-h-120 max-h-120 overflow-y-auto shadow-lg w-100">
+    <div
+      className="m-5 bg-[#e0e0e0] rounded-2xl absolute top-0 z-50 min-h-120 max-h-120 overflow-y-auto shadow-lg w-100"
+      dir="rtl"
+    >
       <p className="flex items-center justify-between gap-1 sticky top-0 bg-[#fefdffac] w-full p-2 rounded-b-2xl">
         <button
           title="حذف تاریخچه"
@@ -639,7 +654,7 @@ const AiChat = () => {
           text-(--color-danger) hover:text-white
           text-[15px] flex justify-between items-center gap-1
         "
-        onClick={handleClose}
+          onClick={handleClose}
         >
           بستن
           <X size={18} />
