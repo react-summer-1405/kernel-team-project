@@ -62,6 +62,8 @@ const EventDetailHeader = ({ eventData }) => {
         ? "درحال برگزاری"
         : "برگزار شده";
 
+  const isInPerson = eventData?.typeName === "حضوری";
+
   const { mutate, isPending } = useMutation({
     mutationFn: postRegister,
     onSuccess: () => {
@@ -221,6 +223,30 @@ const EventDetailHeader = ({ eventData }) => {
               <span>{eventData?.instructorName}</span>
               <p className="text-[#787878]">{t("مدرس")}</p>
             </div>
+
+            {isInPerson ? (
+              eventData?.address && (
+                <div className="flex items-center gap-2 py-2">
+                  <p className="text-[#787878]">{t("آدرس")}:</p>
+                  <span>{eventData.address}</span>
+                </div>
+              )
+            ) : (
+              eventData?.meetingLink && (
+                <div className="flex items-center gap-2 py-2">
+                  <p className="text-[#787878]">{t("لینک جلسه")}:</p>
+                  <a
+                    href={eventData.meetingLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    dir="ltr"
+                    className="text-blue-600 underline truncate"
+                  >
+                    {eventData.meetingLink}
+                  </a>
+                </div>
+              )
+            )}
           </div>
 
           <div className="flex items-center gap-2 py-2">
