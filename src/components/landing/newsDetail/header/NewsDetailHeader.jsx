@@ -22,7 +22,7 @@ import {
   clearCurrentContent,
   setCurrentContent,
 } from "../../../../hooks/redux/CurrentContentSlice";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { useActions } from "../../../../hooks/aiActions/useActions";
 
 export const NewsDetailHeader = ({ newsData }) => {
@@ -40,6 +40,10 @@ export const NewsDetailHeader = ({ newsData }) => {
 
   const queryClient = useQueryClient();
   const dispatch = useDispatch();
+
+  const userProfileCompletion = useSelector(
+    (state) => state.profileInfo?.userInfo?.profileCompletionPercentage,
+  );
 
   const { registerAction } = useActions();
   // giving the details to ai
@@ -108,6 +112,11 @@ export const NewsDetailHeader = ({ newsData }) => {
   }, [favoriteMutation, deleteFavoriteMutation]);
 
   const handleFavorite = useCallback(async () => {
+    if (userProfileCompletion < 80) {
+      toast.error(t("newsDetail.toast.profileIncomplete"));
+      return;
+    }
+
     if (deleteFavoriteMutation.isPending || favoriteMutation.isPending) {
       throw new Error("Favorite action is already pending");
     }
@@ -122,6 +131,8 @@ export const NewsDetailHeader = ({ newsData }) => {
     deleteFavoriteMutation,
     favoriteMutation,
     newsData?.id,
+    userProfileCompletion,
+    t,
   ]);
 
   // like
@@ -157,6 +168,11 @@ export const NewsDetailHeader = ({ newsData }) => {
   }, [addLikeMutation, deleteLikeMutation]);
 
   const handleLike = useCallback(async () => {
+    if (userProfileCompletion < 80) {
+      toast.error(t("newsDetail.toast.profileIncomplete"));
+      return;
+    }
+
     if (deleteLikeMutation.isPending || addLikeMutation.isPending) {
       throw new Error("Reserve action is already pending");
     }
@@ -172,6 +188,8 @@ export const NewsDetailHeader = ({ newsData }) => {
     newsData?.currentUserIsLike,
     newsData?.likeId,
     newsData?.id,
+    userProfileCompletion,
+    t,
   ]);
 
   // dislike
@@ -205,12 +223,23 @@ export const NewsDetailHeader = ({ newsData }) => {
   }, [addDislikeMutation]);
 
   const handleDisLike = useCallback(async () => {
+    if (userProfileCompletion < 80) {
+      toast.error(t("newsDetail.toast.profileIncomplete"));
+      return;
+    }
+
     if (!newsData?.currentUserIsDissLike) {
       await addDislikeMutation.mutateAsync(newsData?.id);
     } else {
       toast.error(t("newsDetail.toast.dislikeAlreadyActive"));
     }
-  }, [newsData?.currentUserIsDissLike, addDislikeMutation, newsData?.id, t]);
+  }, [
+    newsData?.currentUserIsDissLike,
+    addDislikeMutation,
+    newsData?.id,
+    userProfileCompletion,
+    t,
+  ]);
 
   useEffect(() => {
     const unregisterActions = [

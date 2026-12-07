@@ -21,7 +21,8 @@
     "dislikeAdded": "Your feedback was recorded",
     "dislikeRemoved": "Your dislike was removed",
     "favoriteAdded": "Added to your favorites",
-    "favoriteRemoved": "This course was removed from your favorites"
+    "favoriteRemoved": "This course was removed from your favorites",
+    "profileIncomplete": "You need to complete at least 80% of your profile to do this"
   },
   "modal": {
     "success": "The course was added to your reservations",

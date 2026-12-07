@@ -71,6 +71,10 @@ const EventDetailHeader = ({ eventData }) => {
   });
 
   const handleRegister = () => {
+    if (userInfo?.profileCompletionPercentage < 80) {
+    toast.error("برای ثبت نام باید حداقل ۸۰٪ پروفایل خود را تکمیل کنید");
+    return;
+  }
     const body = {
       userId: userInfo?.id,
       userName: `${userInfo?.fName} ${userInfo?.lName}`,

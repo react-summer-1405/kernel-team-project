@@ -12,7 +12,8 @@
     "favoriteRemoved": "This article was removed from your favorites",
     "likeAdded": "You liked this article",
     "likeRemoved": "Your like was removed",
-    "dislikeAdded": "Your feedback was recorded"
+    "dislikeAdded": "Your feedback was recorded",
+    "profileIncomplete": "You need to complete at least 80% of your profile to do this"
   },
   "content": {
     "rateSuccess": "Your rating was submitted successfully",
