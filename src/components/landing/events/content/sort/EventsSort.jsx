@@ -55,7 +55,7 @@ const EventsSort = ({coursesStyleType , setCoursesStyleType}) => {
                 <EventsSortRadio 
                     id={"courseSort1"} 
                     value={"beginDate"} 
-                    label={"نزدیک ترین"}
+                    label={t("events.sort.nearest")}
                     selected={radioSelected} 
                     setSelected={setRadioSelected}
                 />
@@ -63,7 +63,7 @@ const EventsSort = ({coursesStyleType , setCoursesStyleType}) => {
                 <EventsSortRadio 
                     id={"courseSort2"} 
                     value={"cost"} 
-                    label={"ارزان ترین"} 
+                    label={t("events.sort.cheapest")} 
                     selected={radioSelected} 
                     setSelected={setRadioSelected}
                 />
@@ -71,7 +71,7 @@ const EventsSort = ({coursesStyleType , setCoursesStyleType}) => {
                 <EventsSortRadio 
                     id={"courseSort3"} 
                     value={"capacity"} 
-                    label={"بیشترین ظرفیت"} 
+                    label={t("events.sort.capacity")} 
                     selected={radioSelected} 
                     setSelected={setRadioSelected}
                 />

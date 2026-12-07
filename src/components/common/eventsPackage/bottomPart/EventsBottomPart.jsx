@@ -50,7 +50,7 @@ const EventsBottomPart = ({ bottomProps, coursesStyleType }) => {
       <div className="w-full flex items-center gap-2 truncate">
         <User size={22} />
         {/* {t("newsPackage.views", { count: capacity ?? 0 })} */}
-        {capacity} ظرفیت رویداد
+        {t("events.capacity", { value: capacity })}
       </div>
 
       {/* calender */}

@@ -5,6 +5,7 @@ import { setEventCategory } from "../../../../../../hooks/redux/EventFilterSlice
 import { useQuery } from "@tanstack/react-query"
 import { getEvents } from "../../../../../../services/api/get-data/GetEvents"
 import { useTranslation } from "react-i18next"
+import { getTypeLabel } from "../../../../../common/eventsPackage/eventHelpers"
 
 const EventsCategoryFilter = () => {
 
@@ -55,7 +56,7 @@ const EventsCategoryFilter = () => {
             >
                 <option value="" className="text-(--color-body)"> {t("news.filter.select")} </option>
                 {categories.map((typeName) => ( 
-                    <option key={typeName} value={typeName}> {typeName} </option>
+                    <option key={typeName} value={typeName}> {getTypeLabel(t, typeName)} </option>
                 ))}
             </select>}
         </div>

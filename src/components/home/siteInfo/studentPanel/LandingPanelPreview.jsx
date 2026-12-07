@@ -2,7 +2,8 @@ import { useTranslation } from "react-i18next"
 import { useSelector } from "react-redux"
 import { getCurrentPicture } from "../../../../hooks/profile-picture/Index"
 import { getItem } from "../../../../hooks/local-storage/index"
-import { IR, GB } from "country-flag-icons/react/1x1"
+import { GB } from "country-flag-icons/react/1x1"
+import iranFlag from '../../../../assets/pictures/home/iran_flag.jpg'
 import academyLogo from "../../../../assets/icons/authLayout/authLogo.svg"
 import editIcon from "../../../../assets/icons/panel/pencil-edit-01-stroke-rounded 1.svg"
 import homeIconLight from "../../../../assets/icons/panel/home-svgrepo-comLight.svg"
@@ -144,7 +145,7 @@ const LandingPanelPreview = () => {
                                 <span className="w-9 h-9 rounded-full overflow-hidden block">
                                     {isFa ?
                                         <GB className="w-full h-full" /> :
-                                        <IR className="w-full h-full" />
+                                        <img src={iranFlag} alt="" className="w-full h-full object-cover" />
                                     }
                                 </span>
                             </div>

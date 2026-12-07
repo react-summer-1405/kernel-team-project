@@ -47,7 +47,7 @@ const EventsHeader = () => {
           src={star2Icon}
           className="floating-icon absolute  w-8 h-6 button-80 left-120"
         />
-        <h1>{t("رویداد های آکادمی")}</h1>
+        <h1>{t("events.header.title")}</h1>
       </div>
 
       <span className="md:w-130 w-fit m-auto text-[#787878] text-center md:text-xl text-sm transition-all">
@@ -62,7 +62,7 @@ const EventsHeader = () => {
         onClick={toTheCourseList}
         className="w-fit mx-auto my-2 text-sm text-center text-[#787878] md:block hidden  mb"
       >
-        {t("لیست رویداد ها")}
+        {t("events.header.list")}
         <img
           src={star1Icon}
           className="floating-icon absolute  w-5 h-4 left-130 "

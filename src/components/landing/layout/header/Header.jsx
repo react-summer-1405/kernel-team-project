@@ -37,7 +37,7 @@ const Header = () => {
                 <HeaderNavigates navigateTo={"/news"} note={t("header.news")}/>
 
                 {/* contact us */}
-                <HeaderNavigates navigateTo={"/events"} note={t("رویداد ها")}/>
+                <HeaderNavigates navigateTo={"/events"} note={t("header.events")}/>
             </div>
 
             <div className="lg:flex hidden items-center gap-5">

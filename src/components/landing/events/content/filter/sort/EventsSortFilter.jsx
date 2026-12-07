@@ -25,9 +25,9 @@ const EventsSortFilter = () => {
                 className="bg-(--color-squareFooter) dark:bg-(--color-squareFooter2) w-full md:h-12 h-8 rounded-2xl indent-5 mt-2 md:text-[15px] text-[12px]"
             >
                 <option value="" className="text-(--color-body)"> {t("news.filter.select")} </option>
-                <option value="beginDate"> نزدیک‌ترین </option>
-                <option value="cost"> ارزان‌ترین </option>
-                <option value="capacity"> بیشترین ظرفیت </option>
+                <option value="beginDate"> {t("events.sort.nearest")} </option>
+                <option value="cost"> {t("events.sort.cheapest")} </option>
+                <option value="capacity"> {t("events.sort.capacity")} </option>
             </select>
         </div>
     )

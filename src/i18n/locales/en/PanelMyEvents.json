@@ -1,0 +1,23 @@
+{
+    "textTop": "My events",
+    "empty": "No events to show",
+    "top": {
+        "text1": "Search events"
+    },
+    "content": {
+        "text1": "Event title",
+        "text2": "Instructor",
+        "text3": "Type",
+        "text4": "Date",
+        "text5": "Status"
+    },
+    "status": {
+        "upcoming": "Upcoming",
+        "live": "Live",
+        "finished": "Finished"
+    },
+    "view": "View event",
+    "loadingError": {
+        "text1": "Failed to load data"
+    }
+}
