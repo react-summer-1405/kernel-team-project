@@ -16,16 +16,16 @@ const PanelDashboard = () => {
   console.log(userIInfo?.id, userHasSeenTour);
 
   useEffect(() => {
-    if (
-      userIInfo?.id &&
-      userHasSeenTour != userIInfo?.id &&
-      userIInfo?.profileCompletionPercentage <= 80
-    ) {
-      setSteps(dashboardSteps);
-      setCurrentStep(0);
-      setIsOpen(true);
-      localStorage.setItem("userId", userIInfo?.id);
-    }
+      if (
+        userIInfo?.id &&
+        userHasSeenTour != userIInfo?.id &&
+        userIInfo?.profileCompletionPercentage <= 80
+      ) {
+        setSteps(dashboardSteps());
+        setCurrentStep(0);
+        setIsOpen(true);
+        localStorage.setItem("userId", userIInfo?.id);
+      }
   }, [userIInfo, userHasSeenTour]);
 
   return (

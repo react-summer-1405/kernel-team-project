@@ -111,10 +111,15 @@ const PanelMyReserveRow = ({reserve}) => {
 
             <div className={`w-full flex items-center gap-3 py-2 lg:py-0 lg:h-16 ${myReserveGrid}`} dir={i18n.dir()}>
 
-                <img
-                    src={image}
-                    className="w-16 h-16 lg:w-20 lg:h-14 shrink-0 rounded-lg object-cover bg-(--color-background2)"
-                />
+                {image ? (
+                    <img
+                        src={image}
+                        alt={courseName}
+                        className="w-16 h-16 lg:w-20 lg:h-14 shrink-0 rounded-lg object-cover bg-(--color-background2)"
+                    />
+                ) : (
+                    <div className="w-16 h-16 lg:w-20 lg:h-14 shrink-0 rounded-lg bg-(--color-background2)" />
+                )}
 
                 <div className="flex-1 min-w-0 flex flex-col gap-1 lg:contents">
 

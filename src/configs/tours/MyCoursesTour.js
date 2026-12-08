@@ -1,10 +1,12 @@
-export const myCoursesSteps = [
+import i18n from "../../i18n";
+
+export const myCoursesSteps = () => [
 	{
 		selector: ".all-of-my-courses-page",
-		content: "در این بخش شما میتونید لیستی از دوره هایی که خریداری کردید مشاهده کنید به همراه سرچ و فیلتر تاریخ."
-    },
-    {
+		content: i18n.t("tour.myCourses.page"),
+	},
+	{
 		selector: ".my-courses-list",
-		content: "در این لیست همونطور که گفتم شما به لیست دوره هایی که خریدید دسترسی دارید شما از طریق این لیست میتونید وضعیت پرداخت و همینطور صفحه جزییات اون دوره رو مشاهده کنید"
-    },
+		content: i18n.t("tour.myCourses.list"),
+	},
 ];

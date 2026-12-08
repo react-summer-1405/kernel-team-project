@@ -45,7 +45,7 @@ const PanelMyHomework = () => {
             <div className="my-homework w-full lg:p-4">
 
                 <PanelFilterBox title={t("PanelMyHomework.textTop")}>
-                    <div className="w-full lg:w-80">
+                    <div className="my-homework-search w-full lg:w-80">
                         <PanelSearchFilter label={t("PanelMyHomework.top.text1")} handleSearchValue={handleSearchValue} />
                     </div>
                 </PanelFilterBox>
@@ -82,7 +82,7 @@ const PanelMyHomework = () => {
                         )}
                     </div>
 
-                    <div className="flex justify-center">
+                    <div className="my-homework-pagination flex justify-center">
                         <ListsPagination key={searchValue} pageCount={pageCount} handlePageClick={handlePageClick} />
                     </div>
                 </div>

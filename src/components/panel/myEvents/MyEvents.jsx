@@ -51,7 +51,7 @@ const MyEvents = () => {
             <div className="my-events w-full lg:p-4">
 
                 <PanelFilterBox title={t("PanelMyEvents.textTop")}>
-                    <div className="w-full lg:w-80">
+                    <div className="my-events-search w-full lg:w-80">
                         <PanelSearchFilter label={t("PanelMyEvents.top.text1")} handleSearchValue={handleSearchValue} />
                     </div>
                 </PanelFilterBox>
@@ -89,7 +89,7 @@ const MyEvents = () => {
                         )}
                     </div>
 
-                    <div className="flex justify-center">
+                    <div className="my-events-pagination flex justify-center">
                         <ListsPagination key={searchValue} pageCount={pageCount} handlePageClick={handlePageClick} />
                     </div>
                 </div>

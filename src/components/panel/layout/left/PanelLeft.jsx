@@ -20,6 +20,8 @@ import { myCoursesSteps } from "../../../../configs/tours/MyCoursesTour";
 import { myReservesSteps } from "../../../../configs/tours/MyReservesTour";
 import { myFavoriteCorsesSteps } from "../../../../configs/tours/MyFavoriteCoursesTour";
 import { myFavoriteNewsSteps } from "../../../../configs/tours/MyFavoriteNewsTour";
+import { myEventsSteps } from "../../../../configs/tours/MyEventsTour";
+import { myHomeworkSteps } from "../../../../configs/tours/MyHomeworkTour";
 import {
   myProfileSteps,
   myProfileStepsComplete,
@@ -39,25 +41,29 @@ const PanelLeft = () => {
   const handleSteps = {
     currentLocation:
       location.pathname == "/panel/dashboard"
-        ? dashboardSteps
+        ? dashboardSteps()
         : location.pathname == "/panel/myCourses"
-          ? myCoursesSteps
+          ? myCoursesSteps()
           : location.pathname == "/panel/myReserveCourses"
-            ? myReservesSteps
+            ? myReservesSteps()
             : location.pathname == "/panel/myFavCourses"
-              ? myFavoriteCorsesSteps
+              ? myFavoriteCorsesSteps()
               : location.pathname == "/panel/myFavNews"
-                ? myFavoriteNewsSteps
+                ? myFavoriteNewsSteps()
                 : location.pathname == "/panel/profile/editProfile"
                   ? (userInfo?.profileCompletionPercentage >= 80
                     ? myProfileStepsComplete(navigate)
                     : myProfileSteps(navigate))
                   : location.pathname == "/panel/tickets"
-                    ? myTicketsSteps
+                    ? myTicketsSteps()
                     : location.pathname == "/panel/security"
-                      ? mySecuritySteps
-                      : undefined,
-  };
+                      ? mySecuritySteps()
+                      : location.pathname == "/panel/myEvents"
+                        ? myEventsSteps()
+                        : location.pathname == "/panel/myHomework"
+                          ? myHomeworkSteps()
+                          : undefined,
+};
 
   const { data, isPending, isError } = useQuery({
     queryKey: ["profileInfo"],
