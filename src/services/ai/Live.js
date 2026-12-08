@@ -8,12 +8,14 @@ export const createLiveSession = async ({
   currentPage,
   currentPageData,
   userProfileInfo,
+  language,
 }) => {
   const { data } = await axios.post(`${API_URL}/api/live/session`, {
     messageHistory,
     currentPage,
     currentPageData,
     userProfileInfo,
+    language,
     isAuthenticated: !!getItem("token"),
   });
 
@@ -25,14 +27,16 @@ export const updateLiveContext = async ({
   currentPage,
   currentPageData,
   userProfileInfo,
-  isAuthenticated
+  isAuthenticated,
+  language,
 }) => {
   const { data } = await axios.post(`${API_URL}/api/live/context`, {
     messageHistory,
     currentPage,
     currentPageData,
     userProfileInfo,
-    isAuthenticated
+    isAuthenticated,
+    language,
   });
 
   return data
