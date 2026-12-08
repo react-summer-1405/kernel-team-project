@@ -16,7 +16,7 @@ const EventsSearchFilter = () => {
         <div className="md:w-[90%] w-80 max-md:text-sm max-md:mt-2">
             <label htmlFor="searchBox" className="flex items-center gap-2">
                 <img src={searchIconLight} className="md:w-[11%] w-[5%]" />
-                {t("news.filter.search")}
+                {t("news.filter.search1")}
             </label>
             <input 
                 type="search" 
