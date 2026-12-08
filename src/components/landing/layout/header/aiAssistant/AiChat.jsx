@@ -12,10 +12,10 @@ import {
   updateLiveContext,
 } from "../../../../../services/ai/Live";
 
-// placeholder message shown while the AI is running an action.
-// It is flagged with `pending` (not matched by its text) so it works in any language.
-// The two legacy strings are for histories already saved in localStorage.
-const LEGACY_WORKING_TEXTS = ["درحال انجام درخواست شما", "در حال انجام درخواست شما"];
+const LEGACY_WORKING_TEXTS = [
+  "درحال انجام درخواست شما",
+  "در حال انجام درخواست شما",
+];
 const isWorkingMessage = (item) =>
   item?.pending === true || LEGACY_WORKING_TEXTS.includes(item?.content);
 
@@ -55,19 +55,19 @@ const AiChat = () => {
   const userInfo = useSelector((state) => state.profileInfo?.userInfo);
 
   const userProfileInfo = useMemo(() => {
-    token
-      ? {
-          firstName: userInfo?.fName,
-          lastName: userInfo?.lName,
-          userName: userInfo?.userName,
-          userAbout: userInfo?.userAbout,
-          twoStepVerificationStatus: userInfo?.twoStepAuth,
-          receiveMessageEventStatus: userInfo?.receiveMessageEvent,
-          gender: userInfo?.gender ? "Male" : "Female",
-          insertDate: userInfo?.insertDate,
-          profileCompletionPercentage: userInfo?.profileCompletionPercentage,
-        }
-      : null;
+    if (!token) return null;
+
+    return {
+      firstName: userInfo?.fName,
+      lastName: userInfo?.lName,
+      userName: userInfo?.userName,
+      userAbout: userInfo?.userAbout,
+      twoStepVerificationStatus: userInfo?.twoStepAuth,
+      receiveMessageEventStatus: userInfo?.receiveMessageEvent,
+      gender: userInfo?.gender ? "Male" : "Female",
+      insertDate: userInfo?.insertDate,
+      profileCompletionPercentage: userInfo?.profileCompletionPercentage,
+    };
   }, [userInfo, token]);
 
   const handleNavigate = ({ page }) => {
@@ -266,7 +266,14 @@ const AiChat = () => {
       .catch((error) => {
         console.error("Failed to update Live context:", error);
       });
-  }, [isVoiceChat, currentPage, currentPageData, userProfileInfo, token, i18n.language]);
+  }, [
+    isVoiceChat,
+    currentPage,
+    currentPageData,
+    userProfileInfo,
+    token,
+    i18n.language,
+  ]);
 
   // user voice
   const startMicrophone = async () => {
@@ -387,7 +394,9 @@ const AiChat = () => {
   const handleStartVoiceChat = async () => {
     try {
       const session = await liveSession.mutateAsync({
-        messageHistory: messageHistory.filter((item) => !isWorkingMessage(item)),
+        messageHistory: messageHistory.filter(
+          (item) => !isWorkingMessage(item),
+        ),
         currentPage,
         currentPageData,
         userProfileInfo,
@@ -631,11 +640,11 @@ const AiChat = () => {
     );
   }
   return (
-        <div
-          className={`m-5 bg-[#e0e0e0] rounded-2xl absolute top-0 ${isRtl ? "left-0" : "right-0"} z-50 min-h-120 max-h-120 overflow-y-auto shadow-lg w-100`}
-          dir={dir}
-        > 
-        <p className="flex items-center justify-between gap-1 sticky top-0 bg-[#fefdffac] w-full p-2 rounded-b-2xl">
+    <div
+      className={`m-5 bg-[#e0e0e0] rounded-2xl absolute top-0 ${isRtl ? "left-0" : "right-0"} z-50 min-h-120 max-h-120 overflow-y-auto shadow-lg w-100`}
+      dir={dir}
+    >
+      <p className="flex items-center justify-between gap-1 sticky top-0 bg-[#fefdffac] w-full p-2 rounded-b-2xl">
         <button
           title={t("aiChat.clearHistory")}
           disabled={!messageHistory}
@@ -662,7 +671,7 @@ const AiChat = () => {
           text-(--color-danger) hover:text-white
           text-[15px] flex justify-between items-center gap-1
         "
-        onClick={handleClose}
+          onClick={handleClose}
         >
           {t("aiChat.close")}
           <X size={18} />
@@ -686,7 +695,9 @@ const AiChat = () => {
               key={index}
             >
               <strong className="">
-                {item?.role === "user" ? t("aiChat.you") : t("aiChat.assistantName")}
+                {item?.role === "user"
+                  ? t("aiChat.you")
+                  : t("aiChat.assistantName")}
               </strong>
               {/* dir="auto": a Persian reply in the English UI (or the opposite) still reads correctly */}
               <span dir="auto" className="block">

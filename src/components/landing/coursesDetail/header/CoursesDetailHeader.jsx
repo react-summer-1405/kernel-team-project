@@ -183,7 +183,7 @@ export const CoursesDetailHeader = ({ coursesData }) => {
     }
 
     await reserveMutation.mutateAsync({ courseId });
-  }, [courseId, reserveMutation, userProfileCompletion, t]);
+  }, [courseId, reserveMutation, userProfileCompletion]);
 
   // ---------- like ----------
   const like = useToggleMutation({

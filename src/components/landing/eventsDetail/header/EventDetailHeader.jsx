@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import masterIcon from "../../../../assets/icons/news/quill-write-02-stroke-rounded 1.svg";
 
@@ -14,13 +14,18 @@ import {
   clearCurrentContent,
   setCurrentContent,
 } from "../../../../hooks/redux/CurrentContentSlice";
-import { getEventStatus, eventStatusBg, getTypeLabel } from "../../../common/eventsPackage/eventHelpers";
+import {
+  getEventStatus,
+  eventStatusBg,
+  getTypeLabel,
+} from "../../../common/eventsPackage/eventHelpers";
 import { postRegister } from "../../../../services/api/post-data/PostEvents";
 import { getItem } from "../../../../hooks/local-storage";
 import {
   getCheckRegistrations,
   getRegistrations,
 } from "../../../../services/api/get-data/GetEvents";
+import { useActions } from "../../../../hooks/aiActions/useActions";
 
 const EventDetailHeader = ({ eventData }) => {
   const { t, i18n } = useTranslation();
@@ -28,6 +33,8 @@ const EventDetailHeader = ({ eventData }) => {
 
   const token = getItem("token");
   const userInfo = useSelector((state) => state.profileInfo?.userInfo);
+
+  const { registerAction } = useActions();
 
   const handleDate = (date) => {
     if (!date) return "";
@@ -56,7 +63,7 @@ const EventDetailHeader = ({ eventData }) => {
 
   const isInPerson = eventData?.typeName === "حضوری";
 
-  const { mutate, isPending } = useMutation({
+  const { mutateAsync, isPending } = useMutation({
     mutationFn: postRegister,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["eventDetails"] });
@@ -66,7 +73,7 @@ const EventDetailHeader = ({ eventData }) => {
     },
   });
 
-  const handleRegister = () => {
+  const handleRegister = useCallback(async () => {
     if (userInfo?.profileCompletionPercentage < 80) {
       toast.error(t("events.toast.profileIncomplete"));
       return;
@@ -80,22 +87,27 @@ const EventDetailHeader = ({ eventData }) => {
       eventId: eventId,
     };
 
-    if (!token) return toast.error(t("events.toast.loginFirst"));
-    if (!userInfo)
-      return toast.error(t("events.toast.userInfoError"));
+    if (!token) {
+      toast.error(t("events.toast.loginFirst"))
+      throw new Error("events.toast.loginFirst")
+    }
+    if (!userInfo) {
+      toast.error(t("events.toast.userInfoError"))
+      throw new Error("events.toast.userInfoError")
+    };
 
-    mutate(body);
-  };
+    await mutateAsync(body);
+  },[userInfo, mutateAsync, eventId]);
 
   const registrations = useQuery({
     queryFn: () => getRegistrations(eventId),
-    queryKey: ["eventRegisters",eventId],
+    queryKey: ["eventRegisters", eventId],
   });
 
   const checkRegistrations = useQuery({
     queryFn: () => getCheckRegistrations(eventId, userInfo?.id),
-    queryKey: ["eventCheckRegisters",eventId,userInfo?.id],
-    enabled: (userInfo?.id && eventId) ? (true) : (false)
+    queryKey: ["eventCheckRegisters", eventId, userInfo?.id],
+    enabled: userInfo?.id && eventId ? true : false,
   });
 
   // giving the details to ai
@@ -103,22 +115,19 @@ const EventDetailHeader = ({ eventData }) => {
     if (eventData) {
       dispatch(
         setCurrentContent({
-          type: "course",
+          type: "event",
           id: eventId,
           data: {
             title: eventData.title,
-            teacherName: eventData.teacherName,
-            description: eventData.describe,
-            coursePrice: eventData.cost,
-            isLike: eventData.userIsLiked,
-            isDislike: eventData.userIsDissLike,
-            likeId: eventData.userLikedId,
-            dislikeId: eventData.userDissLikeId,
-            isUserFavorite: eventData.isUserFavorite,
-            userFavoriteId: eventData.userFavoriteId,
-            isCourseReserved: eventData.isCourseReseve,
-            reservedNote:
-              "user can't undo the reserve from course detail page. they can do that from myReserve page in panel",
+            instructorName: eventData.instructorName,
+            description: eventData.description,
+            type: eventData.typeName,
+            eventPrice: eventData.cost,
+            address: eventData.address,
+            addressNote: "If the event type is 'حضوری' look for the address",
+            isEventRegistered: !!checkRegistrations?.data?.length,
+            registeredNote:
+              "user can't undo the register from event detail page. they can do that from myEvents page in panel",
           },
         }),
       );
@@ -128,6 +137,14 @@ const EventDetailHeader = ({ eventData }) => {
       dispatch(clearCurrentContent());
     };
   }, [eventId, dispatch, eventData]);
+
+  // putting functions into action provider
+  useEffect(() => {
+    const unregisterActions = [registerAction("eventRegister", handleRegister)];
+
+    return () =>
+      unregisterActions.forEach((handleFunction) => handleFunction());
+  }, [registerAction, handleRegister]);
 
   return (
     <Fragment>
@@ -172,7 +189,9 @@ const EventDetailHeader = ({ eventData }) => {
           <div className="flex items-center gap-2 py-2">
             <img src={student} alt="" className="w-5 h-5 rounded-2xl" />
             <span>{registrations?.data?.length ?? 0}</span>
-            <p className="text-[#787878]">{t("events.detail.registeredCount")}</p>
+            <p className="text-[#787878]">
+              {t("events.detail.registeredCount")}
+            </p>
           </div>
 
           <div className="flex gap-2 py-3">
@@ -219,29 +238,31 @@ const EventDetailHeader = ({ eventData }) => {
               <p className="text-[#787878]">{t("events.detail.instructor")}</p>
             </div>
 
-            {isInPerson ? (
-              eventData?.address && (
-                <div className="flex items-center gap-2 py-2">
-                  <p className="text-[#787878]">{t("events.detail.address")}:</p>
-                  <span>{eventData.address}</span>
-                </div>
-              )
-            ) : (
-              eventData?.meetingLink && (
-                <div className="flex items-center gap-2 py-2">
-                  <p className="text-[#787878]">{t("events.detail.meetingLink")}:</p>
-                  <a
-                    href={eventData.meetingLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    dir="ltr"
-                    className="text-blue-600 underline truncate"
-                  >
-                    {eventData.meetingLink}
-                  </a>
-                </div>
-              )
-            )}
+            {isInPerson
+              ? eventData?.address && (
+                  <div className="flex items-center gap-2 py-2">
+                    <p className="text-[#787878]">
+                      {t("events.detail.address")}:
+                    </p>
+                    <span>{eventData.address}</span>
+                  </div>
+                )
+              : eventData?.meetingLink && (
+                  <div className="flex items-center gap-2 py-2">
+                    <p className="text-[#787878]">
+                      {t("events.detail.meetingLink")}:
+                    </p>
+                    <a
+                      href={eventData.meetingLink}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      dir="ltr"
+                      className="text-blue-600 underline truncate"
+                    >
+                      {eventData.meetingLink}
+                    </a>
+                  </div>
+                )}
           </div>
 
           <div className="flex items-center gap-2 py-2">
@@ -270,7 +291,9 @@ const EventDetailHeader = ({ eventData }) => {
 								disabled:opacity-50 disabled:cursor-not-allowed
 							"
             >
-              {checkRegistrations?.data?.length >= 1 ? t("events.detail.registered") : t("events.detail.register")}
+              {checkRegistrations?.data?.length >= 1
+                ? t("events.detail.registered")
+                : t("events.detail.register")}
             </button>
           </div>
         </div>
