@@ -55,7 +55,7 @@ const EventsHeader = () => {
           src={glassyIcon}
           className="floating-icon absolute  w-23 h-15 right-90 "
         />
-        {t("news.header.subtitle")}
+        {t("رویدادها و فرصت‌هایی برای یادگیری، کسب تجربه و تعامل بیشتر با دنیای برنامه‌نویسی رو در اختیار شما قرار می‌دیم.")}
       </span>
 
       <div
