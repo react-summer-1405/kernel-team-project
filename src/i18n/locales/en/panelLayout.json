@@ -23,7 +23,9 @@
         "InterestOfTheCourse": "Favorite courses",
         "ArticlesInterest": "Favorite articles",
         "profile": "Profile",
-        "tickets": "My tickets"
+        "tickets": "My tickets",
+        "MyHomework": "My homework",
+        "myEvents": "My events"
     },
     "modal": {
         "question": "Are you sure you want to log out?",
@@ -33,5 +35,6 @@
     "notFound": {
         "title":"We couldn't find the page you were looking for!",
         "textButton": "Home"
-    }
+    },
+    "pageGuide": "Page guide"
 }

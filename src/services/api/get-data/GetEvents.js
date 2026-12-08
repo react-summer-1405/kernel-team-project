@@ -8,6 +8,17 @@ const api = axios.create({
   headers: { "Content-Type": undefined },
 });
 
+const getAllRegistrations = async () => {
+  try {
+    const { data } = await api.get("/registrations");
+
+    return data;
+  } catch (error) {
+    if (error.response?.status === 404) return [];
+    throw error;
+  }
+};
+
 export const getEvents = async () => {
   const response = await api.get("/events");
 
@@ -22,34 +33,41 @@ export const getEventsDetails = async (id) => {
 
 // event's registers
 export const getRegistrations = async (eventId) => {
-  const response = await api.get(`/registrations?eventId=${eventId}`);
+  const registrations = await getAllRegistrations();
 
-  return response.data;
+  return registrations.filter(
+    (item) => String(item.eventId) === String(eventId),
+  );
 };
 
 export const getCheckRegistrations = async (eventId, userId) => {
-  const response = await api.get(
-    `/registrations?eventId=${eventId}&userId=${userId}`,
-  );
+  const registrations = await getAllRegistrations();
 
-  return response.data;
+  return registrations.filter(
+    (item) =>
+      String(item.eventId) === String(eventId) &&
+      String(item.userId) === String(userId),
+  );
 };
 
 // my events
 export const getMyRegistrations = async (userId) => {
-  const { data: response } = await api.get(
-    `/registrations?userId=${userId}&isRegistered=true`,
+  const [allRegistrations, { data: events }] = await Promise.all([
+    getAllRegistrations(),
+    api.get("/events"),
+  ]);
+
+  const registrations = allRegistrations.filter(
+    (item) => String(item.userId) === String(userId),
   );
 
-  const events = await Promise.all(
-    response.map(async (registrations) => {
-      const { data } = await api.get(`/events/${registrations.eventId}`);
+  return registrations
+    .map((registration) => {
+      const event = events.find(
+        (item) => String(item.id) === String(registration.eventId),
+      );
 
-      const eventsWithRegisterId = {data: data, registrationsId: registrations.id}
-
-      return eventsWithRegisterId;
-    }),
-  );
-
-  return events;
+      return event ? { data: event, registrations: registration } : null;
+    })
+    .filter(Boolean);
 };

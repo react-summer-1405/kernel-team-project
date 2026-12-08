@@ -12,7 +12,8 @@
     "favoriteRemoved": "این خبر از لیست علاقه‌مندی‌های شما حذف شد",
     "likeAdded": "این خبر را پسندیدی",
     "likeRemoved": "لایک شما حذف شد",
-    "dislikeAdded": "نظرت ثبت شد"
+    "dislikeAdded": "نظرت ثبت شد",
+    "profileIncomplete": "برای انجام این کار باید حداقل ۸۰٪ پروفایل خود را تکمیل کنید"
   },
   "content": {
     "rateSuccess": "امتیاز شما با موفقیت ثبت شد",

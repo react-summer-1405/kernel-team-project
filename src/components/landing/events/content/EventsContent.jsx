@@ -4,9 +4,13 @@ import { EventsSort } from "./sort/EventsSort";
 import { EventsPagination } from "./pagination/EventsPagination";
 import { EventsFilter } from "./filter/EventsFilter";
 import { useTranslation } from "react-i18next";
+import { useDispatch } from "react-redux";
+import { resetEventFilters } from "../../../../hooks/redux/EventFilterSlice";
 
 const EventsContent = () => {
   const { i18n } = useTranslation();
+
+  const dispatch = useDispatch();
 
   const [coursesStyleType, setCoursesStyleType] = useState(false);
 
@@ -27,6 +31,12 @@ const EventsContent = () => {
       media.removeEventListener("change", handleResponsive);
     };
   }, [coursesStyleType]);
+
+  useEffect(() => {
+    return () => {
+      dispatch(resetEventFilters());
+    };
+  }, [dispatch]);
 
   return (
     <div

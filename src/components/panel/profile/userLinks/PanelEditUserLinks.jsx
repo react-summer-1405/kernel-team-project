@@ -5,7 +5,7 @@ import { PanelUserLinkField } from "./fields/PanelUserLinkField"
 import { useSelector } from "react-redux"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { editProfileInfo } from "../../../../services/api/put-data/editProfile"
-import { Fragment, useEffect } from "react"
+import { useEffect } from "react"
 import toast from "react-hot-toast"
 import * as Yup from "yup"
 import { useNavigate } from "react-router-dom"
@@ -57,7 +57,7 @@ const PanelEditUserLinks = () => {
     })
 
     return (
-        <Fragment dir={i18n.dir()}>
+        <div dir={i18n.dir()}>
             {userInfo && <Formik
                 initialValues={{
                     myTelegram: userInfo?.telegramLink, 
@@ -96,7 +96,7 @@ const PanelEditUserLinks = () => {
                     </button>
                 </Form>
             </Formik>}
-        </Fragment>
+        </div>
         
     )
 }

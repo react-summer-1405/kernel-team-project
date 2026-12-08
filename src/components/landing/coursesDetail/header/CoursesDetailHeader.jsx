@@ -27,7 +27,7 @@ import student from "../../../../assets/icons/courseDetail/students-stroke-round
 import defaultCourseImage from "../../../../assets/pictures/home/images.jpg";
 
 import { CourseReserveModal } from "./modal/CourseReserveModal";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import {
   clearCurrentContent,
   setCurrentContent,
@@ -111,6 +111,10 @@ export const CoursesDetailHeader = ({ coursesData }) => {
   const queryClient = useQueryClient();
   const dispatch = useDispatch();
 
+  const userProfileCompletion = useSelector(
+    (state) => state.profileInfo?.userInfo?.profileCompletionPercentage,
+  );
+
   const courseId = coursesData?.courseId;
 
   const { registerAction } = useActions();
@@ -169,12 +173,17 @@ export const CoursesDetailHeader = ({ coursesData }) => {
   });
 
   const handleReserve = useCallback(async () => {
+    if (userProfileCompletion < 80) {
+      toast.error(t("coursesDetail.toast.profileIncomplete"));
+      return;
+    }
+
     if (reserveMutation.isPending) {
       throw new Error("Reserve action is already pending");
     }
 
     await reserveMutation.mutateAsync({ courseId });
-  }, [courseId, reserveMutation]);
+  }, [courseId, reserveMutation, userProfileCompletion, t]);
 
   // ---------- like ----------
   const like = useToggleMutation({
@@ -188,6 +197,11 @@ export const CoursesDetailHeader = ({ coursesData }) => {
   });
 
   const handleLike = useCallback(async () => {
+    if (userProfileCompletion < 80) {
+      toast.error(t("coursesDetail.toast.profileIncomplete"));
+      return;
+    }
+
     if (like.isPending) {
       throw new Error("Like action is already pending");
     }
@@ -197,7 +211,14 @@ export const CoursesDetailHeader = ({ coursesData }) => {
     } else {
       await like.add.mutateAsync(courseId);
     }
-  }, [like, coursesData?.userIsLiked, coursesData?.userLikedId, courseId]);
+  }, [
+    like,
+    coursesData?.userIsLiked,
+    coursesData?.userLikedId,
+    courseId,
+    userProfileCompletion,
+    t,
+  ]);
 
   // ---------- dislike ----------
   const dislike = useToggleMutation({
@@ -217,6 +238,11 @@ export const CoursesDetailHeader = ({ coursesData }) => {
   });
 
   const handleDisLike = useCallback(async () => {
+    if (userProfileCompletion < 80) {
+      toast.error(t("coursesDetail.toast.profileIncomplete"));
+      return;
+    }
+
     if (dislike.isPending) {
       throw new Error("Dislike action is already pending");
     }
@@ -231,6 +257,8 @@ export const CoursesDetailHeader = ({ coursesData }) => {
     coursesData?.userIsDissLike,
     coursesData?.userDissLikeId,
     courseId,
+    userProfileCompletion,
+    t,
   ]);
 
   // ---------- favorite ----------
@@ -247,6 +275,11 @@ export const CoursesDetailHeader = ({ coursesData }) => {
   });
 
   const handleFavorite = useCallback(async () => {
+    if (userProfileCompletion < 80) {
+      toast.error(t("coursesDetail.toast.profileIncomplete"));
+      return;
+    }
+
     if (favorite.isPending) {
       throw new Error("Favorite action is already pending");
     }
@@ -261,6 +294,8 @@ export const CoursesDetailHeader = ({ coursesData }) => {
     coursesData?.userFavorite,
     coursesData?.userFavoriteId,
     courseId,
+    userProfileCompletion,
+    t,
   ]);
 
   // putting functions into action provider

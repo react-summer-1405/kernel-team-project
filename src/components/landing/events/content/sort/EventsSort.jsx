@@ -5,26 +5,22 @@ import colActiveIcon from "../../../../../assets/icons/courses/view-rows-line-sv
 import cancelIcon from "../../../../../assets/icons/courses/cancel-01-stroke-rounded 1.svg"
 import searchIconLight from "../../../../../assets/icons/courses/filter/search-01-stroke-rounded 1.svg"
 import { EventsSortRadio } from "./sortRadios/EventsSortRadio"
-import { useEffect, useState } from "react"
-import { useDispatch } from "react-redux"
-import { setSortType } from "../../../../../hooks/redux/CourseSortSlice"
-import { setSearchValue } from "../../../../../hooks/redux/CourseFilterSlice"
+import { useState } from "react"
+import { useDispatch, useSelector } from "react-redux"
+import { setEventSort, setEventSearch } from "../../../../../hooks/redux/EventFilterSlice"
 import { useTranslation } from "react-i18next"
 
 const EventsSort = ({coursesStyleType , setCoursesStyleType}) => {
 
     const { t } = useTranslation()
 
-    const [radioSelected, setRadioSelected] = useState("")
-
     const [searchIsActive, setSearchIsActive] = useState(false)
 
     const dispatch = useDispatch()
 
-    useEffect(() => {
-        dispatch(setSortType(radioSelected))
-    }, [radioSelected , dispatch])
-    
+    const { sortType: radioSelected, searchValue } = useSelector((state) => state.eventFilter)
+
+    const setRadioSelected = (value) => dispatch(setEventSort(value))
 
     return (
         <div className="w-max h-fit md:flex max-md:[&>*:not(.keep-visible)]:hidden justify-center items-center gap-5">
@@ -58,24 +54,24 @@ const EventsSort = ({coursesStyleType , setCoursesStyleType}) => {
 
                 <EventsSortRadio 
                     id={"courseSort1"} 
-                    value={"currentView"} 
-                    label={t("news.sort.mostViewed")}
+                    value={"beginDate"} 
+                    label={t("events.sort.nearest")}
                     selected={radioSelected} 
                     setSelected={setRadioSelected}
                 />
 
                 <EventsSortRadio 
                     id={"courseSort2"} 
-                    value={"currentLikeCount"} 
-                    label={t("news.sort.mostLiked")} 
+                    value={"cost"} 
+                    label={t("events.sort.cheapest")} 
                     selected={radioSelected} 
                     setSelected={setRadioSelected}
                 />
 
                 <EventsSortRadio 
                     id={"courseSort3"} 
-                    value={"newsRate"} 
-                    label={t("news.sort.topRated")} 
+                    value={"capacity"} 
+                    label={t("events.sort.capacity")} 
                     selected={radioSelected} 
                     setSelected={setRadioSelected}
                 />
@@ -101,8 +97,9 @@ const EventsSort = ({coursesStyleType , setCoursesStyleType}) => {
                 <input 
                     type="search" 
                     name="searchQuery" 
-                    id="searchBox" 
-                    onChange={(e) => dispatch(setSearchValue(e.target.value))}
+                    id="searchBoxMobile" 
+                    value={searchValue}
+                    onChange={(e) => dispatch(setEventSearch(e.target.value))}
                     placeholder={t("news.sort.searchPlaceholder")}
                     className={`
                         bg-(--color-background2) dark:bg-(--color-squareFooter2) transition-all

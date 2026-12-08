@@ -1,7 +1,9 @@
 import { useTour } from "@reactour/tour";
 import { HelpCircle } from "react-feather";
+import { useTranslation } from "react-i18next";
 
 const PageTour = ({ steps }) => {
+  const { t } = useTranslation();
   const { setSteps, setCurrentStep, setIsOpen } = useTour();
 
   const handleTour = () => {
@@ -22,7 +24,7 @@ const PageTour = ({ steps }) => {
 				bg-(image:--dark-icon) bg-center bg-size-[50%] bg-no-repeat
 				dark:bg-(image:--light-icon)
 		`}
-      title="راهنمای صفحه"
+      title={t("panelLayout.pageGuide")}
       onClick={handleTour}
     >
 			<HelpCircle />

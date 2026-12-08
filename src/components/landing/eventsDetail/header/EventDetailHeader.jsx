@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
-import { Fragment, useCallback, useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import masterIcon from "../../../../assets/icons/news/quill-write-02-stroke-rounded 1.svg";
 
@@ -14,7 +14,7 @@ import {
   clearCurrentContent,
   setCurrentContent,
 } from "../../../../hooks/redux/CurrentContentSlice";
-import { useActions } from "../../../../hooks/aiActions/useActions";
+import { getEventStatus, eventStatusBg, getTypeLabel } from "../../../common/eventsPackage/eventHelpers";
 import { postRegister } from "../../../../services/api/post-data/PostEvents";
 import { getItem } from "../../../../hooks/local-storage";
 import {
@@ -52,25 +52,26 @@ const EventDetailHeader = ({ eventData }) => {
   const now = new Date();
   now.setHours(0, 0, 0, 0);
 
-  const startDate = new Date(eventData?.beginDate);
-  startDate.setHours(0, 0, 0, 0);
+  const eventStatus = getEventStatus(eventData?.beginDate);
 
-  const eventStatus =
-    now < startDate
-      ? "پیش رو"
-      : now?.getTime() === startDate?.getTime()
-        ? "درحال برگزاری"
-        : "برگزار شده";
+  const isInPerson = eventData?.typeName === "حضوری";
 
   const { mutate, isPending } = useMutation({
     mutationFn: postRegister,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["eventDetails","eventRegisters","eventCheckRegisters"] });
-      toast.success("ثبت نام شدید");
+      queryClient.invalidateQueries({ queryKey: ["eventDetails"] });
+      queryClient.invalidateQueries({ queryKey: ["eventRegisters"] });
+      queryClient.invalidateQueries({ queryKey: ["eventCheckRegisters"] });
+      toast.success(t("events.toast.registered"));
     },
   });
 
   const handleRegister = () => {
+    if (userInfo?.profileCompletionPercentage < 80) {
+      toast.error(t("events.toast.profileIncomplete"));
+      return;
+    }
+
     const body = {
       userId: userInfo?.id,
       userName: `${userInfo?.fName} ${userInfo?.lName}`,
@@ -79,9 +80,9 @@ const EventDetailHeader = ({ eventData }) => {
       eventId: eventId,
     };
 
-    if (!token) return toast.error("ابتدا لاگین کنید");
+    if (!token) return toast.error(t("events.toast.loginFirst"));
     if (!userInfo)
-      return toast.error("مشکلی در دریافت اطلاعات حساب شما بوجود آمده است");
+      return toast.error(t("events.toast.userInfoError"));
 
     mutate(body);
   };
@@ -149,7 +150,7 @@ const EventDetailHeader = ({ eventData }) => {
           dir={i18n.dir()}
           className="relative w-full lg:w-160 border-4 border-gray-200 rounded-3xl p-5 flex flex-col gap-1"
         >
-          {eventStatus === "درحال برگزاری" && (
+          {eventStatus === "live" && (
             <div
               className="
 								h-fit w-fit px-2.5 py-0.5
@@ -171,27 +172,27 @@ const EventDetailHeader = ({ eventData }) => {
           <div className="flex items-center gap-2 py-2">
             <img src={student} alt="" className="w-5 h-5 rounded-2xl" />
             <span>{registrations?.data?.length ?? 0}</span>
-            <p className="text-[#787878]">{t("نفر  ثبت نام کردند")}</p>
+            <p className="text-[#787878]">{t("events.detail.registeredCount")}</p>
           </div>
 
           <div className="flex gap-2 py-3">
             <div
               className={`
                 px-2.5 py-1 truncate max-w-40
-                ${eventStatus === "درحال برگزاری" ? `bg-(--color-primary)` : eventStatus === "پیش رو" ? "bg-(--color-accountStatus)" : "bg-(--color-body2)"}
+                ${eventStatusBg[eventStatus]}
                 rounded-4xl shadow-[0_6px_3px_#6B6B6B1A]
               `}
             >
-              {eventData?.typeName}
+              {getTypeLabel(t, eventData?.typeName)}
             </div>
             <div
               className={`
                 px-2.5 py-1 truncate max-w-30
-                ${eventStatus === "درحال برگزاری" ? `bg-(--color-primary)` : eventStatus === "پیش رو" ? "bg-(--color-accountStatus)" : "bg-(--color-body2)"}
+                ${eventStatusBg[eventStatus]}
                 rounded-4xl shadow-[0_6px_3px_#6B6B6B1A]
               `}
             >
-              {eventStatus}
+              {t(`events.status.${eventStatus}`)}
             </div>
           </div>
 
@@ -215,13 +216,37 @@ const EventDetailHeader = ({ eventData }) => {
                 className="w-5 h-5 rounded-2xl"
               />
               <span>{eventData?.instructorName}</span>
-              <p className="text-[#787878]">{t("مدرس")}</p>
+              <p className="text-[#787878]">{t("events.detail.instructor")}</p>
             </div>
+
+            {isInPerson ? (
+              eventData?.address && (
+                <div className="flex items-center gap-2 py-2">
+                  <p className="text-[#787878]">{t("events.detail.address")}:</p>
+                  <span>{eventData.address}</span>
+                </div>
+              )
+            ) : (
+              eventData?.meetingLink && (
+                <div className="flex items-center gap-2 py-2">
+                  <p className="text-[#787878]">{t("events.detail.meetingLink")}:</p>
+                  <a
+                    href={eventData.meetingLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    dir="ltr"
+                    className="text-blue-600 underline truncate"
+                  >
+                    {eventData.meetingLink}
+                  </a>
+                </div>
+              )
+            )}
           </div>
 
           <div className="flex items-center gap-2 py-2">
             <span className="text-2xl">
-              {eventData?.cost > 0 ? eventData?.cost : "رایگان"}
+              {eventData?.cost > 0 ? eventData?.cost : t("events.free")}
             </span>
             <h2 className="text-blue-600 text-sm font-bold">
               {eventData?.cost > 0 && t("coursePackage.currency")}
@@ -234,7 +259,7 @@ const EventDetailHeader = ({ eventData }) => {
               onClick={handleRegister}
               disabled={
                 isPending ||
-                !!checkRegistrations.data ||
+                checkRegistrations.data?.length > 0 ||
                 checkRegistrations.isPending
               }
               className="
@@ -245,7 +270,7 @@ const EventDetailHeader = ({ eventData }) => {
 								disabled:opacity-50 disabled:cursor-not-allowed
 							"
             >
-              {checkRegistrations?.data?.length >= 1 ? t("ثبت نام کردید") : t("ثبت نام کنید")}
+              {checkRegistrations?.data?.length >= 1 ? t("events.detail.registered") : t("events.detail.register")}
             </button>
           </div>
         </div>

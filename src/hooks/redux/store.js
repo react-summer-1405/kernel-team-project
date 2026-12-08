@@ -9,6 +9,7 @@ import dashboardPaginationSlice from "./DashboardPaginationSlice";
 import profileIInfoSlice from "./ProfileInfoSlice";
 import currentSlice from "./CurrentContentSlice";
 import compareSlice from "./CompareSlice";
+import eventFilterSlice  from './EventFilterSlice'
 
 export const store = configureStore({
     reducer: {
@@ -20,6 +21,7 @@ export const store = configureStore({
         dashboardPagination: dashboardPaginationSlice,
         profileInfo: profileIInfoSlice,
         currentSlice: currentSlice,
-        compare: compareSlice
+        compare: compareSlice,
+        eventFilter: eventFilterSlice
     }
 });

@@ -8,6 +8,19 @@ import { useTranslation } from "react-i18next";
 import { EventsPackage } from "../../../../common/eventsPackage/EventsPackage";
 import { getEvents } from "../../../../../services/api/get-data/GetEvents";
 
+
+  const toDayStart = (value) => {
+    if (!value) return null;
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) return null;
+
+    date.setHours(0, 0, 0, 0);
+
+    return date.getTime();
+  };
+
 const EventsList = ({ coursesStyleType }) => {
   const { t } = useTranslation();
 
@@ -17,9 +30,16 @@ const EventsList = ({ coursesStyleType }) => {
 
   const pageNumber = useSelector((state) => state.pagination.pageNumber);
 
-  const eventFilter = useSelector((state) => state.courseFilter);
+  const searchValue = useSelector((state) => state.eventFilter.searchValue);
 
-  const newsSort = useSelector((state) => state.courseSort?.sortType);
+  const categoryValue = useSelector((state) => state.eventFilter.categoryValue);
+
+  const fromDate = useSelector((state) => state.eventFilter.fromDate);
+
+  const toDate = useSelector((state) => state.eventFilter.toDate);
+
+
+  const sortType = useSelector((state) => state.eventFilter?.sortType);
 
   const { data, isPending, isError } = useQuery({
     queryKey: ["events"],
@@ -27,29 +47,62 @@ const EventsList = ({ coursesStyleType }) => {
   });
 
   useEffect(() => {
-    if (isError) return toast.error(t("comments.genericError"));
-    console.log(data, isPending, isError, eventFilter?.categoryValue);
-  }, [isPending, isError, data, eventFilter, t]);
+    if (isError) toast.error(t("comments.genericError"));
+  }, [isError, t]);
 
-  useEffect(() => {
-    dispatch(setTotalPages(Math.ceil(data?.totalCount / RowsOfPage)));
-  }, [pageNumber, RowsOfPage, data, dispatch]);
 
   const handlePublished = data?.filter((thisEvent) => thisEvent.isPublished && thisEvent)
 
+
+  const handleSearch = handlePublished?.filter((thisEvent) =>
+  thisEvent.title?.toLowerCase().includes(searchValue.trim().toLowerCase())
+)
+
+  const handleCategory = handleSearch?.filter((thisEvent) =>
+    categoryValue === "" ? true : thisEvent.typeName === categoryValue
+  )
+
+  const handleDate = handleCategory?.filter((thisEvent) =>{
+    const from = toDayStart(fromDate)
+    const to = toDayStart(toDate)
+    const begin = toDayStart(thisEvent.beginDate)
+
+    if (!from && !to) return true
+    if (begin === null) return false
+    if (from && begin < from) return false
+    if (to && begin > to) return false
+
+    return true
+  }) 
+
   const handleSort = useMemo(() => {
-    const list = handlePublished ?? [];
+    const list = handleDate ?? [];
 
-    if (newsSort === "") return list;
+    if (sortType === "beginDate") {
+      return [...list].sort((a, b) => new Date(a.beginDate) - new Date(b.beginDate));
+    }
 
-    return [...list].sort((newsA, newsB) => {
-      if (newsSort === "newsRate") {
-        return newsB.newsRate?.avg - newsA.newsRate?.avg;
-      } else if (newsSort !== "") {
-        return newsB[newsSort] - newsA[newsSort];
-      }
-    });
-  }, [handlePublished, newsSort]);
+    if (sortType === "cost") {
+      return [...list].sort((a, b) => Number(a.cost) - Number(b.cost));
+    }
+
+    if (sortType === "capacity") {
+      return [...list].sort((a, b) => Number(b.capacity) - Number(a.capacity));
+    }
+
+    return list;
+  }, [handleDate, sortType]);
+
+  const totalPages = Math.ceil(handleSort.length / RowsOfPage);
+
+  useEffect(() => {
+    dispatch(setTotalPages(totalPages));
+  }, [totalPages, dispatch]);
+
+  const pageEvents = handleSort.slice(
+    (pageNumber - 1) * RowsOfPage,
+    pageNumber * RowsOfPage
+  );
 
   return (
     <Fragment>
@@ -62,7 +115,7 @@ const EventsList = ({ coursesStyleType }) => {
           justify-center items-center
         `}
       >
-        {handleSort?.map((news) => (
+        {pageEvents.map((news) => (
           <EventsPackage
             key={news?.id}
             newsDetail={news}

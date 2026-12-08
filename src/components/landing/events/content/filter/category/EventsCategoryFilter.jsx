@@ -1,9 +1,11 @@
 import catIcon from "../../../../../../assets/icons/courses/filter/cells-stroke-rounded 1.svg"
-import { useDispatch } from "react-redux"
-import { setCategoryValue } from "../../../../../../hooks/redux/CourseFilterSlice"
+import { useMemo } from "react"
+import { useDispatch, useSelector } from "react-redux"
+import { setEventCategory } from "../../../../../../hooks/redux/EventFilterSlice"
 import { useQuery } from "@tanstack/react-query"
-import { getNewsCategoryList } from "../../../../../../services/api/get-data/GetNews"
+import { getEvents } from "../../../../../../services/api/get-data/GetEvents"
 import { useTranslation } from "react-i18next"
+import { getTypeLabel } from "../../../../../common/eventsPackage/eventHelpers"
 
 const EventsCategoryFilter = () => {
 
@@ -11,10 +13,22 @@ const EventsCategoryFilter = () => {
 
     const dispatch = useDispatch()
 
-    const newsCategoryList = useQuery({
-        queryFn: getNewsCategoryList,
-        queryKey: ["newsCategoryList"]
+    const categoryValue = useSelector((state) => state.eventFilter.categoryValue)
+
+    const events = useQuery({
+        queryFn: getEvents,
+        queryKey: ["events"]
     })
+
+    const categories = useMemo(() => {
+        const list = Array.isArray(events.data) ? events.data : []
+
+        return [...new Set(
+            list
+                .filter((event) => event?.isPublished && event?.typeName)
+                .map((event) => event.typeName)
+        )]
+    }, [events.data])
 
     return (
         <div className="md:w-[90%] w-80 max-md:text-sm">
@@ -23,15 +37,16 @@ const EventsCategoryFilter = () => {
                 {t("news.filter.category")}
             </label>
 
-            {newsCategoryList.isPending ? 
+            {events.isPending ? 
             <div className="w-6 h-6 rounded-full border-b-2 animate-spin"></div> :
-            newsCategoryList.isError ?
-            <div className="text-(--color-danger)">{t("news.errors.category")} {newsCategoryList.error?.message}</div> :
+            events.isError ?
+            <div className="text-(--color-danger)">{t("news.errors.category")} {events.error?.message}</div> :
 
             <select 
                 name="category" 
                 id="courseCategory" 
-                onChange={(e) => dispatch(setCategoryValue(e.target.value))}
+                value={categoryValue}
+                onChange={(e) => dispatch(setEventCategory(e.target.value))}
                 className="
                     bg-(--color-squareFooter) dark:bg-(--color-squareFooter2) 
                     w-full md:h-12 h-8 
@@ -40,8 +55,8 @@ const EventsCategoryFilter = () => {
                 "
             >
                 <option value="" className="text-(--color-body)"> {t("news.filter.select")} </option>
-                {newsCategoryList?.data?.map((item) => ( 
-                    <option key={item?.id} value={item?.id}> {item?.categoryName} </option>
+                {categories.map((typeName) => ( 
+                    <option key={typeName} value={typeName}> {getTypeLabel(t, typeName)} </option>
                 ))}
             </select>}
         </div>

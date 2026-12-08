@@ -137,7 +137,7 @@ const PanelRight = () => {
               }
             >
               <Watch size={"20"} />
-              {t("رویداد های من")}
+              {t("panelLayout.PanelNavigates.myEvents")}
             </NavLink>
           </div>
         </div>

@@ -1,14 +1,16 @@
-export const mySecuritySteps = [
+import i18n from "../../i18n";
+
+export const mySecuritySteps = () => [
 	{
 		selector: ".panel-security-page",
-		content: "و در نهایت (بسه دیگه) در این صفحه شما میتونید یسری تغییرات در مورد بخش های امنیتی حسابتون داشته باشید."
-    },
+		content: i18n.t("tour.security.page"),
+	},
 	{
 		selector: ".panel-change-pass",
-		content: "شما با استفاده از این فیلد ها میتونید رمز عبورتون رو تغییر بدید. فقط کافیه که رمزعبور فعلیتون و بعدش رمز جدیدی که مد نظرتونه رو وارد کنید."
+		content: i18n.t("tour.security.changePass"),
 	},
 	{
 		selector: ".panel-two-step-setting",
-		content: "این بخش هم مربوط به اضافه کردن ورود دو مرحله ای به حسابتون جهت امنیت بیشتره. برای فعال کردنش فقط کافیه ایمیلتون لینک یک حساب تلگرام و در نهایت زدن تیک تمایلتون  به فعال کردن ورود دو مرحله ای."
+		content: i18n.t("tour.security.twoStep"),
 	},
 ];

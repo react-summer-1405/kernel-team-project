@@ -1,10 +1,12 @@
-export const myFavoriteCorsesSteps = [
+import i18n from "../../i18n";
+
+export const myFavoriteCorsesSteps = () => [
 	{
 		selector: ".my-fav-curses-page",
-		content: "در این بخش شما میتونید لیستی از دوره هایی که به علاقه مندی هاتون اضافه کردید مشاهده کنید به همراه سرچ و فیلتر تاریخ."
-    },
-    {
+		content: i18n.t("tour.favCourses.page"),
+	},
+	{
 		selector: ".my-fav-curses-list",
-		content: "در این لیست همونطور که گفتم شما به لیست دوره هایی که به علاقه مندی هاتون اضافه کردید دسترسی دارید شما از طریق این لیست میتونید جدا از مشخصات دوره اون رو از لیست حذف و یا اصلا رزرو کنید و همینطور صفحه جزییات اون دوره رو هم میتونید با کلیک روی آیکون چشم مشاهده کنید"
-    },
+		content: i18n.t("tour.favCourses.list"),
+	},
 ];

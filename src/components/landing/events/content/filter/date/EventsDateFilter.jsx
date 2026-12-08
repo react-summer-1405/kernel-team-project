@@ -1,22 +1,17 @@
 import dateIcon from "../../../../../../assets/icons/courses/calendar-03-stroke-rounded 1.svg"
-import { useState } from "react"
 import { Mask } from "react-persian-range-picker"
-import { useDispatch } from "react-redux"
-import { setFromDate, setToDate } from "../../../../../../hooks/redux/CourseFilterSlice"
+import { useDispatch, useSelector } from "react-redux"
+import { setEventFromDate, setEventToDate } from "../../../../../../hooks/redux/EventFilterSlice"
 import { useTranslation } from "react-i18next"
 
 const EventsDateFilter = () => {
 
     const { t } = useTranslation()
 
-    // date
-    const [startDate, setStartDate] = useState(null)
-    const [endDate, setEndDate] = useState(null)
-
     const dispatch = useDispatch()
 
-        dispatch(setFromDate(startDate))
-        dispatch(setToDate(endDate))
+    const fromDate = useSelector((state) => state.eventFilter.fromDate)
+    const toDate = useSelector((state) => state.eventFilter.toDate)
 
     return (
         <div className="md:w-[90%] w-80 max-md:text-sm">
@@ -30,8 +25,10 @@ const EventsDateFilter = () => {
                     <Mask 
                         calendarType="jalali"
                         maskPlaceHolder={t("news.filter.datePlaceholder")}
-                        value={startDate}
-                        onMaskChange={setStartDate}
+                        value={fromDate}
+                        allowClear
+                        onMaskChange={(value) => dispatch(setEventFromDate(value ?? null))}
+                        onClear={() => dispatch(setEventFromDate(null))}
                     />
                 </div>
 
@@ -40,8 +37,10 @@ const EventsDateFilter = () => {
                     <Mask 
                         calendarType="jalali"
                         maskPlaceHolder={t("news.filter.datePlaceholder")}
-                        value={endDate}
-                        onMaskChange={setEndDate}
+                        value={toDate}
+                        allowClear
+                        onMaskChange={(value) => dispatch(setEventToDate(value ?? null))}
+                        onClear={() => dispatch(setEventToDate(null))}
                     />
                 </div>
             </div>

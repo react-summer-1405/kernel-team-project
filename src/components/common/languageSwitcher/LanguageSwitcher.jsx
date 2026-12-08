@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next"
-import { IR, GB } from "country-flag-icons/react/1x1"
+import { GB } from "country-flag-icons/react/1x1"
+import iranFlag from '../../../assets/pictures/home/iran_flag.jpg'
 
 const LanguageSwitcher = () => {
 
@@ -27,7 +28,7 @@ const LanguageSwitcher = () => {
             <span className="w-9 h-9 rounded-full overflow-hidden block">
                 {isFa ?
                     <GB className="w-full h-full" /> :
-                    <IR className="w-full h-full" />
+                    <img src={iranFlag} alt="" className="w-full h-full object-cover" />
                 }
             </span>
         </button>
