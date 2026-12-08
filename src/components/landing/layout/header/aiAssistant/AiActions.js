@@ -2,7 +2,10 @@ import {
   getCoursesList,
   getCoursesListLevel,
 } from "../../../../../services/api/get-data/CoursesList";
-import { getNewsCategoryList, getNewsFilterPage } from "../../../../../services/api/get-data/GetNews";
+import {
+  getNewsCategoryList,
+  getNewsFilterPage,
+} from "../../../../../services/api/get-data/GetNews";
 
 export const handleSearchCourses = async (args) => {
   const [levelResponse] = await Promise.all([getCoursesListLevel()]);
@@ -50,7 +53,9 @@ export const handleSearchNews = async (args) => {
 
   const category = args?.category
     ? categories.find((category) =>
-        category.categoryName.toLowerCase().includes(args.category.toLowerCase()),
+        category.categoryName
+          .toLowerCase()
+          .includes(args.category.toLowerCase()),
       )
     : null;
 
@@ -83,7 +88,7 @@ export const handleNavigate = ({ page, courseId, newsId }, navigate, token) => {
     return true;
   }
 
-	if (page === "/news" && newsId) {
+  if (page === "/news" && newsId) {
     navigate(`/news/${newsId}`);
     return true;
   }
@@ -102,7 +107,31 @@ export const handleNavigate = ({ page, courseId, newsId }, navigate, token) => {
   return false;
 };
 
-export const handleCompareCourses = ({firstCourseId, secondCourseId}, navigate) => {
-	navigate(`/compare/${firstCourseId}/${secondCourseId}`)
-	return true
-}
+export const handleGoBack = (navHistoryRef, navigate) => {
+  const history = navHistoryRef.current;
+
+  if (history.length <= 1) {
+    return {
+      success: false,
+      message: "صفحه قبلی ای برای برگشت وجود ندارد",
+    };
+  }
+
+  history.pop();
+  const previousPath = history.at(-1);
+
+  navigate(previousPath);
+
+  return {
+    success: true,
+    message: "به صفحه قبلی برگشتیم",
+  };
+};
+
+export const handleCompareCourses = (
+  { firstCourseId, secondCourseId },
+  navigate,
+) => {
+  navigate(`/compare/${firstCourseId}/${secondCourseId}`);
+  return true;
+};

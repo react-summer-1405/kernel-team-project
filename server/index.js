@@ -513,6 +513,33 @@ const navigateToPageTool = {
   },
 };
 
+const goBackTool = {
+  type: "function",
+  function: {
+    name: "goBack",
+    description: `
+      Navigate the user back to the previous page in their browsing history.
+
+      Use this tool ONLY when the user explicitly asks to:
+      - Go back to the previous page.
+      - Return to where they came from.
+      - Go to the page they were viewing before the current one.
+
+      Do not use this tool when the user asks to open a specific page.
+      Do not guess which page the user wants to visit.
+
+      This tool does not require authentication.
+      If there is no previous page, inform the user.
+    `,
+    parameters: {
+      type: "object",
+      properties: {},
+      required: [],
+      additionalProperties: false,
+    },
+  },
+};
+
 const toolsAuthCheck =
   "This action requires the user to be authenticated. Never call this tool if the user is not logged in.";
 
@@ -772,6 +799,7 @@ const searchNewsTool = {
 
 const tools = [
   navigateToPageTool,
+  goBackTool,
   ...courseActionTools,
   ...newsActionTools,
   searchCoursesTool,

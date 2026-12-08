@@ -10,9 +10,15 @@ import {
   createLiveSession,
   updateLiveContext,
 } from "../../../../../services/ai/Live";
-import { handleCompareCourses, handleNavigate, handleSearchCourses, handleSearchNews } from "./AiActions";
+import {
+  handleCompareCourses,
+  handleGoBack,
+  handleNavigate,
+  handleSearchCourses,
+  handleSearchNews,
+} from "./AiActions";
 
-const AiChat = () => {
+const AiChat = ({ navHistoryRef }) => {
   const token = getItem("token");
   const location = useLocation();
 
@@ -67,11 +73,19 @@ const AiChat = () => {
   useEffect(() => {
     return registerAction("searchNews", handleSearchNews);
   }, [registerAction]);
-  
-  const handleCompareCourseAction = (args) => handleCompareCourses(args, navigate)
+
+  const handleCompareCourseAction = (args) =>
+    handleCompareCourses(args, navigate);
+
   useEffect(() => {
-    return registerAction("compareCourses", handleCompareCourseAction)
-  }, [registerAction, navigate])
+    return registerAction("compareCourses", handleCompareCourseAction);
+  }, [registerAction, navigate]);
+
+  const handleGoBackAction = () => handleGoBack(navHistoryRef, navigate);
+
+  useEffect(() => {
+    return registerAction("goBack", handleGoBackAction);
+  }, [registerAction, navigate, navHistoryRef]);
 
   const authRequiredActions = [
     "courseReserve",
@@ -111,7 +125,10 @@ const AiChat = () => {
         const args = JSON.parse(rwaArgs);
 
         try {
-          if (name === "navigateToPage") {
+          if (name === "goBack") {
+            result = handleGoBackAction();
+            success = result.success;
+          } else if (name === "navigateToPage") {
             success = handleNavigate(args, navigate, token);
           } else {
             if (authRequiredActions.includes(name) && !token) {
@@ -448,7 +465,10 @@ const AiChat = () => {
           try {
             const args = JSON.parse(data.arguments);
 
-            if (data.name === "navigateToPage") {
+            if (data.name === "goBack") {
+              result = handleGoBackAction();
+              success = result.success;
+            } else if (data.name === "navigateToPage") {
               success = handleNavigate(args, navigate, token);
             } else {
               if (authRequiredActions.includes(data.name) && !token) {
