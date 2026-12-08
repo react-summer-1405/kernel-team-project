@@ -1,5 +1,4 @@
 import { useMutation } from "@tanstack/react-query";
-import { useTranslation } from "react-i18next";
 import { sendMessageToAi } from "../../../../../services/ai";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -11,19 +10,16 @@ import {
   createLiveSession,
   updateLiveContext,
 } from "../../../../../services/ai/Live";
+import {
+  handleCompareCourses,
+  handleGoBack,
+  handleNavigate,
+  handleSearchCourses,
+  handleSearchNews,
+} from "./AiActions";
 
-// placeholder message shown while the AI is running an action.
-// It is flagged with `pending` (not matched by its text) so it works in any language.
-// The two legacy strings are for histories already saved in localStorage.
-const LEGACY_WORKING_TEXTS = ["درحال انجام درخواست شما", "در حال انجام درخواست شما"];
-const isWorkingMessage = (item) =>
-  item?.pending === true || LEGACY_WORKING_TEXTS.includes(item?.content);
-
-const AiChat = () => {
+const AiChat = ({ navHistoryRef }) => {
   const token = getItem("token");
-  const { t, i18n } = useTranslation();
-  const dir = i18n.dir();
-  const isRtl = dir === "rtl";
   const location = useLocation();
 
   const currentPage = location.pathname;
@@ -36,6 +32,7 @@ const AiChat = () => {
 
   const [isVoiceChat, setIsVoiceChat] = useState(false);
 
+  const scrollDownRef = useRef(null);
   const wsRef = useRef(null);
   const micStreamRef = useRef(null);
   const audioContextRef = useRef(null);
@@ -48,45 +45,66 @@ const AiChat = () => {
 
   const navigate = useNavigate();
 
-  const { executeAction } = useActions();
+  const { registerAction, executeAction } = useActions();
 
   const currentPageData = useSelector((state) => state.currentSlice);
 
   const userInfo = useSelector((state) => state.profileInfo?.userInfo);
 
   const userProfileInfo = useMemo(() => {
-    token
-      ? {
-          firstName: userInfo?.fName,
-          lastName: userInfo?.lName,
-          userName: userInfo?.userName,
-          userAbout: userInfo?.userAbout,
-          twoStepVerificationStatus: userInfo?.twoStepAuth,
-          receiveMessageEventStatus: userInfo?.receiveMessageEvent,
-          gender: userInfo?.gender ? "Male" : "Female",
-          insertDate: userInfo?.insertDate,
-          profileCompletionPercentage: userInfo?.profileCompletionPercentage,
-        }
-      : null;
+    if (!token) return;
+
+    return {
+      firstName: userInfo?.fName,
+      lastName: userInfo?.lName,
+      userName: userInfo?.userName,
+      userAbout: userInfo?.userAbout,
+      twoStepVerificationStatus: userInfo?.twoStepAuth,
+      receiveMessageEventStatus: userInfo?.receiveMessageEvent,
+      gender: userInfo?.gender ? "Male" : "Female",
+      insertDate: userInfo?.insertDate,
+      profileCompletionPercentage: userInfo?.profileCompletionPercentage,
+    };
   }, [userInfo, token]);
 
-  const handleNavigate = ({ page }) => {
-    const isAuth = page.includes("auth");
-    const isPanel = page.includes("panel");
+  useEffect(() => {
+    scrollDownRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "end",
+    });
+  }, [messageHistory, isOpen]);
 
-    if (isAuth && !token) {
-      navigate(`${page}`);
-      return true;
-    } else if (isPanel && token) {
-      navigate(`${page}`);
-      return true;
-    } else if (!isAuth && !isPanel) {
-      navigate(`${page}`);
-      return true;
-    }
+  useEffect(() => {
+    return registerAction("searchCourses", handleSearchCourses);
+  }, [registerAction]);
 
-    return false;
-  };
+  useEffect(() => {
+    return registerAction("searchNews", handleSearchNews);
+  }, [registerAction]);
+
+  const handleCompareCourseAction = (args) =>
+    handleCompareCourses(args, navigate);
+
+  useEffect(() => {
+    return registerAction("compareCourses", handleCompareCourseAction);
+  }, [registerAction, navigate]);
+
+  const handleGoBackAction = () => handleGoBack(navHistoryRef, navigate);
+
+  useEffect(() => {
+    return registerAction("goBack", handleGoBackAction);
+  }, [registerAction, navigate, navHistoryRef]);
+
+  const authRequiredActions = [
+    "courseReserve",
+    "courseLike",
+    "courseDislike",
+    "courseFavorite",
+    "newsLike",
+    "newsDislike",
+    "newsFavorite",
+    "eventRegister",
+  ];
 
   const { mutate, isPending, isError, error } = useMutation({
     mutationFn: ({
@@ -102,7 +120,6 @@ const AiChat = () => {
         currentPage,
         currentPageData,
         userProfileInfo,
-        i18n.language,
       ),
     onSuccess: async (response, variables) => {
       if (response.type === "action") {
@@ -112,27 +129,32 @@ const AiChat = () => {
         const assistantMessage = response?.assistantMessage;
 
         let success = false;
-
-        const args = JSON.parse(rwaArgs);
+        let result = null;
 
         try {
-          if (name === "navigateToPage") {
-            success = handleNavigate(args);
+          const args = JSON.parse(rwaArgs);
+
+          if (name === "goBack") {
+            result = handleGoBackAction();
+            success = result.success;
+          } else if (name === "navigateToPage") {
+            success = handleNavigate(args, navigate, token);
           } else {
-            if (!token) {
-              throw new Error(t("aiChat.loginFirst"));
+            if (authRequiredActions.includes(name) && !token) {
+              throw new Error("ابتدا وارد حساب خود شوید");
             }
-            await executeAction(name, args);
+            result = await executeAction(name, args);
             success = true;
           }
         } catch (error) {
           console.log("انجام عملیت با شکست مواجه شد:", error);
+          result = { error: error.message };
         }
 
         setMessageHistory((prev) => {
           const lastMessage = prev[prev.length - 1];
 
-          if (isWorkingMessage(lastMessage)) {
+          if (lastMessage.content === "درحال انجام درخواست شما") {
             return prev;
           }
 
@@ -140,8 +162,7 @@ const AiChat = () => {
             ...prev,
             {
               role: "assistant",
-              content: t("aiChat.working"),
-              pending: true,
+              content: "درحال انجام درخواست شما",
             },
           ];
         });
@@ -152,6 +173,7 @@ const AiChat = () => {
             assistantMessage,
             toolCallId,
             success,
+            result,
           },
           currentPage: variables.currentPage,
           currentPageData: variables.currentPageData,
@@ -197,11 +219,7 @@ const AiChat = () => {
       content: message.trim(),
     };
 
-    // drop a leftover "working…" placeholder so it is never sent to the AI
-    const updateHistory = [
-      ...messageHistory.filter((item) => !isWorkingMessage(item)),
-      userMessage,
-    ];
+    const updateHistory = [...messageHistory, userMessage];
 
     setMessageHistory(updateHistory);
 
@@ -245,7 +263,6 @@ const AiChat = () => {
         currentPageData,
         userProfileInfo,
         isAuthenticated: !!token,
-        language: i18n.language,
       })
       .then((data) => {
         if (
@@ -266,7 +283,7 @@ const AiChat = () => {
       .catch((error) => {
         console.error("Failed to update Live context:", error);
       });
-  }, [isVoiceChat, currentPage, currentPageData, userProfileInfo, token, i18n.language]);
+  }, [isVoiceChat, currentPage, currentPageData, userProfileInfo, token]);
 
   // user voice
   const startMicrophone = async () => {
@@ -387,11 +404,10 @@ const AiChat = () => {
   const handleStartVoiceChat = async () => {
     try {
       const session = await liveSession.mutateAsync({
-        messageHistory: messageHistory.filter((item) => !isWorkingMessage(item)),
+        messageHistory,
         currentPage,
         currentPageData,
         userProfileInfo,
-        language: i18n.language,
       });
 
       sessionInitializedRef.current = false;
@@ -452,19 +468,23 @@ const AiChat = () => {
 
         if (data.type === "response.function_call_arguments.done") {
           let success = false;
+          let result = null;
           let message = "";
 
           try {
             const args = JSON.parse(data.arguments);
 
-            if (data.name === "navigateToPage") {
-              success = handleNavigate(args);
+            if (data.name === "goBack") {
+              result = handleGoBackAction();
+              success = result.success;
+            } else if (data.name === "navigateToPage") {
+              success = handleNavigate(args, navigate, token);
             } else {
-              if (!token) {
-                throw new Error(t("aiChat.loginFirst"));
+              if (authRequiredActions.includes(data.name) && !token) {
+                throw new Error("ابتدا وارد حساب خود شوید");
               }
 
-              await executeAction(data.name, args);
+              result = await executeAction(data.name, args);
               success = true;
             }
 
@@ -474,6 +494,7 @@ const AiChat = () => {
           } catch (error) {
             console.error("Voice action error:", error);
             message = error.message || "Action failed";
+            result = { error: error.message };
           }
 
           ws.send(
@@ -482,7 +503,7 @@ const AiChat = () => {
               item: {
                 type: "function_call_output",
                 call_id: data.call_id,
-                output: JSON.stringify({ success, message }),
+                output: JSON.stringify({ success, message, result }),
               },
             }),
           );
@@ -506,7 +527,7 @@ const AiChat = () => {
               (item) =>
                 ["user", "assistant"].includes(item.role) &&
                 typeof item.content === "string" &&
-                !isWorkingMessage(item),
+                item.content !== "درحال انجام درخواست شما",
             )
             .forEach((item) => {
               ws.send(
@@ -578,6 +599,10 @@ const AiChat = () => {
 
       ws.onclose = () => {
         console.log("WebSocket disconnected");
+
+        stopAudioPlayback();
+        stopMicrophone();
+
         wsRef.current = null;
         setIsVoiceChat(false);
         sessionInitializedRef.current = false;
@@ -622,8 +647,8 @@ const AiChat = () => {
   if (!isOpen) {
     return (
       <button
-        title={t("aiChat.openChat")}
-        className={`fixed bottom-5 ${isRtl ? "left-5" : "right-5"} z-50 p-3 rounded-full bg-blue-500 text-white cursor-pointer shadow-lg`}
+        title="چت با کیان"
+        className="fixed bottom-5 left-5 z-50 p-3 rounded-full bg-blue-500 text-white cursor-pointer shadow-lg"
         onClick={() => setIsOpen(true)}
       >
         <Cpu size={22} />
@@ -631,14 +656,14 @@ const AiChat = () => {
     );
   }
   return (
-        <div
-          className={`m-5 bg-[#e0e0e0] rounded-2xl absolute top-0 ${isRtl ? "left-0" : "right-0"} z-50 min-h-120 max-h-120 overflow-y-auto shadow-lg w-100`}
-          dir={dir}
-        > 
-        <p className="flex items-center justify-between gap-1 sticky top-0 bg-[#fefdffac] w-full p-2 rounded-b-2xl">
+    <div
+      className="m-5 bg-[#e0e0e0] rounded-2xl absolute top-0 z-50 min-h-120 max-h-120 overflow-y-auto shadow-lg w-100"
+      dir="rtl"
+    >
+      <p className="flex items-center justify-between gap-1 sticky top-0 bg-[#fefdffac] w-full p-2 rounded-b-2xl">
         <button
-          title={t("aiChat.clearHistory")}
-          disabled={!messageHistory}
+          title="حذف تاریخچه"
+          disabled={messageHistory.length === 0 || isPending}
           className="
             cursor-pointer py-1 px-3
             border-2 border-(--color-danger) 
@@ -649,7 +674,7 @@ const AiChat = () => {
           "
           onClick={handleDeleteHistory}
         >
-          {t("aiChat.clearHistory")}
+          حذف تاریخچه
           <Trash size={18} />
         </button>
 
@@ -662,9 +687,9 @@ const AiChat = () => {
           text-(--color-danger) hover:text-white
           text-[15px] flex justify-between items-center gap-1
         "
-        onClick={handleClose}
+          onClick={handleClose}
         >
-          {t("aiChat.close")}
+          بستن
           <X size={18} />
         </button>
       </p>
@@ -677,8 +702,8 @@ const AiChat = () => {
               className={`
                 ${
                   item?.role === "user"
-                    ? "self-end text-start bg-(--color-primary)"
-                    : "self-start text-start bg-(--color-body2)"
+                    ? "self-end text-left bg-(--color-primary)"
+                    : "self-start text-right bg-(--color-body2)"
                 } 
                 max-w-60 min-w-60 p-3 rounded-2xl text-white
                 shadow flex flex-col
@@ -686,34 +711,39 @@ const AiChat = () => {
               key={index}
             >
               <strong className="">
-                {item?.role === "user" ? t("aiChat.you") : t("aiChat.assistantName")}
+                {item?.role === "user" ? "you" : "Kian"}
               </strong>
-              {/* dir="auto": a Persian reply in the English UI (or the opposite) still reads correctly */}
-              <span dir="auto" className="block">
-                {isWorkingMessage(item) ? t("aiChat.working") : item?.content}
-              </span>
+              {item?.content}
             </p>
           ))}
         </div>
       )}
 
-      <div className="flex items-start gap-1 sticky bottom-0 bg-[#fefdffac] w-full p-2 rounded-t-2xl">
+      <div
+        ref={scrollDownRef}
+        className="flex items-start gap-1 sticky bottom-0 bg-[#fefdffac] w-full p-2 rounded-t-2xl"
+      >
         <textarea
           className="p-2 bg-[#ccc] w-80 max-h-10 min-h-10 focus:max-h-30 focus:min-h-30 resize-none rounded-2xl transition-all"
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          dir="auto"
-          placeholder={t("aiChat.placeholder")}
+          placeholder="AI..."
+          onKeyDown={(event) => {
+            if (event.key === "Enter" && !event.shiftKey) {
+              event.preventDefault();
+              handleChat();
+            }
+          }}
         />
 
-        <div className="flex flex-col justify-end items-end gap-1 text-white absolute end-2 bottom-2">
+        <div className="flex flex-col justify-end items-end gap-1 text-white absolute left-2 bottom-2">
           <button
             title={
               isVoiceChat
-                ? t("aiChat.stopVoice")
+                ? "بستن ویس چت"
                 : !message.trim()
-                  ? t("aiChat.startVoice")
-                  : t("aiChat.send")
+                  ? "شروع ویس چت"
+                  : "ارسال"
             }
             disabled={isPending || liveSession?.isPending}
             className="

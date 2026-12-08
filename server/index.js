@@ -640,6 +640,20 @@ const newsActionTools = [
   },
 ];
 
+const eventsActionTool = {
+  type: "function",
+  function: {
+    name: "eventRegister",
+    description: `${toolsAuthCheck} register the current event for the user if it's not registered already. but you can't undo the register from details page.`,
+    parameters: {
+      type: "object",
+      properties: {},
+      required: [],
+      additionalProperties: false,
+    },
+  },
+};
+
 const searchCoursesTool = {
   type: "function",
   function: {
@@ -802,6 +816,7 @@ const tools = [
   goBackTool,
   ...courseActionTools,
   ...newsActionTools,
+  eventsActionTool,
   searchCoursesTool,
   compareCoursesTool,
   searchNewsTool,
