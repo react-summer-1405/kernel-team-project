@@ -32,6 +32,7 @@ const AiChat = ({ navHistoryRef }) => {
 
   const [isVoiceChat, setIsVoiceChat] = useState(false);
 
+  const scrollDownRef = useRef(null);
   const wsRef = useRef(null);
   const micStreamRef = useRef(null);
   const audioContextRef = useRef(null);
@@ -51,20 +52,27 @@ const AiChat = ({ navHistoryRef }) => {
   const userInfo = useSelector((state) => state.profileInfo?.userInfo);
 
   const userProfileInfo = useMemo(() => {
-    token
-      ? {
-          firstName: userInfo?.fName,
-          lastName: userInfo?.lName,
-          userName: userInfo?.userName,
-          userAbout: userInfo?.userAbout,
-          twoStepVerificationStatus: userInfo?.twoStepAuth,
-          receiveMessageEventStatus: userInfo?.receiveMessageEvent,
-          gender: userInfo?.gender ? "Male" : "Female",
-          insertDate: userInfo?.insertDate,
-          profileCompletionPercentage: userInfo?.profileCompletionPercentage,
-        }
-      : null;
+    if (!token) return;
+
+    return {
+      firstName: userInfo?.fName,
+      lastName: userInfo?.lName,
+      userName: userInfo?.userName,
+      userAbout: userInfo?.userAbout,
+      twoStepVerificationStatus: userInfo?.twoStepAuth,
+      receiveMessageEventStatus: userInfo?.receiveMessageEvent,
+      gender: userInfo?.gender ? "Male" : "Female",
+      insertDate: userInfo?.insertDate,
+      profileCompletionPercentage: userInfo?.profileCompletionPercentage,
+    };
   }, [userInfo, token]);
+
+  useEffect(() => {
+    scrollDownRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "end",
+    });
+  }, [messageHistory, isOpen]);
 
   useEffect(() => {
     return registerAction("searchCourses", handleSearchCourses);
@@ -95,6 +103,7 @@ const AiChat = ({ navHistoryRef }) => {
     "newsLike",
     "newsDislike",
     "newsFavorite",
+    "eventRegister",
   ];
 
   const { mutate, isPending, isError, error } = useMutation({
@@ -122,9 +131,9 @@ const AiChat = ({ navHistoryRef }) => {
         let success = false;
         let result = null;
 
-        const args = JSON.parse(rwaArgs);
-
         try {
+          const args = JSON.parse(rwaArgs);
+
           if (name === "goBack") {
             result = handleGoBackAction();
             success = result.success;
@@ -518,7 +527,7 @@ const AiChat = ({ navHistoryRef }) => {
               (item) =>
                 ["user", "assistant"].includes(item.role) &&
                 typeof item.content === "string" &&
-                item.content !== "در حال انجام درخواست شما",
+                item.content !== "درحال انجام درخواست شما",
             )
             .forEach((item) => {
               ws.send(
@@ -590,6 +599,10 @@ const AiChat = ({ navHistoryRef }) => {
 
       ws.onclose = () => {
         console.log("WebSocket disconnected");
+
+        stopAudioPlayback();
+        stopMicrophone();
+
         wsRef.current = null;
         setIsVoiceChat(false);
         sessionInitializedRef.current = false;
@@ -650,7 +663,7 @@ const AiChat = ({ navHistoryRef }) => {
       <p className="flex items-center justify-between gap-1 sticky top-0 bg-[#fefdffac] w-full p-2 rounded-b-2xl">
         <button
           title="حذف تاریخچه"
-          disabled={!messageHistory}
+          disabled={messageHistory.length === 0 || isPending}
           className="
             cursor-pointer py-1 px-3
             border-2 border-(--color-danger) 
@@ -706,12 +719,21 @@ const AiChat = ({ navHistoryRef }) => {
         </div>
       )}
 
-      <div className="flex items-start gap-1 sticky bottom-0 bg-[#fefdffac] w-full p-2 rounded-t-2xl">
+      <div
+        ref={scrollDownRef}
+        className="flex items-start gap-1 sticky bottom-0 bg-[#fefdffac] w-full p-2 rounded-t-2xl"
+      >
         <textarea
           className="p-2 bg-[#ccc] w-80 max-h-10 min-h-10 focus:max-h-30 focus:min-h-30 resize-none rounded-2xl transition-all"
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="AI..."
+          onKeyDown={(event) => {
+            if (event.key === "Enter" && !event.shiftKey) {
+              event.preventDefault();
+              handleChat();
+            }
+          }}
         />
 
         <div className="flex flex-col justify-end items-end gap-1 text-white absolute left-2 bottom-2">
