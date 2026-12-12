@@ -63,6 +63,7 @@ const CoursesFilter = () => {
 
     const filterMenu = (
         <div
+            data-filter-panel
             className={`
                 md:w-73 h-max md:py-5 py-1
                 md:relative transition-all

@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useMemo, useState } from "react"
+import { Fragment, useEffect, useMemo, useRef, useState } from "react"
 import { CardsLoading } from "../../../../common/loading/Loading"
 import { CoursePackage } from "../../../../common/coursePackage/CoursePackage"
 import { useQuery } from "@tanstack/react-query"
@@ -7,6 +7,7 @@ import toast from "react-hot-toast"
 import { useDispatch, useSelector } from "react-redux"
 import { setTotalPages } from "../../../../../hooks/redux/PaginationSlice"
 import { useTranslation } from "react-i18next"
+import { useCardsReveal } from "../../../../../hooks/gsap/useCardsReveal"
 // import { setCoursesData } from "../../../../../hooks/redux/CourseSlice"
 
 const CoursesList = ({coursesStyleType}) => {
@@ -75,13 +76,22 @@ const CoursesList = ({coursesStyleType}) => {
         courses.title?.toLowerCase().includes(courseFilter.searchValue?.toLowerCase())
     )
 
+    
+    const listRef = useRef(null)
+    const revealKey = isSuccess
+        ? `${coursesStyleType ? "rows" : "grid"}:${searchedCourses?.map((course) => course.courseId).join(",")}`
+        : ""
+
+    useCardsReveal(listRef, revealKey)
+
     return (
         <Fragment>
             {isPending ? <CardsLoading count={9} /> :
-            isError ? 
+            isError ?
                 <div className="text-(--color-danger) text-xl text-center my-10">{t("courses.errors.list")} {error?.message}</div> :
 
-            <div 
+            <div
+                ref={listRef}
                 className={`
                     w-full h-max my-6 
                     flex ${coursesStyleType ? "flex-col" : "flex-row"}

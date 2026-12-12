@@ -2,22 +2,30 @@ import { useRef } from "react"
 import { Outlet } from "react-router-dom"
 import { Header } from "./layout/header/Header"
 import { Footer } from "./layout/footer/Footer"
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
+import { gsap, useGSAP, MOTION_OK } from "../../configs/gsap";
+import { useSmoothScroll } from "../../hooks/gsap/useSmoothScroll";
 
 const LandingLayout = () => {
 
     const layoutRef = useRef(null);
 
+    useSmoothScroll();
+
     useGSAP(() => {
-    gsap.from(layoutRef.current, {
-    opacity: 0,
-    y: 30,
-    duration: 0.8,
-    ease: "power2.out",
-    clearProps: "transform",
-    });
-}, { scope: layoutRef });
+        const mm = gsap.matchMedia();
+
+        mm.add(MOTION_OK, () => {
+            gsap.from("#head-of-layout", {
+                y: -48,
+                autoAlpha: 0,
+                duration: 0.9,
+                ease: "power3.out",
+                clearProps: "transform,opacity,visibility",
+            });
+        });
+
+        return () => mm.revert();
+    }, { scope: layoutRef });
 
     return (
 

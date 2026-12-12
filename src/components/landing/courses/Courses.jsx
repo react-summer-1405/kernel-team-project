@@ -1,24 +1,28 @@
-import { useRef } from "react"
+import { useEffect } from "react"
 import { CoursesHeader } from "./header/CoursesHeader"
 import { CoursesContent } from "./content/CoursesContent"
-import { useGSAP } from "@gsap/react";
-import gsap from "gsap";
+import { ScrollTrigger } from "../../../configs/gsap"
 
 const Courses = () => {
 
-    const layoutRef = useRef(null);
 
-    useGSAP(() => {
-    gsap.from(layoutRef.current, {
-    opacity: 0,
-    y: 30,
-    duration: 0.8,
-    ease: "power2.out",
-    });
-}, { scope: layoutRef });
+    useEffect(() => {
+        let timer
+        const observer = new ResizeObserver(() => {
+            clearTimeout(timer)
+            timer = setTimeout(() => ScrollTrigger.refresh(), 200)
+        })
+        observer.observe(document.body)
+
+        return () => {
+            clearTimeout(timer)
+            observer.disconnect()
+        }
+    }, [])
+
 
     return (
-        <div ref={layoutRef}>
+        <div>
 
             {/* header */}
             <CoursesHeader />
