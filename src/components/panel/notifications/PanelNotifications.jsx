@@ -36,9 +36,15 @@ const PanelNotifications = () => {
 
     const unseenNotifications = Array.isArray(unseenData) ? unseenData : (unseenData?.notifications ?? unseenData?.data ?? unseenData?.result ?? [])
 
-    const notifications = (Array.isArray(data) ? data : (data?.notifications ?? data?.data ?? data?.result ?? []))
-        .slice()
-        .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))
+    const getTime = (item) => new Date(item.createdAt ?? item.createDate ?? item.createdDate ?? item.insertDate ?? item.date ?? "").getTime()
+
+    const notificationsList = (Array.isArray(data) ? data : (data?.notifications ?? data?.data ?? data?.result ?? [])).slice()
+
+    const hasDates = notificationsList.every((item) => !isNaN(getTime(item)))
+
+    const notifications = hasDates ?
+        notificationsList.sort((a, b) => getTime(b) - getTime(a)) :
+        notificationsList.reverse()
 
     const unseenIds = new Set(unseenNotifications.map((item) => item.id))
 

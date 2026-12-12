@@ -6,6 +6,7 @@ import { useEffect } from "react"
 import { useTranslation } from "react-i18next"
 import starIcon from "../../../../assets/icons/courses/star.svg"
 import DescriptionBlocks from "../../../common/descriptionBlocks/DescriptionBlocks"
+import { getErrorMessage } from "../../../../services/interceptor/getErrorMessage";
 
 export const CoursesDetailContent = ({coursesData}) => {
 
@@ -20,7 +21,7 @@ export const CoursesDetailContent = ({coursesData}) => {
             queryClient.invalidateQueries({ queryKey: ["coursesList"] })
         },
         onError: (error) => {
-            toast.error(`${t("comments.problem")} ${error.message}`)
+            toast.error(`${t("comments.problem")} ${getErrorMessage(error)}`)
         },
     })
 

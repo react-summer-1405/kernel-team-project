@@ -2,6 +2,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 import { Fragment, useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 
 import {
   addCourseLike,
@@ -33,6 +34,7 @@ import {
   setCurrentContent,
 } from "../../../../hooks/redux/CurrentContentSlice";
 import { useActions } from "../../../../hooks/aiActions/useActions";
+import { getErrorMessage } from "../../../../services/interceptor/getErrorMessage";
 
 const toastStyle = {
   borderRadius: "16px",
@@ -72,7 +74,7 @@ const useToggleMutation = ({
       });
     },
     onError: (error) => {
-      toast.error(`${t("coursesDetail.toast.problem")}: ${error.message}`, {
+      toast.error(`${t("coursesDetail.toast.problem")}: ${getErrorMessage(error)}`, {
         id,
       });
     },
@@ -110,6 +112,7 @@ export const CoursesDetailHeader = ({ coursesData }) => {
   const [showModal, setShowModal] = useState(false);
   const queryClient = useQueryClient();
   const dispatch = useDispatch();
+  const navigate = useNavigate();
 
   const userProfileCompletion = useSelector(
     (state) => state.profileInfo?.userInfo?.profileCompletionPercentage,
@@ -163,7 +166,7 @@ export const CoursesDetailHeader = ({ coursesData }) => {
       setShowModal(true);
     },
     onError: (error) => {
-      toast.error(`${t("coursesDetail.toast.problem")}: ${error.message}`);
+      toast.error(`${t("coursesDetail.toast.problem")}: ${getErrorMessage(error)}`);
     },
     onSettled: () => {
       [["courseReserve"], ...baseKeys].forEach((queryKey) =>
@@ -415,6 +418,22 @@ export const CoursesDetailHeader = ({ coursesData }) => {
               <span>{coursesData?.viewCount ?? 0}</span>
               <p className="text-[#787878]">{t("coursesDetail.header.views")}</p>
             </div>
+
+            {/* compare */}
+            <button
+              type="button"
+              onClick={() => navigate(`/compare?ids=${courseId}`)}
+              className="flex items-center gap-2 py-2 w-fit cursor-pointer group"
+            >
+              <span className="w-5 h-5 bg-[#a7a7a7] rounded-2xl flex items-center justify-center text-white">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M7 7h13M16 3l4 4-4 4M17 17H4M8 13l-4 4 4 4" />
+                </svg>
+              </span>
+              <span className="text-[#787878] group-hover:text-(--color-primary) transition-colors">
+                {t("compare.addToCompare")}
+              </span>
+            </button>
           </div>
 
           <div className="flex items-center gap-2 py-2">

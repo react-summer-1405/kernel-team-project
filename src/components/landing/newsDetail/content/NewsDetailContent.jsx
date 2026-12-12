@@ -6,6 +6,7 @@ import { addNewsRate } from "../../../../services/api/post-data/AddRate"
 import starIcon from "../../../../assets/icons/courses/star.svg"
 import { useTranslation } from "react-i18next"
 import DescriptionBlocks from "../../../common/descriptionBlocks/DescriptionBlocks"
+import { getErrorMessage } from "../../../../services/interceptor/getErrorMessage";
 
 export const NewsDetailContent = ({newsData}) => {
 
@@ -20,7 +21,7 @@ export const NewsDetailContent = ({newsData}) => {
             queryClient.invalidateQueries({ queryKey: ["newsList"] })
         },
         onError: (error) => {
-            toast.error(`${t("comments.problem")} ${error.message}`)
+            toast.error(`${t("comments.problem")} ${getErrorMessage(error)}`)
         },
     })
 

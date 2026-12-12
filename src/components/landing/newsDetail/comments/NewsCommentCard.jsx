@@ -18,6 +18,7 @@ import * as Yup from "yup"
 import { addNewsReply } from "../../../../services/api/post-data/AddComment"
 import { getNewsReplies } from "../../../../services/api/get-data/GetNews"
 import { useTranslation } from "react-i18next"
+import { getErrorMessage } from "../../../../services/interceptor/getErrorMessage";
 
 const NewsCommentCard = (props) => {
 
@@ -66,7 +67,7 @@ const NewsCommentCard = (props) => {
     })
 
     useEffect(() => {
-        if (commentReplies.isError) return toast.error(`${t("comments.genericError")} ${commentReplies.error.message}`)
+        if (commentReplies.isError) return toast.error(`${t("comments.genericError")} ${getErrorMessage(commentReplies.error)}`)
         // console.log(commentReplies.data , commentReplies.isPending , commentReplies.isError )
     }, [commentReplies])
 
@@ -81,7 +82,7 @@ const NewsCommentCard = (props) => {
             })
         },
         onError: (error) => {
-            toast.error(`${t("comments.problem")} ${error.message}`)
+            toast.error(`${t("comments.problem")} ${getErrorMessage(error)}`)
         },
     }) 
 
@@ -92,7 +93,7 @@ const NewsCommentCard = (props) => {
             queryClient.invalidateQueries({ queryKey: ["newsList"] })
         },
         onError: (error) => {
-            toast.error(`${t("comments.problem")} ${error.message}`)
+            toast.error(`${t("comments.problem")} ${getErrorMessage(error)}`)
         },
     })
 
@@ -127,7 +128,7 @@ const NewsCommentCard = (props) => {
             })
         },
         onError: (error) => {
-            toast.error(`${t("comments.problem")} ${error.message}`)
+            toast.error(`${t("comments.problem")} ${getErrorMessage(error)}`)
         },
     })
 

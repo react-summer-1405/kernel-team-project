@@ -17,6 +17,7 @@ import { addCourseReply } from "../../../../services/api/post-data/AddComment"
 import { addCourseCommentDislike, addCourseCommentLike } from "../../../../services/api/post-data/CourseLikeDislike"
 import { deleteCourseCommentLike } from "../../../../services/api/delete-data/DeleteCourseLike"
 import { useTranslation } from "react-i18next"
+import { getErrorMessage } from "../../../../services/interceptor/getErrorMessage";
 
 const CommentCard = (props) => {
 
@@ -60,7 +61,7 @@ const CommentCard = (props) => {
     })
 
     useEffect(() => {
-        if (commentReplies.isError) return toast.error(`${t("comments.genericError")} ${commentReplies.error.message}`)
+        if (commentReplies.isError) return toast.error(`${t("comments.genericError")} ${getErrorMessage(commentReplies.error)}`)
         // console.log(commentReplies.data , commentReplies.isPending , commentReplies.isError )
     }, [commentReplies])
 
@@ -75,7 +76,7 @@ const CommentCard = (props) => {
             })
         },
         onError: (error) => {
-            toast.error(`${t("comments.problem")} ${error.message}`)
+            toast.error(`${t("comments.problem")} ${getErrorMessage(error)}`)
         },
     })
 
@@ -117,7 +118,7 @@ const CommentCard = (props) => {
             })
         },
         onError: (error) => {
-            toast.error(`${t("comments.problem")} ${error.message}`)
+            toast.error(`${t("comments.problem")} ${getErrorMessage(error)}`)
         },
     }) 
 
@@ -128,7 +129,7 @@ const CommentCard = (props) => {
             queryClient.invalidateQueries({ queryKey: ["coursesList"] })
         },
         onError: (error) => {
-            toast.error(`${t("comments.problem")} ${error.message}`)
+            toast.error(`${t("comments.problem")} ${getErrorMessage(error)}`)
         },
     })
 
@@ -154,7 +155,7 @@ const CommentCard = (props) => {
             })
         },
         onError: (error) => {
-            toast.error(`${t("comments.problem")} ${error.message}`)
+            toast.error(`${t("comments.problem")} ${getErrorMessage(error)}`)
         },
     })
 
