@@ -16,7 +16,7 @@ import { removeItem } from "../../../../hooks/local-storage/index";
 import modalIcon from "../../../../assets/icons/authLayout/user-story-stroke-rounded (1) 1.svg";
 import { NavLink, useNavigate } from "react-router-dom";
 import { PanelAccountsModal } from "../../accounts/PanelAccountsModal";
-import { Mail, Watch } from "react-feather";
+import { Bookmark, Mail, Watch } from "react-feather";
 import { useTranslation } from "react-i18next";
 
 const PanelRight = () => {
@@ -72,7 +72,9 @@ const PanelRight = () => {
         </div>
 
         <div className="panel-layout-navigates w-[85%] mt-8 flex flex-col gap-2">
-          <span className="text-(--color-body) text-[14px]">{t("panelLayout.note2")}</span>
+          <span className="text-(--color-body) text-[14px]">
+            {t("panelLayout.note2")}
+          </span>
 
           <PanelNavigates
             navigateTo={"/panel/dashboard"}
@@ -138,6 +140,22 @@ const PanelRight = () => {
             >
               <Watch size={"20"} />
               {t("panelLayout.PanelNavigates.myEvents")}
+            </NavLink>
+          </div>
+
+          <div className="flex items-center w-full h-11 rounded-4xl text-[15px]">
+            <NavLink
+              to="/panel/myClassrooms"
+              className={({ isPending }) =>
+                location.pathname.startsWith("/panel/myClassrooms")
+                  ? "w-full h-full rounded-4xl bg-(--color-primary) flex items-center gap-2 px-3 text-white transition-colors shadow-md"
+                  : isPending
+                    ? "w-full h-full rounded-4xl flex items-center gap-2 px-3"
+                    : "w-full h-full rounded-4xl flex items-center gap-2 px-3 transition-colors"
+              }
+            >
+              <Bookmark size={"20"} />
+              {t("کلاس های من")}
             </NavLink>
           </div>
         </div>

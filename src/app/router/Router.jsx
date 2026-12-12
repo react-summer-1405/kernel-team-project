@@ -44,6 +44,7 @@ import { MyHomeworkPage } from "../../pages/panel/myHomework/myHomeworkPage";
 import { EventsPage } from "../../pages/events/EventsPage";
 import { EventsDetailPage } from "../../pages/eventsDetail/EventsDetailPage";
 import { MyEventsPage } from "../../pages/panel/myEvents/MyEventsPage";
+import { MyClassrooms } from "../../components/panel/myClassrooms/MyClassrooms";
 
 const PrivateRoute = () => {
   useLocation();
@@ -149,6 +150,10 @@ export const router = createBrowserRouter([
               {
                 path: "/panel/myEvents",
                 element: <MyEventsPage />
+              },
+              {
+                path: "/panel/myClassrooms",
+                element: <MyClassrooms />
               },
             ],
           },
