@@ -37,9 +37,9 @@ import { MyCoursePage } from "../../pages/panel/MyCourse/MyCoursePage";
 import { MyReserveCoursesPage } from "../../pages/panel/myReserveCourses/myReserveCoursesPage";
 import { TeachersPage } from "../../pages/teachers/TeachersPage";
 import { TeacherDetailPage } from "../../pages/teacherDetail/TeacherDetailPage";
+import { ComparePage } from "../../pages/compare/ComparePage";
 import { TicketsPage } from "../../pages/panel/tickets/TicketsPage";
 import { TicketDetailsPage } from "../../pages/panel/tickets/TicketDetailsPage";
-import { ComparePage } from "../../pages/compare/ComparePage";
 import { MyHomeworkPage } from "../../pages/panel/myHomework/myHomeworkPage";
 import { EventsPage } from "../../pages/events/EventsPage";
 import { EventsDetailPage } from "../../pages/eventsDetail/EventsDetailPage";
@@ -72,6 +72,7 @@ export const router = createBrowserRouter([
           { path: "/news/:id", element: <NewsDetailPage /> },
           { path: "/teachers", element: <TeachersPage /> },
           { path: "/teachers/:id", element: <TeacherDetailPage /> },
+          { path: "/compare", element: <ComparePage /> },
           { path: "/compare/:firstId/:secondId", element: <ComparePage /> },
           { path: "/aboutUs", element: <AboutUsPage /> },
           { path: "/contactUs", element: <ContactUsPage /> },

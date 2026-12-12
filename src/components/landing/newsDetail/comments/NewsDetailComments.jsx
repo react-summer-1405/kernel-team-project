@@ -13,6 +13,7 @@ import { addNewsComment } from "../../../../services/api/post-data/AddComment"
 import * as Yup from "yup"
 import { getNewsComments } from "../../../../services/api/get-data/GetNews"
 import { useTranslation } from "react-i18next"
+import { getErrorMessage } from "../../../../services/interceptor/getErrorMessage";
 
 export const NewsDetailComments = ({newsData}) => {
 
@@ -34,7 +35,7 @@ export const NewsDetailComments = ({newsData}) => {
     })
 
     useEffect(() => {
-        if (newsComments.isError) return toast.error(`${t("comments.genericError")} ${newsComments.error.message}`)
+        if (newsComments.isError) return toast.error(`${t("comments.genericError")} ${getErrorMessage(newsComments.error)}`)
         console.log(newsComments.data , newsComments.isPending , newsComments.isError )
     }, [newsComments])
 
@@ -48,7 +49,7 @@ export const NewsDetailComments = ({newsData}) => {
             })
         },
         onError: (error) => {
-            toast.error(`${t("comments.problem")} ${error.message}`)
+            toast.error(`${t("comments.problem")} ${getErrorMessage(error)}`)
         },
     })
 

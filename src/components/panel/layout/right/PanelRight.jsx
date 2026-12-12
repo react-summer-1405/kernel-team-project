@@ -159,7 +159,7 @@ const PanelRight = () => {
             </NavLink>
           </div>
         </div>
-
+{/* 
         <div className="w-[85%] mt-8 flex flex-col gap-2">
           <span className="text-(--color-body) text-[14px]">
             {t("panelLayout.payMent.text")}
@@ -170,7 +170,7 @@ const PanelRight = () => {
             note={t("panelLayout.payMent.pay")}
             icon={paymentIcon}
           />
-        </div>
+        </div> */}
 
         <div className="w-[85%] mt-8 flex flex-col gap-2">
           <span className="text-(--color-body) text-[14px]">

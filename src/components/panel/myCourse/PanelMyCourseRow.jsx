@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom"
 import viewIcon from "../../../assets/icons/panel/FavCourse-FavNews/view-stroke-rounded 1.svg"
-import moneyIcon from "../../../assets/icons/panel/FavCourse-FavNews/money-add-02-stroke-rounded (1) 2.svg"
+// import moneyIcon from "../../../assets/icons/panel/FavCourse-FavNews/money-add-02-stroke-rounded (1) 2.svg"
 import { gridCols } from "./myCourseGrid"
 import { useTranslation } from "react-i18next"
 
@@ -68,9 +68,9 @@ const PanelMyCourseRow = ({course}) => {
                     <img src={viewIcon} className="w-[60%]" />
                 </Link>
 
-                <div className={iconBtn}>
+                {/* <div className={iconBtn}>
                     <img src={moneyIcon} className="w-[60%]" />
-                </div>
+                </div> */}
             </div>
         </div>
     )

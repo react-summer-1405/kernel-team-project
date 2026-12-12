@@ -11,6 +11,7 @@ import * as Yup from "yup"
 import { Field, Formik , Form, ErrorMessage } from "formik"
 import { addCourseComment } from "../../../../services/api/post-data/AddComment"
 import { useTranslation } from "react-i18next"
+import { getErrorMessage } from "../../../../services/interceptor/getErrorMessage";
 
 export const CoursesDetailComments = ({coursesData}) => {
 
@@ -28,7 +29,7 @@ export const CoursesDetailComments = ({coursesData}) => {
     })
 
     useEffect(() => {
-        if (courseComments.isError) return toast.error(`${t("comments.genericError")} ${courseComments.error.message}`)
+        if (courseComments.isError) return toast.error(`${t("comments.genericError")} ${getErrorMessage(courseComments.error)}`)
     }, [courseComments])
 
     const createCourseComment = useMutation({
@@ -44,7 +45,7 @@ export const CoursesDetailComments = ({coursesData}) => {
             })
         },
         onError: (error) => {
-            toast.error(`${t("comments.problem")} ${error.message}`)
+            toast.error(`${t("comments.problem")} ${getErrorMessage(error)}`)
         },
     })
 

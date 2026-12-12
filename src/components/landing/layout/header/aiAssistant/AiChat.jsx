@@ -716,11 +716,11 @@ const AiChat = ({ navHistoryRef }) => {
               {item?.content}
             </p>
           ))}
+          <div ref={scrollDownRef}></div>
         </div>
       )}
 
       <div
-        ref={scrollDownRef}
         className="flex items-start gap-1 sticky bottom-0 bg-[#fefdffac] w-full p-2 rounded-t-2xl"
       >
         <textarea
@@ -736,7 +736,8 @@ const AiChat = ({ navHistoryRef }) => {
           }}
         />
 
-        <div className="flex flex-col justify-end items-end gap-1 text-white absolute left-2 bottom-2">
+        <div 
+        className="flex flex-col justify-end items-end gap-1 text-white absolute left-2 bottom-2">
           <button
             title={
               isVoiceChat

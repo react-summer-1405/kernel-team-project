@@ -11,6 +11,7 @@ import { deleteCourseCommentLike } from "../../../../services/api/delete-data/De
 import { addCommentLikeNews } from "../../../../services/api/post-data/AddNewsLike"
 import { deleteCommentLikeNews } from "../../../../services/api/delete-data/DeleteNewsLike"
 import { useTranslation } from "react-i18next"
+import { getErrorMessage } from "../../../../services/interceptor/getErrorMessage";
 
 const RepliesCard = (props) => {
 
@@ -58,7 +59,7 @@ const RepliesCard = (props) => {
             })
         },
         onError: (error) => {
-            toast.error(`${t("comments.problem")} ${error.message}`)
+            toast.error(`${t("comments.problem")} ${getErrorMessage(error)}`)
         },
     }) 
 
@@ -69,7 +70,7 @@ const RepliesCard = (props) => {
             queryClient.invalidateQueries({ queryKey: ["coursesList"] })
         },
         onError: (error) => {
-            toast.error(`${t("comments.problem")} ${error.message}`)
+            toast.error(`${t("comments.problem")} ${getErrorMessage(error)}`)
         },
     })
 
@@ -94,7 +95,7 @@ const RepliesCard = (props) => {
             })
         },
         onError: (error) => {
-            toast.error(`${t("comments.problem")} ${error.message}`)
+            toast.error(`${t("comments.problem")} ${getErrorMessage(error)}`)
         },
     })
 
@@ -121,7 +122,7 @@ const RepliesCard = (props) => {
             })
         },
         onError: (error) => {
-            toast.error(`${t("comments.problem")} ${error.message}`)
+            toast.error(`${t("comments.problem")} ${getErrorMessage(error)}`)
         },
     }) 
 
@@ -132,7 +133,7 @@ const RepliesCard = (props) => {
             queryClient.invalidateQueries({ queryKey: ["newsList"] })
         },
         onError: (error) => {
-            toast.error(`${t("comments.problem")} ${error.message}`)
+            toast.error(`${t("comments.problem")} ${getErrorMessage(error)}`)
         },
     })
 

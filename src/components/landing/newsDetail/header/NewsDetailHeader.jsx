@@ -24,6 +24,7 @@ import {
 } from "../../../../hooks/redux/CurrentContentSlice";
 import { useDispatch, useSelector } from "react-redux";
 import { useActions } from "../../../../hooks/aiActions/useActions";
+import { getErrorMessage } from "../../../../services/interceptor/getErrorMessage";
 
 export const NewsDetailHeader = ({ newsData }) => {
   const { t, i18n } = useTranslation();
@@ -91,7 +92,7 @@ export const NewsDetailHeader = ({ newsData }) => {
       queryClient.invalidateQueries({ queryKey: ["favNews"] });
     },
     onError: (error) => {
-      toast.error(`${t("comments.problem")} ${error.message}`);
+      toast.error(`${t("comments.problem")} ${getErrorMessage(error)}`);
     },
   });
 
@@ -102,7 +103,7 @@ export const NewsDetailHeader = ({ newsData }) => {
       queryClient.invalidateQueries({ queryKey: ["newsList"] });
     },
     onError: (error) => {
-      toast.error(`${t("comments.problem")} ${error.message}`);
+      toast.error(`${t("comments.problem")} ${getErrorMessage(error)}`);
     },
   });
 
@@ -147,7 +148,7 @@ export const NewsDetailHeader = ({ newsData }) => {
       queryClient.invalidateQueries({ queryKey: ["newsList"] });
     },
     onError: (error) => {
-      toast.error(`${t("comments.problem")} ${error.message}`);
+      toast.error(`${t("comments.problem")} ${getErrorMessage(error)}`);
     },
   });
 
@@ -158,7 +159,7 @@ export const NewsDetailHeader = ({ newsData }) => {
       queryClient.invalidateQueries({ queryKey: ["newsList"] });
     },
     onError: (error) => {
-      toast.error(`${t("comments.problem")} ${error.message}`);
+      toast.error(`${t("comments.problem")} ${getErrorMessage(error)}`);
     },
   });
 
@@ -203,7 +204,7 @@ export const NewsDetailHeader = ({ newsData }) => {
       queryClient.invalidateQueries({ queryKey: ["newsList"] });
     },
     onError: (error) => {
-      toast.error(`${t("comments.problem")} ${error.message}`);
+      toast.error(`${t("comments.problem")} ${getErrorMessage(error)}`);
     },
   });
 

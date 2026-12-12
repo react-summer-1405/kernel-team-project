@@ -1,7 +1,8 @@
 {
     "header": {
         "title": "Academy events",
-        "list": "Events list"
+        "list": "Events list",
+        "des": "We provide you with events that can be useful for your progress and learning"
     },
     "sort": {
         "nearest": "Nearest",

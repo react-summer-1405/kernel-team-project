@@ -1,11 +1,10 @@
-import { useNavigate } from "react-router-dom"
+import { Fragment } from "react"
 import { useTranslation } from "react-i18next"
+import { CompareTechnologies } from "../technologies/CompareTechnologies"
 
-const CompareTable = ({courses}) => {
+const CompareTable = ({items , canAdd , gridStyle}) => {
 
     const { t , i18n } = useTranslation()
-
-    const navigate = useNavigate()
 
     const isFa = i18n.resolvedLanguage === "fa"
 
@@ -37,43 +36,28 @@ const CompareTable = ({courses}) => {
         { label: t("compare.rows.dislike") , getValue: (course) => formatNumber(course?.dissLikeCount) },
         { label: t("compare.rows.start") , getValue: (course) => formatDate(course?.startTime) },
         { label: t("compare.rows.end") , getValue: (course) => formatDate(course?.endTime) },
+        { label: t("compare.rows.technologies") , getValue: (course) => <CompareTechnologies course={course} /> },
     ]
 
     return (
-        <section className="flex flex-col gap-6">
-            <div className="w-full overflow-x-auto rounded-3xl border-2 border-gray-200">
-                <table className="w-full text-center">
-                    <thead className="bg-(--color-primary) text-white">
-                        <tr>
-                            <th className="p-4">{t("compare.feature")}</th>
-                            {courses.map((course) => (
-                                <th key={course?.courseId} className="p-4">{course?.title}</th>
-                            ))}
-                        </tr>
-                    </thead>
+        <section className="flex flex-col">
+            <h3 className="px-4 py-4 text-lg font-bold border-t border-gray-200 dark:border-gray-700">{t("compare.specs")}</h3>
 
-                    <tbody>
-                        {rows.map((row) => (
-                            <tr key={row.label} className="border-t border-gray-200">
-                                <td className="p-4 text-(--color-body)">{row.label}</td>
-                                {courses.map((course) => (
-                                    <td key={course?.courseId} className="p-4">
-                                        {row.getValue(course) || "-"}
-                                    </td>
-                                ))}
-                            </tr>
+            {rows.map((row) => (
+                <Fragment key={row.label}>
+                    <div className="px-4 pt-4 text-sm text-(--color-body) border-t border-gray-200 dark:border-gray-700">{row.label}</div>
+
+                    <div className="grid pb-4" style={gridStyle}>
+                        {items.map(({id , course , isPending}) => (
+                            <div key={id} className="px-4 pt-2 text-center">
+                                {isPending || !course ? "-" : (row.getValue(course) || "-")}
+                            </div>
                         ))}
-                    </tbody>
-                </table>
-            </div>
 
-            <button
-                type="button"
-                onClick={() => navigate("/courses")}
-                className="w-fit px-6 py-2 rounded-4xl bg-(--color-primary) text-white cursor-pointer"
-            >
-                {t("compare.back")}
-            </button>
+                        {canAdd && <div />}
+                    </div>
+                </Fragment>
+            ))}
         </section>
     )
 }
