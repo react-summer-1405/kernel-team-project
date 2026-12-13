@@ -1,5 +1,4 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query"
-import toast from "react-hot-toast"
 import { seeNotification } from "../../../services/api/patch-data/SeeNotification"
 import { useTranslation } from "react-i18next"
 
@@ -24,7 +23,7 @@ const PanelNotificationCard = ({notification , isSeen}) => {
             queryClient.invalidateQueries({ queryKey: ["unseenNotifications"] })
         },
         onError: (error) => {
-            toast.error(t("panelNotifications.toast.seeError") + error.message)
+            console.error(t("panelNotifications.toast.seeError"), error)
         },
     })
 
