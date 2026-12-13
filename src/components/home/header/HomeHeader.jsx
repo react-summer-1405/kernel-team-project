@@ -63,10 +63,14 @@ const HomeHeader = () => {
     }, { scope: heroRef })
 
     return (
-        <div ref={heroRef} className="w-fit mx-auto my-17 flex flex-col gap-5" dir={i18n.dir()}>
+        <div
+            ref={heroRef}
+            className="w-full max-w-full px-4 mx-auto my-17 flex flex-col items-center gap-5"
+            dir={i18n.dir()}
+        >
 
             <div className="flex flex-wrap items-center justify-center gap-3 md:text-5xl text-3xl mx-auto transition-all">
-                <Word as="h1" className="text-nowrap">{t("homeHeader.title")}</Word>
+                <Word as="h1" className="md:text-nowrap text-center">{t("homeHeader.title")}</Word>
 
                 <div
                     data-hero-icon
@@ -82,7 +86,7 @@ const HomeHeader = () => {
                 <Word as="h1">{t("homeHeader.topic")}</Word>
             </div>
 
-            <div className="flex items-center justify-center gap-2 md:text-5xl text-3xl w-fit mx-auto transition-all">
+            <div className="flex flex-wrap items-center justify-center gap-2 md:text-5xl text-3xl w-fit max-w-full mx-auto transition-all">
                 <Word>{t("homeHeader.levels.from")}</Word>
                 <Word as="h1" className="text-[#3772FF]">
                     {t("homeHeader.levels.beginner")}
@@ -94,8 +98,8 @@ const HomeHeader = () => {
                 <Word>!</Word>
             </div>
 
-            <div data-hero-sub className="w-fit mx-auto">
-                <span className="text-[#787878] md:text-xl text-sm transition-all text-center">
+            <div data-hero-sub className="max-w-xl mx-auto">
+                <span className="block text-[#787878] md:text-xl text-sm transition-all text-center">
                     {t("homeHeader.subtitle")}
                 </span>
             </div>

@@ -16,6 +16,8 @@ const useSmoothScroll = () => {
             touchMultiplier: 1,
             smoothWheel: true,
             easing: (t) => 1 - Math.pow(1 - t, 4),
+            prevent: (node) =>
+                node.closest("[data-lenis-prevent], .fixed.inset-0, .overflow-y-auto, .ps") !== null,
         });
         lenisInstance = lenis;
 
