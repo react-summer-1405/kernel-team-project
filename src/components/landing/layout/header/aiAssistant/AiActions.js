@@ -8,7 +8,7 @@ import {
 } from "../../../../../services/api/get-data/GetNews";
 
 export const handleSearchCourses = async (args) => {
-  const [levelResponse] = await Promise.all([getCoursesListLevel()]);
+  const levelResponse = await getCoursesListLevel();
 
   const levels = levelResponse;
 
@@ -47,9 +47,11 @@ export const handleSearchCourses = async (args) => {
 };
 
 export const handleSearchNews = async (args) => {
-  const [categoryResponse] = await Promise.all([getNewsCategoryList()]);
+  const categoryResponse = await getNewsCategoryList();
 
   const categories = categoryResponse;
+
+  console.log("categories data:", categories);
 
   const category = args?.category
     ? categories.find((category) =>
@@ -85,26 +87,39 @@ export const handleNavigate = ({ page, courseId, newsId }, navigate, token) => {
 
   if (page === "/courses" && courseId) {
     navigate(`/courses/${courseId}`);
-    return true;
+    return {
+      success: true,
+      message: "Navigated to course details",
+    };
   }
 
   if (page === "/news" && newsId) {
     navigate(`/news/${newsId}`);
-    return true;
+    return {
+      success: true,
+      message: "Navigated to news details",
+    };
   }
 
-  if (isAuth && !token) {
+  if (isAuth && token) {
     navigate(page);
-    return true;
-  } else if (isPanel && token) {
+    return {
+      success: false,
+      message: "User is logged in already",
+    };
+  } else if (isPanel && !token) {
     navigate(page);
-    return true;
-  } else if (!isAuth && !isPanel) {
-    navigate(page);
-    return true;
+    return {
+      success: false,
+      message: "User needs to login to access the panel",
+    };
   }
 
-  return false;
+  navigate(page);
+  return {
+    success: true,
+    message: "Navigation completed successfully",
+  };
 };
 
 export const handleGoBack = (navHistoryRef, navigate) => {
@@ -126,12 +141,4 @@ export const handleGoBack = (navHistoryRef, navigate) => {
     success: true,
     message: "به صفحه قبلی برگشتیم",
   };
-};
-
-export const handleCompareCourses = (
-  { firstCourseId, secondCourseId },
-  navigate,
-) => {
-  navigate(`/compare/${firstCourseId}/${secondCourseId}`);
-  return true;
 };

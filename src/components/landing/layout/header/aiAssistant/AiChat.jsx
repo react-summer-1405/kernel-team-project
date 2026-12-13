@@ -11,12 +11,79 @@ import {
   updateLiveContext,
 } from "../../../../../services/ai/Live";
 import {
-  handleCompareCourses,
   handleGoBack,
   handleNavigate,
   handleSearchCourses,
   handleSearchNews,
 } from "./AiActions";
+
+const runAiAction = async ({
+  name,
+  args,
+  token,
+  navigate,
+  executeAction,
+  handleGoBackAction,
+  authRequiredActions,
+  validCourseIdsRef,
+  validNewsIdsRef,
+}) => {
+  try {
+    if (authRequiredActions.includes(name) && !token) {
+      throw new Error("ابتدا وارد حساب خود شوید");
+    }
+
+    let result;
+
+    if (name === "goBack") {
+      result = handleGoBackAction();
+    } else if (name === "navigateToPage") {
+      if (
+        args.page === "/courses" &&
+        args.courseId &&
+        !validCourseIdsRef.current.has(String(args.courseId))
+      ) {
+        throw new Error(
+          "Invalid course ID. This ID was not found in actual search results. You must call searchCourses again, find the intended course, and retry navigation using its exact returned ID. Do not ask the user for permission.",
+        );
+      }
+
+      if (
+        args.page === "/news" &&
+        args.newsId &&
+        !validNewsIdsRef.current.has(String(args.newsId))
+      ) {
+        throw new Error(
+          "Invalid news ID. This ID was not found in actual search results. You must call searchNews again, find the intended article, and retry navigation using its exact returned ID. Do not ask the user for permission.",
+        );
+      }
+
+      result = handleNavigate(args, navigate, token);
+    } else {
+      result = await executeAction(name, args);
+    }
+
+    const success =
+      result !== false &&
+      !(result && typeof result === "object" && result.success === false);
+
+    return {
+      success,
+      result,
+      message:
+        result?.message ||
+        (success ? "َAction completed successfully" : "Action failed"),
+    };
+  } catch (error) {
+    console.log("AI action error:", error);
+
+    return {
+      success: false,
+      result: { error: error.message },
+      message: error.message || "Action failed",
+    };
+  }
+};
 
 const AiChat = ({ navHistoryRef }) => {
   const token = getItem("token");
@@ -42,6 +109,9 @@ const AiChat = ({ navHistoryRef }) => {
   const assistanceTranscriptRef = useRef("");
   const sessionInitializedRef = useRef(false);
   const contextRequestIdRef = useRef(0);
+  const validCourseIdsRef = useRef(new Set());
+  const validNewsIdsRef = useRef(new Set());
+  const processedToolCallsRef = useRef(new Map());
 
   const navigate = useNavigate();
 
@@ -75,19 +145,28 @@ const AiChat = ({ navHistoryRef }) => {
   }, [messageHistory, isOpen]);
 
   useEffect(() => {
-    return registerAction("searchCourses", handleSearchCourses);
+    return registerAction("searchCourses", async (args) => {
+      const courses = await handleSearchCourses(args);
+
+      courses.forEach((course) => {
+        validCourseIdsRef.current.add(String(course.id));
+      });
+
+      return courses;
+    });
   }, [registerAction]);
 
   useEffect(() => {
-    return registerAction("searchNews", handleSearchNews);
+    return registerAction("searchNews", async (args) => {
+      const news = await handleSearchNews(args);
+
+      news.forEach((news) => {
+        validNewsIdsRef.current.add(String(news.id));
+      });
+
+      return news;
+    });
   }, [registerAction]);
-
-  const handleCompareCourseAction = (args) =>
-    handleCompareCourses(args, navigate);
-
-  useEffect(() => {
-    return registerAction("compareCourses", handleCompareCourseAction);
-  }, [registerAction, navigate]);
 
   const handleGoBackAction = () => handleGoBack(navHistoryRef, navigate);
 
@@ -105,6 +184,24 @@ const AiChat = ({ navHistoryRef }) => {
     "newsFavorite",
     "eventRegister",
   ];
+
+  const executeToolCallOnce = async (callId, actionParams) => {
+    const existingCall = processedToolCallsRef.current.get(callId);
+
+    if (existingCall) {
+      return existingCall;
+    }
+
+    const executionPromise = runAiAction(actionParams);
+
+    if (processedToolCallsRef.current.size > 200) {
+      const oldestKey = processedToolCallsRef.keys().next().value;
+
+      processedToolCallsRef.current.delete(oldestKey)
+    }
+
+    return executionPromise
+  };
 
   const { mutate, isPending, isError, error } = useMutation({
     mutationFn: ({
@@ -134,21 +231,22 @@ const AiChat = ({ navHistoryRef }) => {
         try {
           const args = JSON.parse(rwaArgs);
 
-          if (name === "goBack") {
-            result = handleGoBackAction();
-            success = result.success;
-          } else if (name === "navigateToPage") {
-            success = handleNavigate(args, navigate, token);
-          } else {
-            if (authRequiredActions.includes(name) && !token) {
-              throw new Error("ابتدا وارد حساب خود شوید");
-            }
-            result = await executeAction(name, args);
-            success = true;
-          }
+          const actionResult = await executeToolCallOnce(toolCallId, {
+            name,
+            args,
+            token,
+            navigate,
+            executeAction,
+            handleGoBackAction,
+            authRequiredActions,
+            validCourseIdsRef,
+            validNewsIdsRef,
+          });
+
+          success = actionResult.success;
+          result = actionResult.result;
         } catch (error) {
           console.log("انجام عملیت با شکست مواجه شد:", error);
-          result = { error: error.message };
         }
 
         setMessageHistory((prev) => {
@@ -474,27 +572,23 @@ const AiChat = ({ navHistoryRef }) => {
           try {
             const args = JSON.parse(data.arguments);
 
-            if (data.name === "goBack") {
-              result = handleGoBackAction();
-              success = result.success;
-            } else if (data.name === "navigateToPage") {
-              success = handleNavigate(args, navigate, token);
-            } else {
-              if (authRequiredActions.includes(data.name) && !token) {
-                throw new Error("ابتدا وارد حساب خود شوید");
-              }
+            const actionResult = await executeToolCallOnce(data.call_id, {
+              name: data.name,
+              args,
+              token,
+              navigate,
+              executeAction,
+              handleGoBackAction,
+              authRequiredActions,
+              validCourseIdsRef,
+              validNewsIdsRef,
+            });
 
-              result = await executeAction(data.name, args);
-              success = true;
-            }
-
-            message = success
-              ? "Action completed successfully"
-              : "Action failed";
+            success = actionResult.success;
+            result = actionResult.result;
+            message = actionResult.message;
           } catch (error) {
             console.error("Voice action error:", error);
-            message = error.message || "Action failed";
-            result = { error: error.message };
           }
 
           ws.send(
@@ -716,13 +810,10 @@ const AiChat = ({ navHistoryRef }) => {
               {item?.content}
             </p>
           ))}
-          <div ref={scrollDownRef}></div>
         </div>
       )}
 
-      <div
-        className="flex items-start gap-1 sticky bottom-0 bg-[#fefdffac] w-full p-2 rounded-t-2xl"
-      >
+      <div className="flex items-start gap-1 sticky bottom-0 bg-[#fefdffac] w-full p-2 rounded-t-2xl">
         <textarea
           className="p-2 bg-[#ccc] w-80 max-h-10 min-h-10 focus:max-h-30 focus:min-h-30 resize-none rounded-2xl transition-all"
           value={message}
@@ -736,8 +827,7 @@ const AiChat = ({ navHistoryRef }) => {
           }}
         />
 
-        <div 
-        className="flex flex-col justify-end items-end gap-1 text-white absolute left-2 bottom-2">
+        <div className="flex flex-col justify-end items-end gap-1 text-white absolute left-2 bottom-2">
           <button
             title={
               isVoiceChat
@@ -772,6 +862,7 @@ const AiChat = ({ navHistoryRef }) => {
           </button>
         </div>
       </div>
+      <div ref={scrollDownRef}></div>
     </div>
   );
 };

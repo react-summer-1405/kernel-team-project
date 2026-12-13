@@ -447,15 +447,29 @@ const navigateToPageDesc = `
   the "/panel/security" is for changing password or active the two step verification
   the "/panel/tickets" will be used when user wants to talk to a supporter and solve a problem
 
-  - When the user explicitly asks to open a specific course's detail page,
-  use page "/courses" and provide the courseId.
-  - The courseId must come from searchCourses results.
-  - Never invent a courseId.
+  
+  - When the user explicitly asks to open a specific course's detail page:
+    - Use page "/courses" and provide the courseId.
+    - The courseId MUST be copied exactly from an actual searchCourses tool result.
+    - If the user refers to a course previously shown in search results, reuse the exact ID belonging to that course.
+    - If you cannot confidently identify the exact ID, call searchCourses again.
+    - NEVER generate, guess, modify, or reconstruct a courseId.
 
-  - When the user explicitly asks to open a specific news article's detail page,
-  use page "/news" and provide the newsId.
-  - The newsId must come from searchNews results.
-  - Never invent a newsId.
+  - When the user explicitly asks to open a specific news article's detail page:
+    - Use page "/news" and provide the newsId.
+    - The newsId MUST be copied exactly from an actual searchNews tool result.
+    - If the user refers to a news article previously shown in search results, reuse the exact ID belonging to that article.
+    - If you cannot confidently identify the exact ID, call searchNews again.
+    - NEVER generate, guess, modify, or reconstruct a newsId.
+
+  - If navigation fails because the frontend reports that an ID is invalid or was not found in actual search results:
+    - Do NOT ask the user for permission to search again.
+    - Automatically call the appropriate search tool.
+    - Identify the intended item from the actual returned results.
+    - Retry navigation using the exact ID from those results.
+    - Never retry with the rejected ID.
+    - If the intended item cannot be identified in the returned results, explain that you could not find it.
+
 `;
 
 const navigateToPageTool = {
@@ -500,11 +514,13 @@ const navigateToPageTool = {
         },
         courseId: {
           type: "string",
-          description: "ID of the course to open.",
+          description:
+            "ID of the course to open. Never open a detail page without using the searchCoursesTool",
         },
         newsId: {
           type: "string",
-          description: "ID of the news article to open.",
+          description:
+            "ID of the news article to open. Never open a detail page without using the searchNewsTool",
         },
       },
       required: ["page"],
@@ -724,41 +740,6 @@ const searchCoursesTool = {
   },
 };
 
-const compareCoursesTool = {
-  type: "function",
-  function: {
-    name: "compareCourses",
-    description: `
-      Compare two courses by navigating the user to the course comparison page.
-
-      Use this tool ONLY when the user explicitly asks to compare two courses.
-
-      Before calling this tool:
-      - Use searchCourses to find both courses.
-      - Get the actual course IDs from the search results.
-      - If either course is unclear, ask the user for clarification.
-      - Never invent course IDs.
-
-      Both course IDs are required.
-    `,
-    parameters: {
-      type: "object",
-      properties: {
-        firstCourseId: {
-          type: "string",
-          description: "ID of the first course.",
-        },
-        secondCourseId: {
-          type: "string",
-          description: "ID of the second course.",
-        },
-      },
-      required: ["firstCourseId", "secondCourseId"],
-      additionalProperties: false,
-    },
-  },
-};
-
 const searchNewsTool = {
   type: "function",
   function: {
@@ -818,7 +799,6 @@ const tools = [
   ...newsActionTools,
   eventsActionTool,
   searchCoursesTool,
-  compareCoursesTool,
   searchNewsTool,
 ];
 
