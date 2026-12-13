@@ -11,11 +11,17 @@ import {
 } from "../../../hooks/redux/CurrentContentSlice";
 import { useNavigate } from "react-router-dom";
 
+
+const PENDING_COLOR = "#ff9f43";
+const APPROVED_COLOR = "#28c76f";
+const isApproved = (item) => item?.registrations?.isRegistered === true;
+
 const MyEvents = () => {
   const { t, i18n } = useTranslation();
 
   const navigate = useNavigate();
   const dispatch = useDispatch();
+  const isFa = i18n.resolvedLanguage === "fa";
 
   const userInfo = useSelector((state) => state.profileInfo?.userInfo);
 
@@ -25,12 +31,17 @@ const MyEvents = () => {
     enabled: !!userInfo?.id,
   });
 
+  const pendingCount = data?.filter((item) => !isApproved(item)).length ?? 0;
+
   const calenderEvents = data?.map((event) => {
     const start = new Date(event?.data.beginDate);
+    const approved = isApproved(event);
 
     return {
       id: Number(event?.data.id),
-      title: event?.data.title,
+      title: approved
+        ? event?.data.title
+        : `${event?.data.title} (${t("PanelMyEvents.approval.pending")})`,
       date: start.toLocaleDateString("en-CA", {
         timeZone: "Asia/Tehran",
       }),
@@ -41,7 +52,7 @@ const MyEvents = () => {
         hour12: false,
       }),
       endTime: "22:00",
-      color: "#7367f0",
+      color: approved ? APPROVED_COLOR : PENDING_COLOR,
       description: event?.data.description,
       readOnly: true,
     };
@@ -66,6 +77,7 @@ const MyEvents = () => {
           isPublished: event?.data.isPublished,
           address: event?.data.address,
           meetingLink: event?.data.meetingLink,
+          approvalStatus: isApproved(event) ? "approved" : "pending",
         })),
       }),
     );
@@ -84,6 +96,37 @@ const MyEvents = () => {
         <div className="text-3xl"> رویداد های من </div>
 
         <div className="w-full bg-white dark:bg-gray-900 rounded-2xl p-3 lg:p-4 mt-5">
+
+          {!isPending && !isError && calenderEvents?.length > 0 && (
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+              <span className="flex items-center gap-2">
+                <span
+                  className="w-3 h-3 rounded-full"
+                  style={{ backgroundColor: PENDING_COLOR }}
+                />
+                {t("PanelMyEvents.approval.pending")}
+              </span>
+
+              <span className="flex items-center gap-2">
+                <span
+                  className="w-3 h-3 rounded-full"
+                  style={{ backgroundColor: APPROVED_COLOR }}
+                />
+                {t("PanelMyEvents.approval.approved")}
+              </span>
+
+              {pendingCount > 0 && (
+                <span
+                  className="px-3 py-1 rounded-4xl font-semibold text-white"
+                  style={{ backgroundColor: PENDING_COLOR }}
+                >
+                  {t("PanelMyEvents.approval.pendingNotice", {
+                    num: pendingCount.toLocaleString(isFa ? "fa-IR" : "en-US"),
+                  })}
+                </span>
+              )}
+            </div>
+          )}
 
           <div className="my-events-list flex flex-col gap-3 lg:gap-2 lg:mt-4">
             {isPending ? (

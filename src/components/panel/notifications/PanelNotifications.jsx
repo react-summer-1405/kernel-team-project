@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react"
 import { useQuery } from "@tanstack/react-query"
-import toast from "react-hot-toast"
 import noticeIcon from "../../../assets/icons/panel/notification-02-stroke-rounded 1.svg"
 import { Loading } from "../../common/loading/Loading"
 import { getMyNotifications } from "../../../services/api/get-data/GetMyNotifications"
@@ -20,7 +19,7 @@ const PanelNotifications = () => {
         refetchInterval: 10000,
     })
 
-    const { data, isPending, isError } = useQuery({
+    const { data, isPending, isError, error } = useQuery({
         queryKey: ["myNotifications"],
         queryFn: getMyNotifications,
         enabled: showList,
@@ -28,9 +27,9 @@ const PanelNotifications = () => {
     })
 
     useEffect(() => {
-        if (unseenQuery.isError) toast.error(t("panelNotifications.toast.unseenError"), { id: "unseenNotificationsError" })
-        if (isError) toast.error(t("panelNotifications.toast.listError"), { id: "myNotificationsError" })
-    }, [unseenQuery.isError , isError , t])
+        if (unseenQuery.isError) console.error(t("panelNotifications.toast.unseenError"), unseenQuery.error)
+        if (isError) console.error(t("panelNotifications.toast.listError"), error)
+    }, [unseenQuery.isError , unseenQuery.error , isError , error , t])
 
     const unseenData = unseenQuery.data
 

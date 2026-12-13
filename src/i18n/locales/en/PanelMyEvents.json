@@ -16,6 +16,11 @@
         "live": "Live",
         "finished": "Finished"
     },
+    "approval": {
+        "pending": "Pending approval",
+        "approved": "Approved",
+        "pendingNotice": "{{num}} event(s) waiting for admin approval"
+    },
     "view": "View event",
     "loadingError": {
         "text1": "Failed to load data"
