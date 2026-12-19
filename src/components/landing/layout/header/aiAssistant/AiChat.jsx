@@ -751,7 +751,7 @@ const AiChat = ({ navHistoryRef }) => {
   }
   return (
     <div
-      className="m-5 bg-[#e0e0e0] rounded-2xl absolute top-0 z-50 min-h-120 max-h-120 overflow-y-auto shadow-lg w-100"
+      className="m-5 bg-[#e0e0e0] rounded-2xl fixed top-0 z-50 min-h-120 max-h-120 overflow-y-auto shadow-lg w-100"
       dir="rtl"
     >
       <p className="flex items-center justify-between gap-1 sticky top-0 bg-[#fefdffac] w-full p-2 rounded-b-2xl">
